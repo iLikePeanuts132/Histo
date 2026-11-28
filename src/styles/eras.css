@@ -1,5 +1,7 @@
 /* ---- WWI: letterpress broadsheet ---- */
-.theme-wwi { --paper: #e9dcc0; --ink: #2a2118; --accent: #8c3b22; }
+.theme-wwi { --paper: #e9dcc0; --ink: #2a2118; --accent: #8c3b22; --band-top: #2a2118; --band-bottom: #2a2118; }
+.theme-wwi .more-label { font-family: var(--f-news); font-weight: 700; text-transform: none; border-bottom: 3px double var(--ink); }
+.theme-wwi .fact dd { font-family: var(--f-news); text-transform: none; }
 .theme-wwi .texture {
   background:
     radial-gradient(circle at 50% 50%, rgba(42,33,24,0.16) 0.9px, transparent 1.3px) 0 0 / 5px 5px,
@@ -7,10 +9,15 @@
   mask-image: linear-gradient(to bottom, #000 0%, transparent 55%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 55%);
 }
+.theme-wwi .art {
+  background: radial-gradient(circle, rgba(42,33,24,0.55) 1.2px, transparent 1.7px) 0 0 / 6px 6px;
+  -webkit-mask-image: radial-gradient(ellipse at 70% 60%, #000 0%, transparent 62%);
+  mask-image: radial-gradient(ellipse at 70% 60%, #000 0%, transparent 62%);
+}
 .theme-wwi .card-top { border-bottom: 3px double currentColor; }
 .theme-wwi .headline {
   font-family: var(--f-news); font-weight: 700; text-transform: none;
-  font-size: 44px; line-height: 1.02; letter-spacing: -0.01em;
+  font-size: clamp(34px, 5.2dvh, 44px); line-height: 1.02; letter-spacing: -0.01em;
 }
 .theme-wwi .rule { height: 2px; width: 100%; background: var(--ink); box-shadow: 0 4px 0 var(--ink); }
 .theme-wwi .line:first-of-type::first-letter {
@@ -18,32 +25,36 @@
 }
 
 /* ---- WWII: three-colour poster ---- */
-.theme-wwii { --paper: #efe6d2; --ink: #1f2a44; --accent: #a3271f; }
+.theme-wwii { --paper: #efe6d2; --ink: #1f2a44; --accent: #a3271f; --band-top: #a3271f; --band-bottom: #1f2a44; }
+.theme-wwii .page-more { background: var(--paper); }
+.theme-wwii .more-label { border-bottom-width: 10px; border-color: var(--ink); }
 .theme-wwii .texture {
-  background:
-    linear-gradient(118deg, transparent 0 52%, #a3271f 52% 68%, transparent 68%),
-    linear-gradient(118deg, transparent 0 70%, #1f2a44 70% 74%, transparent 74%);
 }
-.theme-wwii .headline { font-size: 58px; line-height: 0.9; color: var(--ink); }
+.theme-wwii .art {
+  background: repeating-conic-gradient(from 0deg at 100% 100%, #a3271f 0 5deg, transparent 5deg 10deg);
+  border-bottom: 10px solid var(--ink);
+  margin-bottom: var(--sp-4);
+}
+.theme-wwii .headline { font-size: clamp(38px, 6.4dvh, 54px); line-height: 0.9; color: var(--ink); }
 .theme-wwii .date { display: inline-block; background: var(--accent); color: var(--paper); padding: 6px 8px; }
 .theme-wwii .rule { background: var(--ink); width: 100%; height: 10px; }
 .theme-wwii .card-foot { background: var(--paper); margin: 0 calc(-1 * var(--sp-4)) calc(-1 * (var(--safe-b) + var(--sp-4))); padding: var(--sp-3) var(--sp-4) calc(var(--safe-b) + var(--sp-4)); }
-.theme-wwii .card-body { background: var(--paper); margin: 0 calc(-1 * var(--sp-4)); padding: var(--sp-4) var(--sp-4) var(--sp-5); }
+.theme-wwii .page-hook > * { position: relative; }
 
 /* ---- Late Cold War: samizdat photocopy + red diagonal ---- */
-.theme-latecw { --paper: #dcdad3; --ink: #121212; --accent: #d0021b; }
+.theme-latecw { --paper: #dcdad3; --ink: #121212; --accent: #d0021b; --band-top: #121212; --band-bottom: #d0021b; }
+.theme-latecw .more-para { font-family: var(--f-mono); font-size: 14px; line-height: 1.55; }
 .theme-latecw .texture {
   background:
     repeating-linear-gradient(0deg, rgba(0,0,0,0.035) 0 1px, transparent 1px 3px);
 }
-.theme-latecw .headline { font-size: 52px; line-height: 0.92; }
+.theme-latecw .headline { font-size: clamp(38px, 6.2dvh, 52px); line-height: 0.92; }
 .theme-latecw .headline::after { content: ''; display: block; }
 .theme-latecw .line { font-family: var(--f-mono); font-size: 15px; line-height: 1.5; }
 .theme-latecw .date { color: var(--accent); font-size: var(--t-m); }
 .theme-latecw .rule { background: var(--ink); width: 40%; transform: skewX(-24deg); }
 
-.theme-latecw .texture::after {
-  content: ''; position: absolute; left: -10%; right: -10%;
-  top: calc(var(--safe-t) + 58px); height: 22px;
-  background: var(--accent); transform: rotate(7deg); transform-origin: 0 0;
+.theme-latecw .art::after {
+  content: ''; position: absolute; left: -10%; right: -10%; top: 30%; height: 22px;
+  background: var(--accent); transform: rotate(7deg);
 }

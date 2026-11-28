@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CardData } from '../content/types';
 import { StoryCard } from '../cards/StoryCard';
+import { themeChrome } from '../content/themes';
 
 export function Feed({ cards }: { cards: CardData[] }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -21,6 +22,14 @@ export function Feed({ cards }: { cards: CardData[] }) {
     root.querySelectorAll('[data-index]').forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [cards]);
+
+  // Tint Safari's status bar / toolbar to match the card on screen.
+  useEffect(() => {
+    const colour = themeChrome[cards[active]?.theme] ?? '#1a1612';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colour);
+    document.documentElement.style.backgroundColor = colour;
+    document.body.style.backgroundColor = colour;
+  }, [active, cards]);
 
   return (
     <main className="feed" ref={ref}>
