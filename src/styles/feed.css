@@ -1,0 +1,79 @@
+.feed {
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.feed::-webkit-scrollbar { display: none; }
+
+.slot {
+  position: relative;
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+  contain: layout paint;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.card {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding:
+    calc(var(--safe-t) + var(--sp-4))
+    calc(var(--safe-r) + var(--sp-4))
+    calc(var(--safe-b) + var(--sp-4))
+    calc(var(--safe-l) + var(--sp-4));
+}
+.texture { position: absolute; inset: 0; pointer-events: none; }
+
+.card-top {
+  position: relative;
+  display: flex; justify-content: space-between; align-items: baseline;
+  font: 500 var(--t-xs)/1 var(--f-mono);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid currentColor;
+}
+
+.card-body {
+  position: relative;
+  align-self: end;
+  padding-bottom: var(--sp-5);
+}
+.date { font: 500 var(--t-s)/1 var(--f-mono); letter-spacing: 0.04em; margin-bottom: var(--sp-3); }
+.headline { font: 900 var(--t-xl)/0.95 var(--f-display); text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: var(--sp-4); }
+.rule { height: 6px; width: 64px; background: var(--accent); margin-bottom: var(--sp-4); transform-origin: left; }
+.line { font: 400 var(--t-s)/1.4 var(--f-text); max-width: 34ch; }
+.line + .line { margin-top: var(--sp-3); }
+
+.card-foot {
+  position: relative;
+  display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3);
+  min-height: 44px;
+  font: 500 11px/1.3 var(--f-mono);
+  border-top: 1px solid currentColor; padding-top: var(--sp-3);
+}
+.source { opacity: 0.75; max-width: 70%; }
+.hint { text-transform: uppercase; letter-spacing: 0.1em; animation: nudge 1.6s var(--ease-out) infinite; }
+
+/* Motion pattern 1 — print-in: each line slides up from under a mask, staggered */
+.print { opacity: 0; transform: translateY(14px); }
+.slot[data-active] .print {
+  animation: print 520ms var(--ease-print) forwards;
+  animation-delay: calc(var(--d) * 90ms + 80ms);
+}
+.slot[data-active] .rule { animation-name: rule; }
+@keyframes print { to { opacity: 1; transform: none; } }
+@keyframes rule { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .print { opacity: 1; transform: none; }
+  .slot[data-active] .print, .hint { animation: none; }
+}
