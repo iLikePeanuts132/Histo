@@ -1,60 +1,57 @@
-/* ---- WWI: letterpress broadsheet ---- */
-.theme-wwi { --paper: #e9dcc0; --ink: #2a2118; --accent: #8c3b22; --band-top: #2a2118; --band-bottom: #2a2118; }
-.theme-wwi .more-label { font-family: var(--f-news); font-weight: 700; text-transform: none; border-bottom: 3px double var(--ink); }
-.theme-wwi .fact dd { font-family: var(--f-news); text-transform: none; }
-.theme-wwi .texture {
+/* Themes. Stage 3 gives every era its own; for now four shared looks. */
+
+/* ---- newsprint: WWI & interwar letterpress ---- */
+.theme-newsprint { --paper: #e9dcc0; --ink: #2a2118; --accent: #8c3b22; --head-font: var(--f-news); }
+.theme-newsprint .texture {
   background:
     radial-gradient(circle at 50% 50%, rgba(42,33,24,0.16) 0.9px, transparent 1.3px) 0 0 / 5px 5px,
     radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(60,40,20,0.32) 100%);
   mask-image: linear-gradient(to bottom, #000 0%, transparent 55%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 55%);
 }
-.theme-wwi .art {
+.theme-newsprint .card-top { border-bottom: 3px double currentColor; }
+.theme-newsprint :is(.headline, .claim, .question, .chain-headline, .tl-headline, .map-headline, .swipe-title, .num-headline) {
+  font-family: var(--f-news); font-weight: 700; text-transform: none; letter-spacing: -0.01em;
+}
+.theme-newsprint .headline { font-size: clamp(34px, 5.2dvh, 44px); line-height: 1.02; }
+.theme-newsprint .rule { height: 2px; width: 100%; background: var(--ink); box-shadow: 0 4px 0 var(--ink); }
+.theme-newsprint .card-story .line:first-of-type::first-letter {
+  float: left; font: 700 52px/0.8 var(--f-news); margin: 4px 6px 0 0; color: var(--accent);
+}
+.theme-newsprint .art {
   background: radial-gradient(circle, rgba(42,33,24,0.55) 1.2px, transparent 1.7px) 0 0 / 6px 6px;
   -webkit-mask-image: radial-gradient(ellipse at 70% 60%, #000 0%, transparent 62%);
   mask-image: radial-gradient(ellipse at 70% 60%, #000 0%, transparent 62%);
 }
-.theme-wwi .card-top { border-bottom: 3px double currentColor; }
-.theme-wwi .headline {
-  font-family: var(--f-news); font-weight: 700; text-transform: none;
-  font-size: clamp(34px, 5.2dvh, 44px); line-height: 1.02; letter-spacing: -0.01em;
-}
-.theme-wwi .rule { height: 2px; width: 100%; background: var(--ink); box-shadow: 0 4px 0 var(--ink); }
-.theme-wwi .line:first-of-type::first-letter {
-  float: left; font: 700 52px/0.8 var(--f-news); margin: 4px 6px 0 0; color: var(--accent);
-}
+.theme-newsprint .more-label { font-family: var(--f-news); font-weight: 700; text-transform: none; border-bottom: 3px double var(--ink); }
+.theme-newsprint .fact dd { font-family: var(--f-news); text-transform: none; }
+.theme-newsprint .really-label { font-family: var(--f-news); font-style: italic; text-transform: none; }
 
-/* ---- WWII: three-colour poster ---- */
-.theme-wwii { --paper: #efe6d2; --ink: #1f2a44; --accent: #a3271f; --band-top: #a3271f; --band-bottom: #1f2a44; }
-.theme-wwii .page-more { background: var(--paper); }
-.theme-wwii .more-label { border-bottom-width: 10px; border-color: var(--ink); }
-.theme-wwii .texture {
-}
-.theme-wwii .art {
+/* ---- poster: WWII three-colour ---- */
+.theme-poster { --paper: #efe6d2; --ink: #1f2a44; --accent: #a3271f; }
+.theme-poster .headline { font-size: clamp(38px, 6.4dvh, 54px); line-height: 0.9; }
+.theme-poster .date { display: inline-block; align-self: flex-start; background: var(--accent); color: var(--paper); padding: 6px 8px; }
+.theme-poster .rule { background: var(--ink); width: 100%; height: 10px; }
+.theme-poster .art {
   background: repeating-conic-gradient(from 0deg at 100% 100%, #a3271f 0 5deg, transparent 5deg 10deg);
   border-bottom: 10px solid var(--ink);
-  margin-bottom: var(--sp-4);
 }
-.theme-wwii .headline { font-size: clamp(38px, 6.4dvh, 54px); line-height: 0.9; color: var(--ink); }
-.theme-wwii .date { display: inline-block; background: var(--accent); color: var(--paper); padding: 6px 8px; }
-.theme-wwii .rule { background: var(--ink); width: 100%; height: 10px; }
-.theme-wwii .card-foot { background: var(--paper); margin: 0 calc(-1 * var(--sp-4)) calc(-1 * (var(--safe-b) + var(--sp-4))); padding: var(--sp-3) var(--sp-4) calc(var(--safe-b) + var(--sp-4)); }
-.theme-wwii .page-hook > * { position: relative; }
+.theme-poster .page-more { background: var(--paper); }
+.theme-poster .more-label { border-bottom-width: 10px; border-color: var(--ink); }
 
-/* ---- Late Cold War: samizdat photocopy + red diagonal ---- */
-.theme-latecw { --paper: #dcdad3; --ink: #121212; --accent: #d0021b; --band-top: #121212; --band-bottom: #d0021b; }
-.theme-latecw .more-para { font-family: var(--f-mono); font-size: 14px; line-height: 1.55; }
-.theme-latecw .texture {
-  background:
-    repeating-linear-gradient(0deg, rgba(0,0,0,0.035) 0 1px, transparent 1px 3px);
-}
-.theme-latecw .headline { font-size: clamp(38px, 6.2dvh, 52px); line-height: 0.92; }
-.theme-latecw .headline::after { content: ''; display: block; }
-.theme-latecw .line { font-family: var(--f-mono); font-size: 15px; line-height: 1.5; }
-.theme-latecw .date { color: var(--accent); font-size: var(--t-m); }
-.theme-latecw .rule { background: var(--ink); width: 40%; transform: skewX(-24deg); }
-
-.theme-latecw .art::after {
+/* ---- constructivist: Cold War red / black / grey-cream ---- */
+.theme-constructivist { --paper: #dcdad3; --ink: #121212; --accent: #d0021b; }
+.theme-constructivist .texture { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.035) 0 1px, transparent 1px 3px); }
+.theme-constructivist .headline { font-size: clamp(38px, 6.2dvh, 52px); line-height: 0.92; }
+.theme-constructivist .card-story .line,
+.theme-constructivist .more-para { font-family: var(--f-mono); font-size: 14px; line-height: 1.55; }
+.theme-constructivist .date { color: var(--accent); font-size: var(--t-m); }
+.theme-constructivist .rule { background: var(--ink); width: 40%; transform: skewX(-24deg); }
+.theme-constructivist .art::after {
   content: ''; position: absolute; left: -10%; right: -10%; top: 30%; height: 22px;
   background: var(--accent); transform: rotate(7deg);
 }
+.theme-constructivist .chain-arrow { background: var(--accent); }
+
+/* ---- editorial: fallback until Stage 3 ---- */
+.theme-editorial { --paper: #f6f5f1; --ink: #111; --accent: #ff5a1f; }

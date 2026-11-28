@@ -1,0 +1,108 @@
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import type { TimelineCardData } from '../content/types';
+import { ease } from '../lib/motion';
+
+export function TimelineCard({ card, active }: { card: TimelineCardData; active: boolean }) {
+  const track = useRef<HTMLDivElement>(null);
+  const [t, setT] = useState(card.events[0].t);
+  const [touched, setTouched] = useState(false);
+  const reduce = useReducedMotion();
+  const span = card.end - card.start;
+  const pct = (v: number) => ((v - card.start) / span) * 100;
+
+  const idx = Math.max(0, card.events.reduce((acc, e, i) => (e.t <= t + 1e-6 ? i : acc), 0));
+  const ev = card.events[idx];
+
+  const fromX = (clientX: number) => {
+    const r = track.current!.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    setT(card.start + p * span);
+  };
+  const onDown = (e: React.PointerEvent) => {
+    setTouched(true);
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    fromX(e.clientX);
+  };
+  const onMove = (e: React.PointerEvent) => {
+    if ((e.currentTarget as HTMLElement).hasPointerCapture(e.pointerId)) fromX(e.clientX);
+  };
+  const step = (d: 1 | -1) => {
+    setTouched(true);
+    const n = Math.min(card.events.length - 1, Math.max(0, idx + d));
+    setT(card.events[n].t);
+  };
+
+  // Hint: nudge the handle once when the card arrives, until the user touches it.
+  const [nudge, setNudge] = useState(false);
+  useEffect(() => {
+    if (!active || touched || reduce) return;
+    const id = setTimeout(() => setNudge(true), 900);
+    return () => clearTimeout(id);
+  }, [active, touched, reduce]);
+
+  const years: number[] = [];
+  for (let y = Math.ceil(card.start); y <= Math.floor(card.end); y++) years.push(y);
+
+  return (
+    <>
+      <h1 className="tl-headline print" style={{ ['--d' as string]: 0 }}>{card.headline}</h1>
+
+      <div className="tl-event" aria-live="polite">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={idx}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: ease.print }}
+          >
+            <p className="tl-date">{ev.date}</p>
+            <p className="tl-title">{ev.title}</p>
+            <p className="line">{ev.text}</p>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <div
+        className="tl-track"
+        ref={track}
+        role="slider"
+        tabIndex={0}
+        aria-label="Year"
+        aria-valuemin={card.start}
+        aria-valuemax={card.end}
+        aria-valuenow={Math.round(t * 100) / 100}
+        aria-valuetext={`${ev.date}: ${ev.title}`}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowRight') step(1);
+          if (e.key === 'ArrowLeft') step(-1);
+        }}
+        style={{ touchAction: 'pan-y' }}
+      >
+        <div className="tl-rail" />
+        <div className="tl-fill" style={{ transform: `scaleX(${pct(t) / 100})` }} />
+        {card.events.map((e, i) => (
+          <span key={i} className="tl-dot" data-on={i <= idx || undefined} style={{ left: `${pct(e.t)}%` }} />
+        ))}
+        {years.map((y) => (
+          <span key={y} className="tl-year" style={{ left: `${pct(y)}%` }}>{y}</span>
+        ))}
+        <motion.span
+          className="tl-handle"
+          style={{ left: `${pct(t)}%` }}
+          animate={nudge && !touched ? { x: [0, 14, 0, 14, 0] } : { x: 0 }}
+          transition={{ duration: 1.4, ease: 'easeInOut' }}
+        />
+      </div>
+
+      <div className="tl-steps">
+        <button className="step-btn" onClick={() => step(-1)} disabled={idx === 0} aria-label="Previous event">←</button>
+        <span className="tl-count">{idx + 1} / {card.events.length}</span>
+        <button className="step-btn" onClick={() => step(1)} disabled={idx === card.events.length - 1} aria-label="Next event">→</button>
+      </div>
+    </>
+  );
+}

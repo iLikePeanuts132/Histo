@@ -57,7 +57,7 @@
   flex: 0 0 100%;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  display: flex; flex-direction: column; justify-content: flex-end;
+  display: flex; flex-direction: column; justify-content: flex-start;
   padding: var(--sp-4) calc(var(--safe-r) + var(--sp-4)) var(--sp-5) calc(var(--safe-l) + var(--sp-4));
   min-height: 0;
   overflow-y: auto;          /* long text: scroll it, then the next swipe moves the feed */
@@ -68,6 +68,9 @@
 .art { flex: 1 1 auto; min-height: 24px; position: relative; margin: 0 calc(-1 * (var(--safe-r) + var(--sp-4))) var(--sp-4) calc(-1 * (var(--safe-l) + var(--sp-4))); }
 .slot[data-active] .art { animation: artin 700ms var(--ease-out) both; }
 @keyframes artin { from { opacity: 0; transform: translateY(-12px); } }
+
+/* bottom-align without the flex-end overflow trap: long content still scrolls from the top */
+.page-main > :first-child { margin-top: auto; }
 
 /* context pages */
 .page-more { justify-content: flex-start; padding-top: var(--sp-5); }
@@ -143,9 +146,3 @@
   .page-more[data-shown] > * { animation: none; }
 }
 
-/* Notch + home-bar zones are part of the design: each era paints a band there */
-.card::before, .card::after {
-  content: ''; position: absolute; left: 0; right: 0; pointer-events: none;
-}
-.card::before { top: 0; height: var(--safe-t); background: var(--band-top, transparent); }
-.card::after { bottom: 0; height: var(--safe-b); background: var(--band-bottom, transparent); }

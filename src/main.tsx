@@ -10,6 +10,7 @@ import './styles/reset.css';
 import './styles/tokens.css';
 import './styles/feed.css';
 import './styles/eras.css';
+import './styles/cards.css';
 import { App } from './App';
 
 createRoot(document.getElementById('root')!).render(

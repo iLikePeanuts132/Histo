@@ -1,6 +1,11 @@
+import { MotionConfig } from 'framer-motion';
 import { Feed } from './feed/Feed';
-import { sampleCards } from './content/sample';
+import { sampleCards } from './content/cards/sample';
 
 export function App() {
-  return <Feed cards={sampleCards} />;
+  return (
+    <MotionConfig reducedMotion="user">
+      <Feed cards={sampleCards} />
+    </MotionConfig>
+  );
 }

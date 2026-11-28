@@ -87,6 +87,7 @@ Reduced motion: all four collapse to instant opacity changes.
 6. **Cause → effect** — tap to reveal each link of the chain
 7. **Quiz** — 2–4 options, instant feedback + explanation
 8. **Swipe game** — "Which came first?" or "True or false?", swipe left/right through 3–5 items
+Every card can carry extra **context pages** reached by swiping sideways (native horizontal scroll-snap); swiping up/down always moves the feed.
 + system cards: **Recap** (after ~15 min), **Badge unlock**
 
 ## The ~60 cards

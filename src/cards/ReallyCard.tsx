@@ -1,0 +1,35 @@
+import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import type { ReallyCardData } from '../content/types';
+import { stamp, printIn } from '../lib/motion';
+
+export function ReallyCard({ card }: { card: ReallyCardData }) {
+  const [open, setOpen] = useState(false);
+  const result = useRef<HTMLDivElement>(null);
+  // On short screens the explanation can land below the fold: bring it up.
+  useEffect(() => {
+    if (open) setTimeout(() => result.current?.scrollIntoView({ block: 'end', behavior: 'smooth' }), 250);
+  }, [open]);
+  return (
+    <div className="really" data-open={open || undefined}>
+      <p className="really-label print" style={{ ['--d' as string]: 0 }}>Wait,<br />really?</p>
+      <h1 className="claim print" style={{ ['--d' as string]: 1 }}>{card.claim}</h1>
+      {card.date && <p className="date print" style={{ ['--d' as string]: 2 }}>{card.date}</p>}
+
+      <div className="really-reveal" ref={result}>
+        {open ? (
+          <>
+            <motion.div className="verdict-stamp" {...stamp} role="status">{card.verdict}</motion.div>
+            {card.explain.map((t, i) => (
+              <motion.p key={i} className="line" {...printIn(i + 2)}>{t}</motion.p>
+            ))}
+          </>
+        ) : (
+          <button className="big-btn print" style={{ ['--d' as string]: 3 }} onClick={() => setOpen(true)}>
+            Really?
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}

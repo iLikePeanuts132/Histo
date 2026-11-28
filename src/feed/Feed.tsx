@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CardData } from '../content/types';
-import { StoryCard } from '../cards/StoryCard';
-import { themeChrome } from '../content/themes';
+import { eras } from '../content/eras';
+import { CardView } from './CardView';
+
+const KEEP = 2; // cards mounted on each side of the visible one
 
 export function Feed({ cards }: { cards: CardData[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
-  // Observe which card fills the screen. Native scroll-snap does the moving.
+  // Which card fills the screen? Native scroll-snap does the moving; we only observe.
   useEffect(() => {
     const root = ref.current;
     if (!root) return;
@@ -23,9 +25,10 @@ export function Feed({ cards }: { cards: CardData[] }) {
     return () => io.disconnect();
   }, [cards]);
 
-  // Tint Safari's status bar / toolbar to match the card on screen.
+  // Safari's status bar (Dynamic Island area) and toolbar take the paper colour of the card on screen.
   useEffect(() => {
-    const colour = themeChrome[cards[active]?.theme] ?? '#1a1612';
+    const era = eras[cards[active]?.era];
+    const colour = era?.paper ?? '#e9dcc0';
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colour);
     document.documentElement.style.backgroundColor = colour;
     document.body.style.backgroundColor = colour;
@@ -33,18 +36,22 @@ export function Feed({ cards }: { cards: CardData[] }) {
 
   return (
     <main className="feed" ref={ref}>
-      {cards.map((card, i) => (
-        <section
-          key={card.id}
-          className={`slot theme-${card.theme}`}
-          data-index={i}
-          data-active={i === active || undefined}
-          aria-roledescription="card"
-          aria-label={`${i + 1} of ${cards.length}`}
-        >
-          <StoryCard card={card} index={i} total={cards.length} />
-        </section>
-      ))}
+      {cards.map((card, i) => {
+        const era = eras[card.era];
+        const near = Math.abs(i - active) <= KEEP;
+        return (
+          <section
+            key={card.id}
+            className={`slot theme-${era.theme} era-${era.id}`}
+            data-index={i}
+            data-active={i === active || undefined}
+            aria-roledescription="card"
+            aria-label={`${i + 1} of ${cards.length}`}
+          >
+            {near && <CardView card={card} index={i} total={cards.length} active={i === active} />}
+          </section>
+        );
+      })}
     </main>
   );
 }
