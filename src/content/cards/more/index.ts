@@ -4,6 +4,7 @@ import { interwarMore } from './interwar';
 import { wwiiMore } from './wwii';
 import { earlycwMore } from './earlycw';
 import { decolMore } from './decol';
+import { sixtiesMore } from './sixties';
 
 /** Newer cards, English and Polish side by side, one file per era. */
-export const more: Bi[] = [...wwiMore, ...interwarMore, ...wwiiMore, ...earlycwMore, ...decolMore];
+export const more: Bi[] = [...wwiMore, ...interwarMore, ...wwiiMore, ...earlycwMore, ...decolMore, ...sixtiesMore];
