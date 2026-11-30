@@ -4,6 +4,7 @@ import { geoGraticule10, geoOrthographic, geoPath, type GeoPermissibleObjects } 
 import { feature, mesh } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { Place } from '../content/types';
+import { useT } from '../i18n';
 
 // Natural Earth 1:110m (public domain), via the world-atlas package. Loaded once, on demand.
 let cache: Promise<{ land: GeoPermissibleObjects; borders: GeoPermissibleObjects }> | null = null;
@@ -28,6 +29,7 @@ const easeOut = (p: number) => 1 - Math.pow(1 - p, 3);
  */
 export default function Globe({ place, active }: { place: Place; active: boolean }) {
   const reduce = useReducedMotion();
+  const t = useT();
   const [world, setWorld] = useState<Awaited<ReturnType<typeof loadWorld>> | null>(null);
   const target: [number, number] = [-place.at[0], -place.at[1] + 12];
   const [rot, setRot] = useState<[number, number]>([target[0] + 70, target[1] + 8]);
@@ -70,7 +72,7 @@ export default function Globe({ place, active }: { place: Place; active: boolean
 
   return (
     <figure className="globe">
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={`Globe showing ${place.name}`}>
+      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={t.globeAria(place.name)}>
         <defs>
           <pattern id="globe-dots" width="4" height="4" patternUnits="userSpaceOnUse">
             <circle cx="2" cy="2" r="0.95" className="globe-dot" />

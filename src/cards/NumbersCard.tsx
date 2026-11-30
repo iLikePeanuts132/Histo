@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import type { NumbersCardData } from '../content/types';
+import { locale, useLang } from '../i18n';
 
 /** Motion pattern 3 — tick-up: count from 0, slowing down, then the final value slams in. */
 function useTickUp(target: number, run: boolean, ms = 1500) {
@@ -27,7 +28,8 @@ function useTickUp(target: number, run: boolean, ms = 1500) {
 
 export function NumbersCard({ card, active }: { card: NumbersCardData; active: boolean }) {
   const { v, done } = useTickUp(card.value, active);
-  const shown = v.toLocaleString('en-GB', {
+  const { lang } = useLang();
+  const shown = v.toLocaleString(locale(lang), {
     minimumFractionDigits: card.decimals ?? 0,
     maximumFractionDigits: card.decimals ?? 0,
   });

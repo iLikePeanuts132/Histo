@@ -3,12 +3,14 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { TimelineCardData } from '../content/types';
 import { ease } from '../lib/motion';
 import { Burst } from '../game/Burst';
+import { useT } from '../i18n';
 
 export function TimelineCard({ card, active }: { card: TimelineCardData; active: boolean }) {
   const track = useRef<HTMLDivElement>(null);
   const [t, setT] = useState(card.events[0].t);
   const [touched, setTouched] = useState(false);
   const reduce = useReducedMotion();
+  const t9 = useT();
   const span = card.end - card.start;
   const pct = (v: number) => ((v - card.start) / span) * 100;
 
@@ -71,7 +73,7 @@ export function TimelineCard({ card, active }: { card: TimelineCardData; active:
         ref={track}
         role="slider"
         tabIndex={0}
-        aria-label="Year"
+        aria-label={card.ticks ? t9.date : t9.year}
         aria-valuemin={card.start}
         aria-valuemax={card.end}
         aria-valuenow={Math.round(t * 100) / 100}
@@ -102,9 +104,9 @@ export function TimelineCard({ card, active }: { card: TimelineCardData; active:
       </div>
 
       <div className="tl-steps">
-        <button className="step-btn" onClick={() => step(-1)} disabled={idx === 0} aria-label="Previous event">←</button>
+        <button className="step-btn" onClick={() => step(-1)} disabled={idx === 0} aria-label={t9.prevEvent}>←</button>
         <span className="tl-count">{idx + 1} / {card.events.length}</span>
-        <button className="step-btn" onClick={() => step(1)} disabled={idx === card.events.length - 1} aria-label="Next event">→</button>
+        <button className="step-btn" onClick={() => step(1)} disabled={idx === card.events.length - 1} aria-label={t9.nextEvent}>→</button>
       </div>
     </>
   );

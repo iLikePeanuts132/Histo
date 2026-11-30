@@ -189,7 +189,7 @@
 .theme-noughties .art { overflow: hidden; }
 .theme-noughties .art::after {
   /* ticker */
-  content: 'THE 2000s ◆ NEWS AROUND THE CLOCK ◆ THE 2000s ◆ NEWS AROUND THE CLOCK ◆ THE 2000s ◆ NEWS AROUND THE CLOCK ◆ ';
+  content: attr(data-ticker);
   position: absolute; left: 0; bottom: 8px; white-space: nowrap;
   font: 500 12px/1 var(--f-mono); letter-spacing: 0.08em; color: rgba(242,244,247,0.6);
   border-top: 1px solid rgba(242,244,247,0.3); border-bottom: 1px solid rgba(242,244,247,0.3); padding: 6px 0;
@@ -242,3 +242,4 @@
   .slot[data-active].theme-crash .art::after { animation: none; }
   .theme-crash .art::after { display: none; }
 }
+.theme-noughties .really-label { font-size: clamp(40px, min(10dvh, 12.5vw), 84px); }

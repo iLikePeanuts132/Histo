@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import type { CardData } from '../content/types';
 import { eras } from '../content/eras';
 import { CardView } from './CardView';
+import { useT } from '../i18n';
 
 const KEEP = 2; // cards mounted on each side of the visible one
 
 export function Feed({ cards }: { cards: CardData[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const t = useT();
 
   // Which card fills the screen? Native scroll-snap does the moving; we only observe.
   useEffect(() => {
@@ -61,7 +63,7 @@ export function Feed({ cards }: { cards: CardData[] }) {
             data-index={i}
             data-active={i === active || undefined}
             aria-roledescription="card"
-            aria-label={`${i + 1} of ${cards.length}`}
+            aria-label={t.cardOf(i + 1, cards.length)}
           >
             {near && <CardView card={card} index={i} total={cards.length} active={i === active} />}
           </section>

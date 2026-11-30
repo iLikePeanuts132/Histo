@@ -3,9 +3,11 @@ import { motion } from 'framer-motion';
 import type { ReallyCardData } from '../content/types';
 import { stamp, printIn } from '../lib/motion';
 import { Burst } from '../game/Burst';
+import { useT } from '../i18n';
 
 export function ReallyCard({ card }: { card: ReallyCardData }) {
   const [open, setOpen] = useState(false);
+  const t = useT();
   const result = useRef<HTMLDivElement>(null);
   // On short screens the explanation can land below the fold: bring it up.
   useEffect(() => {
@@ -13,7 +15,7 @@ export function ReallyCard({ card }: { card: ReallyCardData }) {
   }, [open]);
   return (
     <div className="really" data-open={open || undefined}>
-      <p className="really-label print" style={{ ['--d' as string]: 0 }}>Wait,<br />really?</p>
+      <p className="really-label print" style={{ ['--d' as string]: 0 }}>{t.waitReally[0]}<br />{t.waitReally[1]}</p>
       <h1 className="claim print" style={{ ['--d' as string]: 1 }}>{card.claim}</h1>
       {card.date && <p className="date print" style={{ ['--d' as string]: 2 }}>{card.date}</p>}
 
@@ -30,7 +32,7 @@ export function ReallyCard({ card }: { card: ReallyCardData }) {
           </>
         ) : (
           <button className="big-btn print" style={{ ['--d' as string]: 3 }} onClick={() => setOpen(true)}>
-            Really?
+            {t.really}
           </button>
         )}
       </div>

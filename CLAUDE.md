@@ -8,6 +8,7 @@ The full build plan lives in `PLAN.md`.
 - Work in stages (see `PLAN.md`). After each stage: commit, push, confirm the GitHub Actions deploy succeeded, give the live URL, then STOP and wait for "go".
 - Design and check everything at 390×844 first (Playwright, iPhone emulation).
 - Card content lives in `src/content/` data files, never hard-coded in components.
+- Two languages: English and Polish. Every card needs Polish text in `src/content/cards/pl.ts` (same id, words only; numbers, dates-as-data, coordinates and answers come from the English card). Interface strings live in `src/i18n/index.tsx`. Write natural Polish, not literal translation; EN "trillion" = PL "bilion", EN "billion" = PL "miliard". Never translate a quote without keeping the original.
 
 ## iPhone / Safari requirements
 - Installable PWA: manifest, apple-touch-icon, `apple-mobile-web-app-capable`, service worker for offline use after first load.

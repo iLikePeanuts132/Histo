@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useMotionValue, useTransform, type PanInfo } f
 import type { SwipeCardData, SwipeItem } from '../content/types';
 import { stamp, printIn } from '../lib/motion';
 import { Burst } from '../game/Burst';
+import { useT } from '../i18n';
 
 type Phase = { kind: 'ask' } | { kind: 'feedback'; right: boolean; dir: 1 | -1 } | { kind: 'done' };
 
@@ -20,6 +21,7 @@ interface ItemProps {
  * previous card can never drag the next one with it.
  */
 function Item({ item, tf, a, b, phase, onChoose }: ItemProps) {
+  const t = useT();
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-160, 160], [-10, 10]);
   const leftOp = useTransform(x, [-110, -30], [1, 0]);
@@ -58,12 +60,12 @@ function Item({ item, tf, a, b, phase, onChoose }: ItemProps) {
         <p className="swipe-text">{item.text}</p>
       ) : (
         <p className="swipe-text">
-          Which came first?<br /><b>← {a}</b><br />or<br /><b>{b} →</b>
+          {t.whichFirst}<br /><b>← {a}</b>{t.or}<br /><b>{b} →</b>
         </p>
       )}
       {phase.kind === 'feedback' && (
         <motion.span className={`verdict-stamp in-item ${phase.right ? '' : 'is-wrong'}`} {...stamp}>
-          {phase.right ? 'Right' : 'Wrong'}
+          {phase.right ? t.right : t.wrong}
         </motion.span>
       )}
     </motion.div>
@@ -74,9 +76,10 @@ export function SwipeCard({ card }: { card: SwipeCardData }) {
   const [i, setI] = useState(0);
   const [score, setScore] = useState(0);
   const [phase, setPhase] = useState<Phase>({ kind: 'ask' });
+  const t = useT();
   const item = card.items[i];
   const tf = card.mode === 'truefalse';
-  const [a, b] = tf ? ['False', 'True'] : item ? item.text.split(' | ') : ['', ''];
+  const [a, b] = tf ? [t.false, t.true] : item ? item.text.split(' | ') : ['', ''];
 
   /** dir 1 = right (True / B first), -1 = left (False / A first) */
   const choose = (dir: 1 | -1) => {
@@ -101,8 +104,8 @@ export function SwipeCard({ card }: { card: SwipeCardData }) {
           <motion.p className="swipe-score" {...stamp}>{score}/{card.items.length}</motion.p>
           {score >= card.items.length - 1 && <Burst big={perfect} />}
         </div>
-        <p className="line">{perfect ? 'Clean sweep.' : score >= card.items.length - 1 ? 'Nearly flawless.' : 'History is sneaky like that.'}</p>
-        <button className="big-btn is-quiet" onClick={restart}>Play again</button>
+        <p className="line">{perfect ? t.sweep : score >= card.items.length - 1 ? t.nearly : t.sneaky}</p>
+        <button className="big-btn is-quiet" onClick={restart}>{t.playAgain}</button>
       </div>
     );
   }
@@ -135,7 +138,7 @@ export function SwipeCard({ card }: { card: SwipeCardData }) {
           <>
             <motion.p className="line swipe-note" {...printIn(0)}>{item.note}</motion.p>
             <button className="big-btn" onClick={next}>
-              {i + 1 >= card.items.length ? 'See score' : 'Next'}
+              {i + 1 >= card.items.length ? t.seeScore : t.next}
             </button>
           </>
         )}

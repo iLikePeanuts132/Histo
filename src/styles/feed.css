@@ -194,3 +194,16 @@
   .side > * { opacity: 1; transform: none; }
   .slot[data-active] .side > * { animation: none; }
 }
+
+/* ---------- top bar: language switch + counter ---------- */
+.top-right { display: flex; align-items: baseline; gap: var(--sp-3); }
+.lang-switch {
+  position: relative; display: inline-flex; gap: 4px;
+  font: inherit; letter-spacing: inherit; text-transform: inherit;
+  padding: 0 2px;
+}
+.lang-switch::before { content: ''; position: absolute; inset: -16px -10px; } /* 44px+ tap area */
+.lang-switch span { opacity: 0.45; transition: opacity 160ms; }
+.lang-switch span[data-on] { opacity: 1; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.lang-switch:active { transform: scale(0.92); }
+.theme-noughties .lang-switch span[data-on] { text-decoration-color: var(--accent); }

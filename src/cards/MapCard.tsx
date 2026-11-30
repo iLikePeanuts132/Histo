@@ -3,12 +3,14 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { MapCardData } from '../content/types';
 import * as geo from '../maps/westernFront';
 import { ease } from '../lib/motion';
+import { useT } from '../i18n';
 
 /** Motion pattern 2 — redraw: each new line draws itself; the previous one stays as a ghost. */
 export default function MapCard({ card, active }: { card: MapCardData; active: boolean }) {
   const [f, setF] = useState(0);
   const [auto, setAuto] = useState(true);
   const reduce = useReducedMotion();
+  const t = useT();
   const frame = card.frames[f];
   const prev = f > 0 ? card.frames[f - 1] : null;
 
@@ -27,7 +29,7 @@ export default function MapCard({ card, active }: { card: MapCardData; active: b
       <h1 className="map-headline print" style={{ ['--d' as string]: 0 }}>{card.headline}</h1>
       <div className="map-wrap">
         <svg viewBox={`0 0 ${geo.width} ${geo.height}`} className="map" role="img"
-          aria-label={`Map: ${frame.label}. ${frame.caption}`}>
+          aria-label={`${t.mapAria}: ${frame.label}. ${frame.caption}`}>
           <defs>
             <pattern id={`hatch-${card.id}`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
               <line x1="0" y1="0" x2="0" y2="6" className="map-hatch" />
@@ -62,7 +64,7 @@ export default function MapCard({ card, active }: { card: MapCardData; active: b
 
           {geo.labels.map((l) => {
             const [x, y] = geo.project(l.at);
-            return <text key={l.text} x={x} y={y} className={`map-label is-${l.kind}`}>{l.text}</text>;
+            return <text key={l.text} x={x} y={y} className={`map-label is-${l.kind}`}>{t.map[l.text] ?? l.text}</text>;
           })}
 
           {prev && <path d={geo.toPath(prev.line)} className="map-ghost" />}
@@ -82,12 +84,12 @@ export default function MapCard({ card, active }: { card: MapCardData; active: b
             return (
               <g key={c.name}>
                 <rect x={x - 2.5} y={y - 2.5} width="5" height="5" className="map-city" />
-                <text x={end ? x - 6 : x + 6} y={y + 3.5} textAnchor={end ? 'end' : 'start'} className="map-city-label">{c.name}</text>
+                <text x={end ? x - 6 : x + 6} y={y + 3.5} textAnchor={end ? 'end' : 'start'} className="map-city-label">{t.map[c.name] ?? c.name}</text>
               </g>
             );
           })}
         </svg>
-        <span className="map-note">Schematic</span>
+        <span className="map-note">{t.schematic}</span>
       </div>
 
       <div className="map-caption" aria-live="polite">
@@ -100,7 +102,7 @@ export default function MapCard({ card, active }: { card: MapCardData; active: b
         </AnimatePresence>
       </div>
 
-      <div className="map-steps" role="tablist" aria-label="Date">
+      <div className="map-steps" role="tablist" aria-label={t.date}>
         {card.frames.map((fr, i) => (
           <button key={fr.label} role="tab" aria-selected={i === f} className="map-step" data-on={i === f || undefined} onClick={() => pick(i)}>
             {fr.label}

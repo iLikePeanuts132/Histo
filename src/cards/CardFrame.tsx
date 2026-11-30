@@ -1,6 +1,7 @@
 import { lazy, Suspense, useRef, useState, type ReactNode } from 'react';
 import type { CardData, ContextPage } from '../content/types';
 import { useWide } from '../lib/useWide';
+import { useLang, useT } from '../i18n';
 
 const Globe = lazy(() => import('../maps/Globe'));
 
@@ -10,6 +11,19 @@ interface Props {
   total: number;
   active: boolean;
   children: ReactNode; // the card's main page
+}
+
+/** EN | PL switch. Small text, but a 44px tap target. */
+function LangSwitch() {
+  const { lang, setLang } = useLang();
+  const t = useT();
+  return (
+    <button className="lang-switch" onClick={() => setLang(lang === 'en' ? 'pl' : 'en')} aria-label={t.switchTo}>
+      <span data-on={lang === 'en' || undefined}>EN</span>
+      <span aria-hidden="true">|</span>
+      <span data-on={lang === 'pl' || undefined}>PL</span>
+    </button>
+  );
 }
 
 function MorePage({ m, n }: { m: ContextPage; n: number }) {
@@ -43,6 +57,7 @@ function MorePage({ m, n }: { m: ContextPage; n: number }) {
  */
 export function CardFrame({ card, index, total, active, children }: Props) {
   const wide = useWide();
+  const t = useT();
   const pager = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
   const more = card.more ?? [];
@@ -71,8 +86,11 @@ export function CardFrame({ card, index, total, active, children }: Props) {
       <div className="texture" aria-hidden="true" />
       <header className="card-top">
         <span className="kicker">{card.kicker}</span>
-        <span className="counter">
-          {String(index + 1).padStart(2, '0')}/{String(total).padStart(2, '0')}
+        <span className="top-right">
+          <LangSwitch />
+          <span className="counter">
+            {String(index + 1).padStart(2, '0')}/{String(total).padStart(2, '0')}
+          </span>
         </span>
       </header>
 
@@ -103,7 +121,7 @@ export function CardFrame({ card, index, total, active, children }: Props) {
           {hasWhere && (
             <section className="page page-more page-where" data-shown={page === pages - 1 || undefined}>
               <p className="more-label">
-                <span className="more-num">{String(pages).padStart(2, '0')}</span> Where
+                <span className="more-num">{String(pages).padStart(2, '0')}</span> {t.where}
               </p>
               {page >= pages - 2 && globe}
             </section>
@@ -112,7 +130,7 @@ export function CardFrame({ card, index, total, active, children }: Props) {
       )}
 
       <footer className="card-foot">
-        <span className="source">Source — {card.source}</span>
+        <span className="source">{t.source} — {card.source}</span>
         {!wide && pages > 1 && (
           <div className="pager-nav">
             <div className="dots" aria-hidden="true">
@@ -121,19 +139,19 @@ export function CardFrame({ card, index, total, active, children }: Props) {
               ))}
             </div>
             {page < pages - 1 ? (
-              <button className="more-btn" onClick={() => goTo(page + 1)} aria-label="More about this">
-                {page === pages - 2 && hasWhere ? 'Where' : 'More'} <span aria-hidden="true">→</span>
+              <button className="more-btn" onClick={() => goTo(page + 1)} aria-label={t.moreAria}>
+                {page === pages - 2 && hasWhere ? t.where : t.more} <span aria-hidden="true">→</span>
               </button>
             ) : (
-              <button className="more-btn" onClick={() => goTo(0)} aria-label="Back to the start of this card">
-                <span aria-hidden="true">←</span> Back
+              <button className="more-btn" onClick={() => goTo(0)} aria-label={t.backAria}>
+                <span aria-hidden="true">←</span> {t.back}
               </button>
             )}
           </div>
         )}
       </footer>
-      {index === 0 && page === 0 && !wide && <p className="hint" aria-hidden="true">↑ next card · ← more</p>}
-      {index === 0 && wide && <p className="hint" aria-hidden="true">Scroll or press ↓ for the next card</p>}
+      {index === 0 && page === 0 && !wide && <p className="hint" aria-hidden="true">{t.hintPhone}</p>}
+      {index === 0 && wide && <p className="hint" aria-hidden="true">{t.hintWide}</p>}
     </article>
   );
 }
