@@ -211,7 +211,7 @@ export const sixtiesMore: Bi[] = [
     en: {
       id: 'sixties-six-day-war', type: 'story', era: 'sixties', y: 1967.43,
       kicker: 'Middle East',
-      headline: 'In six days, Israel triples the land it controls',
+      headline: 'In six days, Israel takes Sinai, Gaza, the West Bank and the Golan',
       lines: [
         'Facing a build-up of Egyptian troops, Israel struck first on 5 June 1967, destroying most of Egypt’s air force on the ground in a few hours.',
         'By 10 June it held Sinai, Gaza, the West Bank, East Jerusalem and the Golan Heights.',
@@ -229,7 +229,7 @@ export const sixtiesMore: Bi[] = [
     },
     pl: {
       kicker: 'Bliski Wschód',
-      headline: 'W sześć dni Izrael potraja kontrolowane terytorium',
+      headline: 'W sześć dni Izrael zajmuje Synaj, Gazę, Zachodni Brzeg i Golan',
       lines: [
         'Wobec koncentracji wojsk egipskich Izrael uderzył pierwszy, 5 czerwca 1967 roku, i w kilka godzin zniszczył na ziemi większość egipskiego lotnictwa.',
         'Do 10 czerwca zajął Synaj, Strefę Gazy, Zachodni Brzeg, Wschodnią Jerozolimę i Wzgórza Golan.',
@@ -572,6 +572,7 @@ export const sixtiesMore: Bi[] = [
       id: 'sixties-which-first', type: 'swipe', era: 'sixties', mode: 'first', y: 1977,
       kicker: 'Which came first?',
       headline: 'The 60s and 70s: which came first?',
+      where: { name: 'Berlin', at: [13.4, 52.52] },
       source: 'Wikipedia: Apollo 11; Woodstock; Prague Spring; May 68; Berlin Wall; Assassination of John F. Kennedy; Fall of Saigon; Death of Francisco Franco',
       items: [
         { text: 'Moon landing | Woodstock', answer: true, note: 'Apollo 11 landed on 20 July 1969. Woodstock started on 15 August 1969.' },
@@ -581,6 +582,7 @@ export const sixtiesMore: Bi[] = [
       ],
     },
     pl: {
+      where: { name: 'Berlin' },
       kicker: 'Co było wcześniej?',
       headline: 'Lata 60. i 70.: co było wcześniej?',
       items: [

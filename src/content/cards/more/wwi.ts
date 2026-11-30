@@ -71,7 +71,7 @@ export const wwiMore: Bi[] = [
     en: {
       id: 'wwi-legions', type: 'story', era: 'wwi', y: 1914.6,
       kicker: 'Kraków · Oleandry',
-      headline: '144 riflemen march out of Kraków to fight for Poland',
+      headline: 'A company of riflemen marches out of Kraków to fight for Poland',
       lines: [
         'Poland had not existed for 119 years. Józef Piłsudski bet that a war between its three occupiers was the chance to change that.',
         'On 6 August 1914 his First Cadre Company crossed from Austrian Galicia into Russian Poland. It was the seed of the Polish Legions.',
@@ -90,7 +90,7 @@ export const wwiMore: Bi[] = [
     },
     pl: {
       kicker: 'Kraków · Oleandry',
-      headline: 'Ze 144 strzelców rodzą się Legiony',
+      headline: 'Z jednej kompanii strzelców rodzą się Legiony',
       lines: [
         'Polski nie było od 119 lat. Józef Piłsudski postawił na to, że wojna między trzema zaborcami jest szansą, żeby to zmienić.',
         '6 sierpnia 1914 roku jego Pierwsza Kompania Kadrowa przekroczyła granicę z austriackiej Galicji do zaboru rosyjskiego. Z niej wyrosły Legiony Polskie.',
@@ -536,9 +536,11 @@ export const wwiMore: Bi[] = [
       options: ['About 1 million', 'About 3 million', 'About 9 million', 'About 30 million'],
       answer: 2,
       explain: 'Around 9 million, with estimates up to about 11 million. Millions of civilians died too. Over 2 million Germans, nearly 1.4 million French and close to a million from the British Empire were among the soldiers killed.',
+      where: { name: 'Douaumont Ossuary, Verdun', at: [5.43, 49.21] },
       source: 'Wikipedia: World War I casualties',
     },
     pl: {
+      where: { name: 'Ossuarium w Douaumont, Verdun' },
       kicker: 'Szybki quiz · Cena',
       question: 'Ilu mniej więcej żołnierzy zginęło w I wojnie światowej?',
       options: ['Około 1 miliona', 'Około 3 milionów', 'Około 9 milionów', 'Około 30 milionów'],
@@ -550,6 +552,7 @@ export const wwiMore: Bi[] = [
       id: 'wwi-which-first', type: 'swipe', era: 'wwi', mode: 'first', y: 1918.85,
       kicker: 'Which came first?',
       headline: 'The Great War: which came first?',
+      where: { name: 'Europe', at: [14.0, 48.0] },
       source: 'Wikipedia: Gallipoli campaign; Sinking of the RMS Lusitania; Battle of Verdun; Battle of the Somme; February Revolution; American entry into World War I; Battle of Tannenberg; Zimmermann Telegram',
       items: [
         { text: 'Lusitania sinks | Gallipoli landings', answer: false, note: 'The Gallipoli landings came first, on 25 April 1915. The Lusitania sank on 7 May 1915.' },
@@ -559,6 +562,7 @@ export const wwiMore: Bi[] = [
       ],
     },
     pl: {
+      where: { name: 'Europa' },
       kicker: 'Co było wcześniej?',
       headline: 'Wielka Wojna: co było wcześniej?',
       items: [

@@ -6,9 +6,9 @@ export const earlycw: CardData[] = [
     type: 'numbers',
     era: 'earlycw',
     kicker: 'Berlin',
-    value: 2.3,
+    value: 2.1,
     decimals: 1,
-    unit: 'million US short tons',
+    unit: 'million tonnes',
     headline: 'Flown into West Berlin by the airlift',
     lines: [
       'In June 1948 the Soviets cut every road, railway and canal into West Berlin. The city had food for about five weeks.',

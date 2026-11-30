@@ -43,6 +43,7 @@ export const nineties: CardData[] = [
     mode: 'first',
     kicker: 'Which came first?',
     headline: 'The 90s: which came first?',
+    where: { name: 'Maastricht', at: [5.69, 50.85] },
     source: 'Wikipedia: Dissolution of the Soviet Union; Dolly (sheep); Google; Good Friday Agreement; Enlargement of NATO; Maastricht Treaty; Channel Tunnel',
     items: [
       { text: 'Berlin Wall falls | USSR collapses', answer: true, note: 'The Wall fell on 9 November 1989. The Soviet Union was dissolved on 26 December 1991.' },

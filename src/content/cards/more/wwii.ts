@@ -195,7 +195,7 @@ export const wwiiMore: Bi[] = [
       where: { name: 'Oświęcim', at: [19.2, 50.03] },
       explain: [
         'Witold Pilecki of the Polish underground walked into a German round-up in Warsaw on purpose. Inside the camp he organised a resistance network and smuggled out reports.',
-        'He escaped in April 1943. In 1948 the communist authorities in Poland executed him as a “Western spy”.',
+        'He escaped in April 1943. In 1948 the communist authorities in Poland executed him on charges of spying for the West.',
       ],
       source: 'Wikipedia: Witold Pilecki; Pilecki\'s Report',
     },
@@ -207,7 +207,7 @@ export const wwiiMore: Bi[] = [
       where: { name: 'Oświęcim' },
       explain: [
         'Witold Pilecki z polskiego podziemia celowo wpadł w niemiecką łapankę w Warszawie. W obozie zbudował siatkę konspiracyjną i przemycał na zewnątrz raporty.',
-        'Uciekł w kwietniu 1943 roku. W 1948 roku komunistyczne władze Polski straciły go jako „zachodniego szpiega”.',
+        'Uciekł w kwietniu 1943 roku. W 1948 roku komunistyczne władze Polski straciły go pod zarzutem szpiegostwa na rzecz Zachodu.',
       ],
     },
   },
@@ -605,6 +605,7 @@ export const wwiiMore: Bi[] = [
       id: 'wwii-truefalse', type: 'swipe', era: 'wwii', mode: 'truefalse', y: 1945.7,
       kicker: 'True or false',
       headline: 'World War II: true or false?',
+      where: { name: 'Krojanty, Poland', at: [17.63, 53.72] },
       source: 'Wikipedia: Charge at Krojanty; World War II casualties of the Soviet Union; Hiroo Onoda; Victory Day (9 May)',
       items: [
         { text: 'In 1939 Polish cavalry charged German tanks with lances.', answer: false, note: 'False. It is a myth spread by German and Italian propaganda. At Krojanty, Polish uhlans charged German infantry and were then hit by armoured cars.' },
@@ -614,6 +615,7 @@ export const wwiiMore: Bi[] = [
       ],
     },
     pl: {
+      where: { name: 'Krojanty' },
       kicker: 'Prawda czy fałsz',
       headline: 'II wojna światowa: prawda czy fałsz?',
       items: [

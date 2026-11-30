@@ -270,7 +270,7 @@ export const pl: Translations = {
   /* ───────────── Wczesna zimna wojna ───────────── */
   'earlycw-airlift': {
     kicker: 'Berlin',
-    unit: 'mln ton amerykańskich',
+    unit: 'mln ton',
     headline: 'Tyle przywiózł do Berlina Zachodniego most powietrzny',
     lines: [
       'W czerwcu 1948 roku Sowieci odcięli wszystkie drogi, tory i kanały prowadzące do Berlina Zachodniego. Żywności starczyłoby na jakieś pięć tygodni.',
@@ -528,6 +528,7 @@ export const pl: Translations = {
     ],
   },
   'nineties-which-first': {
+    where: { name: 'Maastricht' },
     kicker: 'Co było wcześniej?',
     headline: 'Lata 90.: co było wcześniej?',
     items: [

@@ -56,7 +56,7 @@ export const latecwMore: Bi[] = [
       more: [{
         label: 'The Soviet Vietnam',
         paras: [
-          'The US, Pakistan and Saudi Arabia armed the mujahideen fighters. About 15,000 Soviet soldiers died, and over a million Afghans.',
+          'The US, Pakistan and Saudi Arabia armed the mujahideen fighters. About 15,000 Soviet soldiers died. Estimates of Afghan deaths run from several hundred thousand to two million.',
           'The US led a boycott of the 1980 Moscow Olympics. The last Soviet troops left in February 1989.',
         ],
         facts: [{ k: 'Invasion', v: 'Dec 1979' }, { k: 'Soviet dead', v: '≈15,000' }, { k: 'Withdrawal', v: 'Feb 1989' }],
@@ -74,7 +74,7 @@ export const latecwMore: Bi[] = [
       more: [{
         label: 'Sowiecki Wietnam',
         paras: [
-          'USA, Pakistan i Arabia Saudyjska uzbrajały mudżahedinów. Zginęło około 15 tysięcy żołnierzy sowieckich i ponad milion Afgańczyków.',
+          'USA, Pakistan i Arabia Saudyjska uzbrajały mudżahedinów. Zginęło około 15 tysięcy żołnierzy sowieckich. Liczbę zabitych Afgańczyków szacuje się od kilkuset tysięcy do dwóch milionów.',
           'USA poprowadziły bojkot olimpiady w Moskwie w 1980 roku. Ostatni żołnierze sowieccy wyjechali w lutym 1989 roku.',
         ],
         facts: [{ k: 'Inwazja', v: 'gru 1979' }, { k: 'Zabici Sowieci', v: '≈15 tys.' }, { k: 'Wycofanie', v: 'lut 1989' }],
@@ -87,7 +87,7 @@ export const latecwMore: Bi[] = [
       kicker: 'St Peter’s Square',
       headline: 'John Paul II is shot in St Peter’s Square',
       lines: [
-        'As the pope rode through the crowd in an open car, a Turkish gunman, Mehmet Ali Ağca, shot him four times.',
+        'As the pope rode through the crowd in an open car, a Turkish gunman, Mehmet Ali Ağca, shot him in the abdomen at close range.',
         'He survived after hours of surgery. Two years later he visited Ağca in prison and forgave him.',
       ],
       date: '13 May 1981',
@@ -105,7 +105,7 @@ export const latecwMore: Bi[] = [
       kicker: 'Plac Świętego Piotra',
       headline: 'Zamach na Jana Pawła II na placu Świętego Piotra',
       lines: [
-        'Gdy papież przejeżdżał przez tłum odkrytym samochodem, turecki zamachowiec Mehmet Ali Ağca oddał do niego strzały. Trafił cztery razy.',
+        'Gdy papież przejeżdżał przez tłum odkrytym samochodem, turecki zamachowiec Mehmet Ali Ağca postrzelił go z bliska w brzuch.',
         'Jan Paweł II przeżył po wielogodzinnej operacji. Dwa lata później odwiedził Ağcę w więzieniu i mu przebaczył.',
       ],
       date: '13 maja 1981',

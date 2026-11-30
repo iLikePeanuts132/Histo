@@ -540,6 +540,7 @@ export const interwarMore: Bi[] = [
       id: 'interwar-truefalse', type: 'swipe', era: 'interwar', mode: 'truefalse', y: 1938.9,
       kicker: 'True or false',
       headline: 'Between the wars: true or false?',
+      where: { name: 'League of Nations, Geneva', at: [6.14, 46.2] },
       source: 'Wikipedia: League of Nations; Prohibition in the United States; Adolf Hitler; Gdynia',
       items: [
         { text: 'The United States was a member of the League of Nations.', answer: false, note: 'False. It was President Wilson’s idea, but the US Senate refused to join.' },
@@ -549,6 +550,7 @@ export const interwarMore: Bi[] = [
       ],
     },
     pl: {
+      where: { name: 'Liga Narodów, Genewa' },
       kicker: 'Prawda czy fałsz',
       headline: 'Dwudziestolecie: prawda czy fałsz?',
       items: [
