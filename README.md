@@ -12,7 +12,7 @@
 
 Swipe up for the next card. Swipe sideways for more about the one you're on. Each card is a short, specific piece of history written like a sharp friend explaining it: no textbook tone, no hype, and a source line on every card.
 
-- **11 eras**, from the First World War to the 2020s, with Poland and Central Europe in the story rather than in a footnote.
+- **225 cards across 11 eras**, from the First World War to the 2020s, with Poland and Central Europe in the story rather than in a footnote.
 - **8 card types**, mixed so the feed never repeats itself.
 - **Every era looks like its own time**: WWI cards are set like a 1914 broadsheet, the 90s like a CRT screen, 2008 on salmon financial paper.
 - **Interactive**: drag through timelines, watch front lines redraw on a map, swipe true-or-false games, and spin a globe to where it happened.
@@ -141,7 +141,7 @@ The app is served under `/Histo/` (see `base` in `vite.config.ts`), so open `htt
 - [x] A visual theme for each of the 11 eras; tablet and laptop layout
 - [x] English and Polish
 - [x] Game layer: XP, daily streak, combos, era badges, rare golden cards, likes and a Collection, wrong answers coming back later, a session recap
-- [ ] Full content (about 60 cards) and a full fact-check pass
+- [x] Full content: 225 cards across 11 eras, every one in English and Polish, fact-checked as written
 - [ ] Installable PWA: offline mode, icons, splash screens
 
 ## Credits

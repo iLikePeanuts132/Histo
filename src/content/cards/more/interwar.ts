@@ -82,7 +82,7 @@ export const interwarMore: Bi[] = [
       more: [{
         label: 'The split',
         paras: [
-          'In 1922 Poland received about a third of the disputed land, but with it most of the region’s mines and heavy industry, including Katowice.',
+          'In 1922 Poland received only about a quarter of the land, but with it most of the region’s coal mines and heavy industry, including Katowice.',
           'It made Polish Silesia the industrial heart of the new state.',
         ],
         facts: [{ k: 'Uprisings', v: '3' }, { k: 'Plebiscite', v: '20 Mar 1921' }, { k: 'Split', v: '1922' }],
@@ -100,7 +100,7 @@ export const interwarMore: Bi[] = [
       more: [{
         label: 'Podział',
         paras: [
-          'W 1922 roku Polska dostała mniej więcej jedną trzecią spornego obszaru, ale za to większość kopalń i ciężkiego przemysłu, razem z Katowicami.',
+          'W 1922 roku Polska dostała tylko około jednej czwartej obszaru, ale za to większość kopalń węgla i ciężkiego przemysłu, razem z Katowicami.',
           'Dzięki temu polski Śląsk stał się przemysłowym sercem nowego państwa.',
         ],
         facts: [{ k: 'Powstania', v: '3' }, { k: 'Plebiscyt', v: '20 mar 1921' }, { k: 'Podział', v: '1922' }],

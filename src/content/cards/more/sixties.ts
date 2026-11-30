@@ -601,7 +601,7 @@ export const sixtiesMore: Bi[] = [
       where: { name: 'Vatican City', at: [12.45, 41.9] },
       explain: [
         'Karol Wojtyła, Archbishop of Kraków, became John Paul II. The last non-Italian pope had been elected in 1522.',
-        'In June 1979 he visited Poland. A third of the country saw him in person, and at a mass in Warsaw he prayed for the Spirit to “renew the face of the earth. This earth.”',
+        'In June 1979 he visited Poland. By common estimates about a third of the country saw him in person, and at a mass in Warsaw he prayed for the Spirit to “renew the face of the earth. This earth.”',
       ],
       source: 'Wikipedia: Pope John Paul II; Pope John Paul II’s 1979 visit to Poland',
     },
@@ -613,7 +613,7 @@ export const sixtiesMore: Bi[] = [
       where: { name: 'Watykan' },
       explain: [
         'Metropolita krakowski Karol Wojtyła został Janem Pawłem II. Poprzedniego papieża spoza Włoch wybrano w 1522 roku.',
-        'W czerwcu 1979 roku przyjechał do Polski. Na własne oczy zobaczyła go jedna trzecia kraju, a na placu Zwycięstwa w Warszawie wołał: „Niech zstąpi Duch Twój! I odnowi oblicze ziemi. Tej ziemi!”.',
+        'W czerwcu 1979 roku przyjechał do Polski. Według częstych szacunków na własne oczy zobaczyła go mniej więcej jedna trzecia kraju, a na placu Zwycięstwa w Warszawie wołał: „Niech zstąpi Duch Twój! I odnowi oblicze ziemi. Tej ziemi!”.',
       ],
     },
   },
