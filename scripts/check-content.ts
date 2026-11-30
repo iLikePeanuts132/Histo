@@ -1,0 +1,47 @@
+/* Content checks, run before every build (npm run check). Fails loudly on:
+   duplicate ids, missing Polish text, Polish arrays that don't line up with the English,
+   quiz answers out of range, sober cards without sources, etc. */
+import { allCards, pl } from '../src/content/cards';
+
+const errors: string[] = [];
+const warn: string[] = [];
+const ids = new Set<string>();
+
+function cmp(id: string, path: string, en: unknown, o: unknown) {
+  if (o === undefined) return;
+  if (Array.isArray(en)) {
+    if (!Array.isArray(o)) return errors.push(`${id}: ${path} should be an array in PL`);
+    if (o.length !== en.length) errors.push(`${id}: ${path} has ${en.length} items in EN but ${o.length} in PL`);
+    en.forEach((e, i) => cmp(id, `${path}[${i}]`, e, o[i]));
+  } else if (en && typeof en === 'object') {
+    for (const k of Object.keys(o as object)) {
+      if (!(k in (en as object))) errors.push(`${id}: PL has "${path}.${k}" which EN lacks`);
+      else cmp(id, `${path}.${k}`, (en as Record<string, unknown>)[k], (o as Record<string, unknown>)[k]);
+    }
+  }
+}
+
+for (const c of allCards) {
+  if (ids.has(c.id)) errors.push(`duplicate id ${c.id}`);
+  ids.add(c.id);
+  if (!c.source) errors.push(`${c.id}: no source`);
+  const o = pl[c.id];
+  if (!o) errors.push(`${c.id}: no Polish text`);
+  else cmp(c.id, '', c, o);
+  if (c.type === 'quiz' && (c.answer < 0 || c.answer >= c.options.length)) errors.push(`${c.id}: answer out of range`);
+  if (c.type === 'swipe' && c.mode === 'first' && c.items.some((it) => !it.text.includes(' | '))) errors.push(`${c.id}: "first" items need "A | B"`);
+  if (c.type === 'timeline') {
+    for (const e of c.events) if (e.t < c.start || e.t > c.end) errors.push(`${c.id}: event "${e.title}" outside range`);
+  }
+  if (!c.where && c.type !== 'timeline') warn.push(`${c.id}: no globe place`);
+}
+
+const byEra: Record<string, number> = {};
+for (const c of allCards) byEra[c.era] = (byEra[c.era] ?? 0) + 1;
+console.log(`${allCards.length} cards`, byEra);
+if (warn.length) console.log(`${warn.length} warnings:\n  ` + warn.join('\n  '));
+if (errors.length) {
+  console.error(`\n${errors.length} errors:\n  ` + errors.join('\n  '));
+  process.exit(1);
+}
+console.log('content OK');

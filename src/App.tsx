@@ -1,8 +1,7 @@
 import { useMemo } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Feed } from './feed/Feed';
-import { allCards } from './content/cards';
-import { pl } from './content/cards/pl';
+import { allCards, pl } from './content/cards';
 import { localize } from './content/localize';
 import { LangProvider, useLang } from './i18n';
 import { FxLayer } from './game/FxLayer';

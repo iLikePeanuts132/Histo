@@ -30,6 +30,7 @@ interface Base {
   kicker: string;   // place or topic, shown top-left
   source: string;
   sober?: boolean;  // tragedies: no wit, no rewards
+  y?: number;       // year (decimal ok) for ordering inside an era
   where?: Place;
   more?: ContextPage[];
 }

@@ -13,6 +13,9 @@ export type Overlay<T> = T extends string
 export type CardOverlay = Overlay<CardData>;
 export type Translations = Record<string, CardOverlay>;
 
+/** A card written in both languages side by side. */
+export interface Bi { en: CardData; pl: CardOverlay }
+
 /**
  * Polish typesetting: a one-letter word (w, z, i, a, o, u…) must not end a line,
  * so glue it to the next word with a no-break space.
