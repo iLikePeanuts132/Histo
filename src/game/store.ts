@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import type { CardData, EraId } from '../content/types';
 import { allCards } from '../content/cards';
 import { storage } from '../lib/storage';
+import { reconcileOrder, shuffleIds } from '../feed/order';
 
 /* ───────── tuning ───────── */
 export const XP = { view: 5, correct: 15, tried: 5, reveal: 5, chain: 10, timeline: 10, swipeItem: 10 };
@@ -30,7 +31,12 @@ interface Saved {
   bestCombo: number;
   review: Record<string, number>;       // got it wrong: id -> when it is due again
   sound: boolean;
+  feedMode: FeedMode;                   // shuffled (default) or chronological
+  order: string[];                      // the persisted shuffled order (card ids)
+  lastCard: string | null;              // where the reader was, for "continue"
 }
+
+export type FeedMode = 'shuffled' | 'chronological';
 
 export interface Pop { id: number; text: string; x: number; y: number; kind: 'xp' | 'big' }
 export type Toast = { kind: 'streak'; n: number } | { kind: 'review' } | null;
@@ -51,6 +57,8 @@ interface Session {
   repeatNow: string[];           // ids the feed should re-insert soon
   activeEra: EraId;
   jumpTo: string | null;         // card id the feed should scroll to
+  resumeFrom: string | null;     // last card from a previous visit, while we ask continue / start over
+  feedVersion: number;           // bump to rebuild the feed (reshuffle, mode change)
 }
 
 interface Actions {
@@ -67,6 +75,11 @@ interface Actions {
   setActiveEra: (e: EraId) => void;
   jump: (id: string | null) => void;
   reset: () => void;
+  setFeedMode: (m: FeedMode) => void;
+  setOrder: (ids: string[]) => void;
+  reshuffle: (ids: string[]) => void;
+  setLastCard: (id: string) => void;
+  resolveResume: (cont: boolean) => void;
 }
 
 export type Pt = { x: number; y: number };
@@ -77,6 +90,7 @@ const KEY = 'histo.game.v1';
 const blank: Saved = {
   xp: 0, streak: 0, bestStreak: 0, lastDay: null, seen: {}, paid: {}, likes: {}, saved: {},
   badges: {}, bestCombo: 0, review: {}, sound: false,
+  feedMode: 'shuffled', order: [], lastCard: null,
 };
 function load(): Saved {
   try {
@@ -110,6 +124,14 @@ let popId = 0;
 const hud = (): Pt => ({ x: window.innerWidth / 2, y: window.innerHeight * 0.34 });
 
 /* ───────── store ───────── */
+const initial: Saved = (() => {
+  const saved = load();
+  const ids = allCards.map((c) => c.id);
+  // Shuffle once and keep that order; new cards get scattered in, removed ones dropped.
+  const order = saved.order.length ? reconcileOrder(saved.order, ids) : shuffleIds(ids);
+  return { ...saved, order };
+})();
+
 export const useGame = create<State>()((set, get) => {
   const pop = (text: string, at: Pt | undefined, kind: Pop['kind'] = 'xp') => {
     const p = { id: ++popId, text, kind, ...(at ?? hud()) };
@@ -127,7 +149,7 @@ export const useGame = create<State>()((set, get) => {
   };
 
   return {
-    ...load(),
+    ...initial,
     sessionXp: 0,
     sessionSeen: [],
     combo: 0,
@@ -143,6 +165,8 @@ export const useGame = create<State>()((set, get) => {
     repeatNow: [],
     activeEra: allCards[0].era,
     jumpTo: null,
+    resumeFrom: initial.lastCard,
+    feedVersion: 0,
 
     view(card, golden) {
       const s = get();
@@ -222,7 +246,19 @@ export const useGame = create<State>()((set, get) => {
     setActiveEra: (activeEra) => set({ activeEra }),
     jump: (jumpTo) => set({ jumpTo, sheet: null }),
     reset() {
-      set({ ...blank, sound: get().sound, sessionXp: 0, sessionSeen: [], combo: 0, sessionBestCombo: 0 });
+      const { sound, feedMode, order } = get();
+      set({ ...blank, sound, feedMode, order, sessionXp: 0, sessionSeen: [], combo: 0, sessionBestCombo: 0 });
+    },
+    setFeedMode: (feedMode) => set((s) => ({ feedMode, feedVersion: s.feedVersion + 1, resumeFrom: null })),
+    setOrder: (order) => set({ order }),
+    reshuffle: (ids) => set((s) => ({ order: shuffleIds(ids), lastCard: null, resumeFrom: null, feedVersion: s.feedVersion + 1 })),
+    setLastCard(id) {
+      if (get().resumeFrom === null && get().lastCard !== id) set({ lastCard: id });
+    },
+    resolveResume(cont) {
+      const id = get().resumeFrom;
+      set({ resumeFrom: null });
+      if (cont && id) set({ jumpTo: id });
     },
   };
 });

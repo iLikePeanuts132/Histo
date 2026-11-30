@@ -63,7 +63,10 @@ export function Feed({ cards }: { cards: CardData[] }) {
     document.documentElement.style.backgroundColor = colour;
     document.body.style.backgroundColor = colour;
     if (activeCard) useGame.getState().setActiveEra(activeCard.era);
-  }, [activeCard]);
+    // Scrolling on without answering the "welcome back" prompt counts as starting over.
+    if (active > 1 && useGame.getState().resumeFrom) useGame.getState().resolveResume(false);
+    if (activeCard) useGame.getState().setLastCard(activeCard.id); // remembered for "continue"
+  }, [activeCard, active]);
 
   // A card counts as viewed after a couple of seconds on screen.
   useEffect(() => {

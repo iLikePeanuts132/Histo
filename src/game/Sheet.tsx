@@ -6,6 +6,7 @@ import { eraProgress, flameTier, useGame } from './store';
 import { BadgeSeal, eraOrder } from './Badge';
 import { Bookmark, Flame } from './icons';
 import { sfx } from './sound';
+import { allCards } from '../content/cards';
 import { useLang, useT, locale } from '../i18n';
 
 export const cardTitle = (c: CardData) =>
@@ -96,6 +97,10 @@ function Settings() {
   const sound = useGame((s) => s.sound);
   const setSound = useGame((s) => s.setSound);
   const reset = useGame((s) => s.reset);
+  const feedMode = useGame((s) => s.feedMode);
+  const setFeedMode = useGame((s) => s.setFeedMode);
+  const reshuffle = useGame((s) => s.reshuffle);
+  const open = useGame((s) => s.openSheet);
   const { lang, setLang } = useLang();
   const t = useT();
   const [confirm, setConfirm] = useState(false);
@@ -116,11 +121,31 @@ function Settings() {
         </span>
       </div>
       <div className="setting">
+        <span><b>{t.feedOrder}</b><small>{t.feedOrderHint}</small></span>
+        <span className="seg">
+          <button aria-pressed={feedMode === 'shuffled'} data-on={feedMode === 'shuffled' || undefined}
+            onClick={() => { if (feedMode !== 'shuffled') { setFeedMode('shuffled'); open(null); } }}>{t.shuffled}</button>
+          <button aria-pressed={feedMode === 'chronological'} data-on={feedMode === 'chronological' || undefined}
+            onClick={() => { if (feedMode !== 'chronological') { setFeedMode('chronological'); open(null); } }}>{t.chronological}</button>
+        </span>
+      </div>
+      {feedMode === 'shuffled' && (
+        <div className="setting">
+          <span><b>{t.reshuffle}</b><small>{t.reshuffleHint}</small></span>
+          <button className="big-btn is-quiet small" onClick={() => { reshuffle(allCards.map((c) => c.id)); open(null); }}>
+            {t.reshuffle}
+          </button>
+        </div>
+      )}
+      <div className="setting">
         <span><b>{t.resetTitle}</b><small>{t.resetHint}</small></span>
         <button className={`big-btn is-quiet small ${confirm ? 'is-danger' : ''}`}
           onClick={() => { if (confirm) { reset(); setConfirm(false); } else setConfirm(true); }}>
           {confirm ? t.resetConfirm : t.reset}
         </button>
+      </div>
+      <div className="setting setting-note">
+        <span><b>{t.privacyTitle}</b><small>{t.privacyText}</small></span>
       </div>
     </div>
   );
