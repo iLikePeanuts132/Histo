@@ -8,9 +8,8 @@ import { Bookmark, Flame } from './icons';
 import { sfx } from './sound';
 import { allCards } from '../content/cards';
 import { useLang, useT, locale } from '../i18n';
+import { cardTitle } from './cardTitle';
 
-export const cardTitle = (c: CardData) =>
-  'headline' in c ? c.headline : 'claim' in c ? c.claim : 'question' in c ? c.question : '';
 
 function Ring({ have, total }: { have: number; total: number }) {
   const r = 15, c = 2 * Math.PI * r;

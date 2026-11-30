@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { CardData } from '../content/types';
 import { useGame } from './store';
-import { cardTitle } from './Sheet';
+import { cardTitle } from './cardTitle';
 import { useT } from '../i18n';
 
 /** On reopening the app: continue from the last card, or start over from the top. */

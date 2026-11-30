@@ -4,7 +4,7 @@ import type { CardData } from '../content/types';
 import { useGame } from '../game/store';
 import { Burst } from '../game/Burst';
 import { Hud } from '../game/Hud';
-import { cardTitle } from '../game/Sheet';
+import { cardTitle } from '../game/cardTitle';
 import { useLang, useT, locale } from '../i18n';
 
 function Count({ to, run, delay = 0 }: { to: number; run: boolean; delay?: number }) {

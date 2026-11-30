@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="3.2" fill="#2a2118" fill-opacity="0.55"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.55" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="m"><rect width="512" height="512" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="512" height="512" fill="#e9dcc0"/>
+  <rect width="512" height="512" fill="url(#dots)" mask="url(#m)"/>
+  <!-- constructivist red band -->
+  <polygon points="0,360 512,150 512,250 0,460" fill="#c8281e"/>
+  <!-- condensed H, letterpress ink -->
+  <g fill="#1d1812">
+    <rect x="150" y="96" width="64" height="320"/>
+    <rect x="298" y="96" width="64" height="320"/>
+    <rect x="150" y="226" width="212" height="56"/>
+  </g>
+  <!-- double rule, newspaper style -->
+  <rect x="96" y="440" width="320" height="8" fill="#1d1812"/>
+  <rect x="96" y="456" width="320" height="3" fill="#1d1812"/>
+</svg>

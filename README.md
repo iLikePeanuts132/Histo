@@ -48,7 +48,7 @@ Learning should feel good, so small rewards are everywhere, though never on card
 - After about 15 minutes, a **session report** card: a natural place to stop, though the feed carries on.
 - Every button squeezes, springs back and leaves an ink ring. Sounds are optional and off by default.
 
-Progress is saved on your device (localStorage); nothing is sent anywhere.
+Progress, settings and your place in the feed are saved on your device (localStorage). There are no accounts, cookies, ads or analytics, and nothing is sent anywhere.
 
 ## Era designs
 
@@ -142,7 +142,8 @@ The app is served under `/Histo/` (see `base` in `vite.config.ts`), so open `htt
 - [x] English and Polish
 - [x] Game layer: XP, daily streak, combos, era badges, rare golden cards, likes and a Collection, wrong answers coming back later, a session recap
 - [x] Full content: 225 cards across 11 eras, every one in English and Polish, fact-checked as written
-- [ ] Installable PWA: offline mode, icons, splash screens
+- [x] Installable PWA: Add to Home Screen, offline mode, icons, iPhone splash screens, split bundles
+- [x] Shuffled or chronological feed, with resume where you left off
 
 ## Credits
 
