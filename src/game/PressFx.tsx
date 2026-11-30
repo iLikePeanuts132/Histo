@@ -30,7 +30,7 @@ export function PressFx() {
       current = el;
       el.classList.remove('is-released');
       el.classList.add('is-pressed');
-      sfx.tap();
+      if (!el.closest('[data-sober]')) sfx.tap();
       if (reduce.matches || el.dataset.noInk !== undefined) return;
 
       const r = el.getBoundingClientRect();

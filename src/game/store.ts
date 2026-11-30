@@ -199,8 +199,8 @@ export const useGame = create<State>()((set, get) => {
           combo,
           sessionBestCombo: Math.max(combo, s.sessionBestCombo),
           bestCombo: Math.max(combo, s.bestCombo),
-          comboShow: combo >= 2 ? { n: combo, key: Date.now() } : s.comboShow,
-          flash: combo >= 5 ? s.flash + 1 : s.flash,
+          comboShow: combo >= 2 && !card.sober ? { n: combo, key: Date.now() } : s.comboShow,
+          flash: combo >= 5 && !card.sober ? s.flash + 1 : s.flash,
         });
         pay(`${instance}:ok`, base, at, golden, card.sober);
         if (s.review[card.id]) {

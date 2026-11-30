@@ -29,6 +29,8 @@ function useTickUp(target: number, run: boolean, ms = 1500) {
 export function NumbersCard({ card, active }: { card: NumbersCardData; active: boolean }) {
   const { v, done } = useTickUp(card.value, active);
   const { lang } = useLang();
+  const fmt = { minimumFractionDigits: card.decimals ?? 0, maximumFractionDigits: card.decimals ?? 0 };
+  const finalText = `${card.prefix ?? ''}${card.value.toLocaleString(locale(lang), fmt)}`;
   const shown = v.toLocaleString(locale(lang), {
     minimumFractionDigits: card.decimals ?? 0,
     maximumFractionDigits: card.decimals ?? 0,
@@ -39,6 +41,8 @@ export function NumbersCard({ card, active }: { card: NumbersCardData; active: b
       <div className="big-number" aria-label={`${card.prefix ?? ''}${card.value} ${card.unit}`}>
         <motion.span
           className="big-number-value"
+          // long numbers (111,091) shrink to fit the screen width; short ones keep the full size
+          style={{ fontSize: `min(clamp(110px, 20dvh, 172px), calc((100vw - 56px) / ${(0.5 * finalText.length).toFixed(2)}))` }}
           animate={done ? { scale: [1.08, 1] } : undefined}
           transition={{ duration: 0.3, ease: 'easeOut' }}
         >

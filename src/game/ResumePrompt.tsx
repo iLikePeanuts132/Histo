@@ -4,6 +4,7 @@ import type { CardData } from '../content/types';
 import { useGame } from './store';
 import { cardTitle } from './cardTitle';
 import { useT } from '../i18n';
+import { Arrow } from './icons';
 
 /** On reopening the app: continue from the last card, or start over from the top. */
 export function ResumePrompt({ deck }: { deck: CardData[] }) {
@@ -30,7 +31,7 @@ export function ResumePrompt({ deck }: { deck: CardData[] }) {
           <p className="resume-title">{cardTitle(card)}</p>
           <div className="resume-actions">
             <button className="big-btn is-quiet" onClick={() => { resolve(false); setLastCard(deck[0].id); }}>{t.startOver}</button>
-            <button className="big-btn" onClick={() => resolve(true)}>{t.continueReading} ↓</button>
+            <button className="big-btn" onClick={() => resolve(true)}>{t.continueReading} <Arrow dir="down" /></button>
           </div>
         </motion.div>
       )}

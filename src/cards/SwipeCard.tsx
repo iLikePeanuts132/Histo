@@ -6,6 +6,7 @@ import { Burst } from '../game/Burst';
 import { useT } from '../i18n';
 import { useCardGame } from '../game/cardGame';
 import { XP } from '../game/store';
+import { Arrow } from '../game/icons';
 
 type Phase = { kind: 'ask' } | { kind: 'feedback'; right: boolean; dir: 1 | -1 } | { kind: 'done' };
 
@@ -62,7 +63,7 @@ function Item({ item, tf, a, b, phase, onChoose }: ItemProps) {
         <p className="swipe-text">{item.text}</p>
       ) : (
         <p className="swipe-text">
-          {t.whichFirst}<br /><b>← {a}</b>{t.or}<br /><b>{b} →</b>
+          {t.whichFirst}<br /><b><Arrow dir="left" /> {a}</b>{t.or}<br /><b>{b} <Arrow /></b>
         </p>
       )}
       {phase.kind === 'feedback' && (
@@ -107,7 +108,7 @@ export function SwipeCard({ card }: { card: SwipeCardData }) {
         <p className="really-label">{card.headline}</p>
         <div className="burst-anchor">
           <motion.p className="swipe-score" {...stamp}>{score}/{card.items.length}</motion.p>
-          {score >= card.items.length - 1 && <Burst big={perfect} />}
+          {!card.sober && score >= card.items.length - 1 && <Burst big={perfect} />}
         </div>
         <p className="line">{perfect ? t.sweep : score >= card.items.length - 1 ? t.nearly : t.sneaky}</p>
         <button className="big-btn is-quiet" onClick={restart}>{t.playAgain}</button>
@@ -130,14 +131,14 @@ export function SwipeCard({ card }: { card: SwipeCardData }) {
         <AnimatePresence mode="popLayout">
           <Item key={i} item={item} tf={tf} a={a} b={b} phase={phase} onChoose={choose} />
         </AnimatePresence>
-        {phase.kind === 'feedback' && phase.right && <Burst />}
+        {!card.sober && phase.kind === 'feedback' && phase.right && <Burst />}
       </div>
 
       <div className="swipe-foot" aria-live="polite">
         {phase.kind === 'ask' ? (
           <div className="swipe-buttons">
-            <button className="big-btn is-split" onClick={() => choose(-1)}>← {a}</button>
-            <button className="big-btn is-split" onClick={() => choose(1)}>{b} →</button>
+            <button className="big-btn is-split" onClick={() => choose(-1)}><Arrow dir="left" /> {a}</button>
+            <button className="big-btn is-split" onClick={() => choose(1)}>{b} <Arrow /></button>
           </div>
         ) : (
           <>

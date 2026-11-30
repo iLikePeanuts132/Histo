@@ -6,6 +6,7 @@ import { Burst } from '../game/Burst';
 import { useT } from '../i18n';
 import { useCardGame } from '../game/cardGame';
 import { XP } from '../game/store';
+import { Arrow } from '../game/icons';
 
 export function TimelineCard({ card, active }: { card: TimelineCardData; active: boolean }) {
   const track = useRef<HTMLDivElement>(null);
@@ -127,7 +128,7 @@ export function TimelineCard({ card, active }: { card: TimelineCardData; active:
         {ticks.map((y) => (
           <span key={y.t} className="tl-year" style={{ left: `${pct(y.t)}%` }}>{y.label}</span>
         ))}
-        {atEnd && <span className="burst-anchor tl-end-burst" style={{ left: `${pct(t)}%` }}><Burst /></span>}
+        {atEnd && !card.sober && <span className="burst-anchor tl-end-burst" style={{ left: `${pct(t)}%` }}><Burst /></span>}
         <motion.span className="tl-handle-rail" style={{ x: railX }} aria-hidden="true">
           <motion.span
             className="tl-handle"
@@ -139,9 +140,9 @@ export function TimelineCard({ card, active }: { card: TimelineCardData; active:
       </div>
 
       <div className="tl-steps">
-        <button className="step-btn" onClick={() => step(-1)} disabled={idx === 0} aria-label={t9.prevEvent}>←</button>
+        <button className="step-btn" onClick={() => step(-1)} disabled={idx === 0} aria-label={t9.prevEvent}><Arrow dir="left" /></button>
         <span className="tl-count">{idx + 1} / {card.events.length}</span>
-        <button className="step-btn" onClick={() => step(1)} disabled={idx === card.events.length - 1} aria-label={t9.nextEvent}>→</button>
+        <button className="step-btn" onClick={() => step(1)} disabled={idx === card.events.length - 1} aria-label={t9.nextEvent}><Arrow /></button>
       </div>
     </>
   );

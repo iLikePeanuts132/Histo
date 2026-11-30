@@ -6,6 +6,7 @@ import { Hud } from '../game/Hud';
 import { CardActions, useDoubleTapLike } from '../game/Actions';
 import { useCardGame } from '../game/cardGame';
 import { sfx } from '../game/sound';
+import { Arrow } from '../game/icons';
 
 const Globe = lazy(() => import('../maps/Globe'));
 
@@ -77,7 +78,7 @@ export function CardFrame({ card, index, total, active, children }: Props) {
     const p = Math.round(el.scrollLeft / el.clientWidth);
     if (p !== page) {
       setPage(p);
-      sfx.page();
+      if (!card.sober) sfx.page();
       // read to the end of the extra pages: a small reward
       if (p === pages - 1) game.reward('explored', 5, el.querySelector('.more-label'));
     }
@@ -95,6 +96,7 @@ export function CardFrame({ card, index, total, active, children }: Props) {
 
   return (
     <article
+      data-sober={card.sober || undefined}
       className={`card card-${card.type} ${wide ? 'is-wide' : ''} ${game.golden ? 'is-golden' : ''}`}
       onPointerUp={dbl.onPointerUp}
     >
@@ -164,11 +166,11 @@ export function CardFrame({ card, index, total, active, children }: Props) {
             </div>
             {page < pages - 1 ? (
               <button className="more-btn" onClick={() => goTo(page + 1)} aria-label={t.moreAria}>
-                {page === pages - 2 && hasWhere ? t.where : t.more} <span aria-hidden="true">→</span>
+                {page === pages - 2 && hasWhere ? t.where : t.more} <Arrow />
               </button>
             ) : (
               <button className="more-btn" onClick={() => goTo(0)} aria-label={t.backAria}>
-                <span aria-hidden="true">←</span> {t.back}
+                <Arrow dir="left" /> {t.back}
               </button>
             )}
           </div>

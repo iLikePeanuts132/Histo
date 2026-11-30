@@ -19,7 +19,7 @@ export function ReallyCard({ card }: { card: ReallyCardData }) {
   return (
     <div className="really" data-open={open || undefined}>
       <p className="really-label print" style={{ ['--d' as string]: 0 }}>{t.waitReally[0]}<br />{t.waitReally[1]}</p>
-      <h1 className="claim print" style={{ ['--d' as string]: 1 }}>{card.claim}</h1>
+      <h1 className={`claim print ${card.claim.length > 70 ? 'is-long' : ''}`} style={{ ['--d' as string]: 1 }}>{card.claim}</h1>
       {card.date && <p className="date print" style={{ ['--d' as string]: 2 }}>{card.date}</p>}
 
       <div className="really-reveal" ref={result}>

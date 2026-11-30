@@ -4,7 +4,7 @@ import type { CardData } from '../content/types';
 import { eras } from '../content/eras';
 import { eraProgress, flameTier, useGame } from './store';
 import { BadgeSeal, eraOrder } from './Badge';
-import { Bookmark, Flame } from './icons';
+import { Bookmark, Close, Flame } from './icons';
 import { sfx } from './sound';
 import { allCards } from '../content/cards';
 import { useLang, useT, locale } from '../i18n';
@@ -189,7 +189,7 @@ export function Sheet({ cards }: { cards: CardData[] }) {
                   {sheet === k && <motion.span layoutId="tab-ink" className="tab-ink" />}
                 </button>
               ))}
-              <button className="sheet-close" onClick={() => open(null)} aria-label={t.close}>✕</button>
+              <button className="sheet-close" onClick={() => open(null)} aria-label={t.close}><Close /></button>
             </nav>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={sheet} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}

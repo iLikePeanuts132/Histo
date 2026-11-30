@@ -225,3 +225,8 @@ button, [role='button'], [role='tab'], .press { position: relative; }
 .resume-actions .big-btn { min-height: 48px; }
 .setting-note { border-bottom: 0; }
 .setting-note small { line-height: 1.45; }
+
+/* inline icons inside buttons: follow the text size */
+.ico-inline { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -0.16em; stroke-width: 2.4; flex-shrink: 0; }
+.ico-close { width: 20px; height: 20px; margin: 0 auto; stroke-width: 2.2; }
+.step-btn .ico-inline { width: 22px; height: 22px; vertical-align: middle; }

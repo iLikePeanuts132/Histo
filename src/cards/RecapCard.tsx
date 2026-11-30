@@ -6,6 +6,7 @@ import { Burst } from '../game/Burst';
 import { Hud } from '../game/Hud';
 import { cardTitle } from '../game/cardTitle';
 import { useLang, useT, locale } from '../i18n';
+import { Arrow } from '../game/icons';
 
 function Count({ to, run, delay = 0 }: { to: number; run: boolean; delay?: number }) {
   const { lang } = useLang();
@@ -70,7 +71,7 @@ export function RecapCard({ active, cards, onNext }: { active: boolean; cards: R
             </motion.div>
           )}
           <p className="line recap-note">{t.recapNote}</p>
-          <button className="big-btn" onClick={onNext}>{t.keepGoing} ↓</button>
+          <button className="big-btn" onClick={onNext}>{t.keepGoing} <Arrow dir="down" /></button>
         </section>
       </div>
       <footer className="card-foot"><span className="source">Histo</span></footer>

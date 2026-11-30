@@ -20,11 +20,11 @@ export function useCardGame(card: CardData) {
     ...inst,
     answer(correct: boolean, el?: Element | null, amount?: number, sub = '') {
       answer(card, inst.instance + sub, correct, centerOf(el), inst.golden, amount);
-      correct ? sfx.good() : sfx.bad();
+      if (!card.sober) { if (correct) sfx.good(); else sfx.bad(); }
     },
     reward(kind: string, amount: number, el?: Element | null) {
       reward(`${inst.instance}:${kind}`, amount, centerOf(el), inst.golden, card.sober);
-      sfx.good();
+      if (!card.sober) sfx.good();
     },
   };
 }

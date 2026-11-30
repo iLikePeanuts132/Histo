@@ -40,3 +40,21 @@ export function Stack() {
     </svg>
   );
 }
+
+/** Small inline arrow for buttons: sized to the text around it. */
+export function Arrow({ dir = 'right' }: { dir?: 'right' | 'left' | 'down' | 'up' }) {
+  const rot = { right: 0, down: 90, left: 180, up: 270 }[dir];
+  return (
+    <svg viewBox="0 0 24 24" className="ico ico-inline" aria-hidden="true" style={{ transform: `rotate(${rot}deg)` }}>
+      <path d="M3.5 12.3h15.5M13 5.8l6.5 6.5-6.5 6.4" />
+    </svg>
+  );
+}
+
+export function Close() {
+  return (
+    <svg viewBox="0 0 24 24" className="ico ico-close" aria-hidden="true">
+      <path d="M5.5 5.8 18.4 18.5M18.3 5.6 5.7 18.4" />
+    </svg>
+  );
+}

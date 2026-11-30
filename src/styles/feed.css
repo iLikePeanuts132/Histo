@@ -24,6 +24,7 @@
   height: 100%;
   display: grid;
   grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr); /* a long kicker must not widen the card past the screen */
   padding:
     calc(var(--safe-t) + var(--sp-4))
     calc(var(--safe-r) + var(--sp-4))

@@ -29,7 +29,7 @@
 .claim { font: var(--hw) clamp(30px, 4.6dvh, 38px)/1 var(--hf); text-transform: var(--hc); margin-bottom: var(--sp-3); }
 .really[data-open] .really-label { font-size: clamp(40px, 6dvh, 52px); transition: font-size 300ms var(--ease-out); }
 .really { display: flex; flex-direction: column; }
-.really-reveal { min-height: 150px; display: flex; flex-direction: column; justify-content: flex-start; padding-top: var(--sp-4); }
+.really-reveal { min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; padding-top: var(--sp-4); }
 
 /* ---------- numbers ---------- */
 .big-number { display: flex; flex-direction: column; margin-bottom: var(--sp-3); }
@@ -63,7 +63,7 @@
 .option.is-wrong .option-key { background: var(--accent); }
 .option.is-out { opacity: 0.35; }
 .option:disabled { cursor: default; }
-.quiz-result { min-height: 120px; padding-top: var(--sp-4); display: flex; flex-direction: column; }
+.quiz-result { min-height: 0; padding-top: var(--sp-4); display: flex; flex-direction: column; }
 
 /* ---------- chain ---------- */
 .card-chain .page-main > :first-child { margin-top: 0; }
@@ -109,7 +109,7 @@
 .swipe-tag.is-left { right: var(--sp-4); color: var(--ink); transform: rotate(6deg); }
 .swipe-tag.is-right { left: var(--sp-4); color: var(--accent); transform: rotate(-6deg); }
 .verdict-stamp.in-item { position: absolute; bottom: var(--sp-4); right: var(--sp-4); margin: 0; font-size: 34px; }
-.swipe-foot { min-height: 128px; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--sp-3); }
+.swipe-foot { min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--sp-3); }
 .swipe-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
 .big-btn.is-split:first-child { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .big-btn.is-split:last-child { background: var(--accent); }
@@ -226,3 +226,41 @@
 /* timeline parts keep their size; long event text scrolls the page instead of squashing the track */
 .tl-headline, .tl-track, .tl-steps { flex-shrink: 0; }
 .page-more .art-end { opacity: 1; }
+
+/* ---------- overflow guards ---------- */
+/* Display text: hyphenate long words (html lang is set per language), and as a last resort break them,
+   rather than run past the card edge. */
+:is(.headline, .claim, .question, .tl-title, .tl-headline, .chain-headline, .map-headline, .swipe-title,
+    .big-number-unit, .num-headline, .more-label, .really-label, .recap-fact, .saved-title, .badge-title) {
+  overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto;
+}
+/* wide grotesk headlines (decolonisation stamps) also scale with the screen width */
+.theme-decol .headline { font-size: clamp(30px, min(5.4dvh, 10vw), 46px); }
+
+/* ---------- short screens (iPhone SE and similar) ---------- */
+@media (max-height: 700px) {
+  .really-label { font-size: clamp(40px, 9dvh, 64px); margin-bottom: var(--sp-3); }
+  .really-reveal { padding-top: var(--sp-3); }
+  .swipe-stage { min-height: 150px; margin-bottom: var(--sp-3); }
+  .swipe-item { padding: var(--sp-4) var(--sp-3); }
+  .swipe-text { font-size: 19px; }
+  .question { margin-bottom: var(--sp-3); }
+  .option { min-height: 46px; }
+  .tl-headline { font-size: 26px; margin-bottom: var(--sp-3); }
+  .tl-title { font-size: 28px; }
+  .tl-track { height: 60px; }
+  .step-btn { height: 44px; }
+}
+
+/* long claims get a smaller size, so the reveal button stays on screen */
+.claim.is-long { font-size: clamp(24px, 3.6dvh, 32px); }
+.theme-noughties .claim.is-long { font-size: clamp(22px, 3.3dvh, 30px); }
+@media (max-height: 700px) {
+  .tl-event .line { font-size: 14px; }
+  .theme-noughties .really-label { font-size: clamp(34px, 8dvh, 56px); }
+}
+@media (max-height: 700px) {
+  .tl-headline { font-size: 23px; }
+  .tl-title { font-size: 25px; margin-bottom: var(--sp-2); }
+  .tl-steps { margin-top: var(--sp-2); }
+}

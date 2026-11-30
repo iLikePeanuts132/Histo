@@ -30,7 +30,7 @@ export function CardActions({ card }: { card: CardData }) {
         </button>
       )}
       <button className="act" aria-pressed={saved} aria-label={saved ? t.unsave : t.save} data-no-ink
-        onClick={() => { if (toggleSave(card.id)) { setSaveKey((k) => k + 1); sfx.good(); } }}>
+        onClick={() => { if (toggleSave(card.id) && !card.sober) { setSaveKey((k) => k + 1); sfx.good(); } }}>
         <motion.span key={`s${saveKey}`} className="act-ico" initial={saveKey ? { y: -10, scale: 0.6 } : false}
           animate={{ y: 0, scale: [0.6, 1.25, 1] }} transition={{ duration: 0.45, ease: [0.2, 0.9, 0.25, 1.2] }}>
           <Bookmark on={saved} />
