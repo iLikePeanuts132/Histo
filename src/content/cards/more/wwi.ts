@@ -12,7 +12,7 @@ export const wwiMore: Bi[] = [
       ],
       date: '5–6 July 1914',
       where: { name: 'Potsdam', at: [13.06, 52.4] },
-      source: 'Wikipedia: July Crisis; Blank cheque (World War I)',
+      source: 'Wikipedia: July Crisis',
       more: [{
         label: 'Why it mattered',
         paras: [
@@ -45,10 +45,10 @@ export const wwiMore: Bi[] = [
       kicker: 'The July Crisis',
       headline: 'Twelve days from an ultimatum to a world war',
       where: { name: 'Belgrade', at: [20.46, 44.82] },
-      source: 'Wikipedia: July Crisis; Austro-Hungarian ultimatum to Serbia',
+      source: 'Wikipedia: July Crisis',
       links: [
         { date: '23 Jul 1914', text: 'Austria-Hungary gives Serbia 48 hours to accept a list of humiliating demands.' },
-        { date: '28 Jul 1914', text: 'Serbia accepts most of them. Not enough: Austria-Hungary declares war.' },
+        { date: '28 Jul 1914', text: 'Serbia accepted most demands on 25 July. Three days later Austria-Hungary declares war.' },
         { date: '30 Jul 1914', text: 'Russia, Serbia’s protector, orders full mobilisation.' },
         { date: '1 Aug 1914', text: 'Germany declares war on Russia, then on Russia’s ally France two days later.' },
         { date: '4 Aug 1914', text: 'Germany invades neutral Belgium on the way to France. Britain declares war.' },
@@ -60,7 +60,7 @@ export const wwiMore: Bi[] = [
       where: { name: 'Belgrad' },
       links: [
         { date: '23 lip 1914', text: 'Austro-Węgry dają Serbii 48 godzin na przyjęcie listy upokarzających żądań.' },
-        { date: '28 lip 1914', text: 'Serbia przyjmuje większość z nich. To za mało: Austro-Węgry wypowiadają wojnę.' },
+        { date: '28 lip 1914', text: '25 lipca Serbia przyjęła większość żądań. Trzy dni później Austro-Węgry wypowiadają jej wojnę.' },
         { date: '30 lip 1914', text: 'Rosja, opiekunka Serbii, ogłasza powszechną mobilizację.' },
         { date: '1 sie 1914', text: 'Niemcy wypowiadają wojnę Rosji, a dwa dni później jej sojuszniczce, Francji.' },
         { date: '4 sie 1914', text: 'W drodze do Francji Niemcy wkraczają do neutralnej Belgii. Wielka Brytania wypowiada wojnę.' },
@@ -199,7 +199,7 @@ export const wwiMore: Bi[] = [
       headline: 'The landings at Gallipoli turn into an eight-month trap',
       lines: [
         'The Allies wanted to knock the Ottoman Empire out of the war and open a sea route to Russia. They landed on the Gallipoli peninsula on 25 April 1915.',
-        'They never got off the beaches. In January 1916 they gave up and left.',
+        'They got inland but never broke through. The last Allied troops left in January 1916.',
       ],
       date: 'April 1915 – January 1916',
       where: { name: 'Gallipoli', at: [26.4, 40.2] },
@@ -218,7 +218,7 @@ export const wwiMore: Bi[] = [
       headline: 'Desant na Gallipoli zamienia się w ośmiomiesięczną pułapkę',
       lines: [
         'Alianci chcieli wyeliminować Turcję z wojny i otworzyć drogę morską do Rosji. 25 kwietnia 1915 roku wylądowali na półwyspie Gallipoli.',
-        'Nigdy nie wydostali się z plaż. W styczniu 1916 roku dali za wygraną i się wycofali.',
+        'Ruszyli w głąb lądu, ale nie przełamali obrony. Ostatnie oddziały aliantów wycofały się w styczniu 1916 roku.',
       ],
       date: 'kwiecień 1915 – styczeń 1916',
       where: { name: 'Gallipoli' },
@@ -550,7 +550,7 @@ export const wwiMore: Bi[] = [
       id: 'wwi-which-first', type: 'swipe', era: 'wwi', mode: 'first', y: 1918.85,
       kicker: 'Which came first?',
       headline: 'The Great War: which came first?',
-      source: 'Wikipedia: Gallipoli campaign; Sinking of the RMS Lusitania; Battle of Verdun; Battle of the Somme; February Revolution; American entry into World War I',
+      source: 'Wikipedia: Gallipoli campaign; Sinking of the RMS Lusitania; Battle of Verdun; Battle of the Somme; February Revolution; American entry into World War I; Battle of Tannenberg; Zimmermann Telegram',
       items: [
         { text: 'Lusitania sinks | Gallipoli landings', answer: false, note: 'The Gallipoli landings came first, on 25 April 1915. The Lusitania sank on 7 May 1915.' },
         { text: 'Verdun begins | The Somme begins', answer: true, note: 'Verdun began on 21 February 1916. The Somme began on 1 July 1916, partly to take pressure off Verdun.' },

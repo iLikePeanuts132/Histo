@@ -43,7 +43,7 @@ export function CardActions({ card }: { card: CardData }) {
 /** Double-tap anywhere that isn't a control: like, with a big stamped heart where the finger was. */
 export function useDoubleTapLike(card: CardData) {
   const toggleLike = useGame((s) => s.toggleLike);
-  const likes = useGame((s) => s.likes);
+  const liked = useGame((s) => !!s.likes[card.id]);
   const last = useRef({ t: 0, x: 0, y: 0 });
   const [hearts, setHearts] = useState<{ id: number; x: number; y: number }[]>([]);
 
@@ -58,7 +58,7 @@ export function useDoubleTapLike(card: CardData) {
       const h = { id: now, x: e.clientX - r.left, y: e.clientY - r.top };
       setHearts((hs) => [...hs, h]);
       setTimeout(() => setHearts((hs) => hs.filter((q) => q.id !== h.id)), 900);
-      if (!likes[card.id]) toggleLike(card.id);
+      if (!liked) toggleLike(card.id);
       sfx.like();
       last.current = { t: 0, x: 0, y: 0 };
     } else {

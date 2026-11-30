@@ -227,7 +227,7 @@ export const ninetiesMore: Bi[] = [
       kicker: 'Pretoria',
       headline: 'After 27 years in prison, Mandela becomes president',
       lines: [
-        'Nelson Mandela walked out of prison in February 1990. Four years later, in South Africa’s first election open to all races, he was elected president.',
+        'Nelson Mandela walked out of prison in February 1990. After South Africans of all races voted in April 1994, the new National Assembly elected him president.',
         'Millions of Black South Africans queued for hours to vote for the first time in their lives.',
       ],
       date: '27 April – 10 May 1994',
@@ -246,7 +246,7 @@ export const ninetiesMore: Bi[] = [
       kicker: 'Pretoria',
       headline: 'Po 27 latach więzienia Mandela zostaje prezydentem',
       lines: [
-        'Nelson Mandela wyszedł z więzienia w lutym 1990 roku. Cztery lata później, w pierwszych w RPA wyborach otwartych dla wszystkich ras, został wybrany na prezydenta.',
+        'Nelson Mandela wyszedł z więzienia w lutym 1990 roku. W kwietniu 1994 roku mieszkańcy RPA wszystkich ras zagłosowali w wyborach, a nowe Zgromadzenie Narodowe wybrało go na prezydenta.',
         'Miliony czarnych mieszkańców RPA godzinami stały w kolejkach, żeby zagłosować pierwszy raz w życiu.',
       ],
       date: '27 kwietnia – 10 maja 1994',
@@ -424,7 +424,7 @@ export const ninetiesMore: Bi[] = [
     en: {
       id: 'nineties-euro-no-cash', type: 'really', era: 'nineties', y: 1999.0,
       kicker: 'Frankfurt',
-      claim: 'The euro existed for three years before anyone could hold one.',
+      claim: 'The euro existed for three years before its notes and coins entered circulation.',
       verdict: 'True',
       date: '1 January 1999',
       where: { name: 'Frankfurt', at: [8.68, 50.11] },
@@ -436,7 +436,7 @@ export const ninetiesMore: Bi[] = [
     },
     pl: {
       kicker: 'Frankfurt',
-      claim: 'Euro istniało trzy lata, zanim ktokolwiek mógł wziąć je do ręki.',
+      claim: 'Euro istniało trzy lata, zanim do obiegu trafiły banknoty i monety.',
       verdict: 'Prawda',
       date: '1 stycznia 1999',
       where: { name: 'Frankfurt' },
@@ -453,11 +453,11 @@ export const ninetiesMore: Bi[] = [
       headline: 'Poland joins NATO, in a town called Independence',
       lines: [
         'Ten years after communism fell, Poland, Czechia and Hungary became the first former Warsaw Pact members to join the Western alliance.',
-        'Their foreign ministers signed the papers at the Harry S. Truman Library in Independence, Missouri. Truman was the president who had founded NATO.',
+        'Their foreign ministers deposited the instruments of accession at the Truman Library in Independence, Missouri. The US had joined NATO during his presidency.',
       ],
       date: '12 March 1999',
       where: { name: 'Independence, Missouri', at: [-94.42, 39.09] },
-      source: 'Wikipedia: Enlargement of NATO; 1999 enlargement of NATO',
+      source: 'Wikipedia: Enlargement of NATO',
       more: [{
         label: 'Why it mattered to Poles',
         paras: [
@@ -471,7 +471,7 @@ export const ninetiesMore: Bi[] = [
       headline: 'Polska wchodzi do NATO w miasteczku o nazwie Niepodległość',
       lines: [
         'Dziesięć lat po upadku komunizmu Polska, Czechy i Węgry jako pierwsze dawne państwa Układu Warszawskiego weszły do zachodniego sojuszu.',
-        'Ministrowie spraw zagranicznych podpisali dokumenty w Bibliotece Harry’ego Trumana w Independence w stanie Missouri. Truman był prezydentem, który zakładał NATO.',
+        'Ministrowie spraw zagranicznych złożyli dokumenty przystąpienia w bibliotece Trumana w Independence w stanie Missouri. To za prezydentury Trumana USA przystąpiły do NATO.',
       ],
       date: '12 marca 1999',
       where: { name: 'Independence, Missouri' },
@@ -496,7 +496,7 @@ export const ninetiesMore: Bi[] = [
       ],
       date: '1990–2000',
       where: { name: 'Espoo, Finland', at: [24.65, 60.21] },
-      source: 'Wikipedia: Mobile phone; International Telecommunication Union statistics',
+      source: 'ITU, ICT Facts & Figures 2015; Wikipedia: Mobile phone',
       more: [{
         label: 'In Poland',
         paras: [

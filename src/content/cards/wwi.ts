@@ -13,7 +13,7 @@ export const wwi: CardData[] = [
     ],
     date: '28 June 1914',
     where: { name: 'Sarajevo', at: [18.41, 43.86] },
-    source: 'Wikipedia: Assassination of Archduke Franz Ferdinand',
+    source: 'Wikipedia: Assassination of Archduke Franz Ferdinand; Sophie, Duchess of Hohenberg',
     more: [
       {
         label: 'What happened',
@@ -27,7 +27,7 @@ export const wwi: CardData[] = [
         label: 'Bad timing',
         paras: [
           '28 June is Vidovdan, a Serbian national holiday marking the Battle of Kosovo in 1389. A Habsburg heir parading through Sarajevo that day looked like a provocation.',
-          'Sophie had married beneath her rank by Habsburg rules, so the couple’s children were barred from the throne. Official trips were one of the few places she could appear beside him.',
+          'Habsburg rules put Sophie below Franz Ferdinand in rank, so their children could not inherit the throne. On military visits she could appear beside him.',
         ],
       },
       {
@@ -54,11 +54,11 @@ export const wwi: CardData[] = [
     where: { name: 'The Western Front', at: [2.88, 50.85] },
     source: 'Wikipedia: Christmas truce; Tanks in World War I; Armistice of 11 November 1918',
     items: [
-      { text: 'At Christmas 1914, British and German soldiers met in no man’s land and swapped gifts.', answer: true, note: 'True. Unofficial truces broke out along parts of the front. Commanders made sure it didn’t happen again.' },
+      { text: 'At Christmas 1914, British and German soldiers met in no man’s land and swapped gifts.', answer: true, note: 'True. Unofficial truces broke out along parts of the front. Smaller truces followed in 1915 despite orders against them.' },
       { text: 'The United States fought in the war from the start.', answer: false, note: 'False. The US declared war on Germany in April 1917, almost three years in.' },
       { text: 'Tanks were first used in battle during WWI.', answer: true, note: 'True. British tanks first went into action on the Somme on 15 September 1916.' },
       { text: 'Poland fought in WWI as an independent country.', answer: false, note: 'False. Poland didn’t exist. Poles were drafted into the Russian, German and Austro-Hungarian armies and sometimes fought each other.' },
-      { text: 'The fighting stopped at 11 a.m. on 11 November 1918.', answer: true, note: 'True. The armistice was signed at about 5 a.m., and men kept dying until 11.' },
+      { text: 'The armistice took effect on the Western Front at 11 a.m. on 11 November 1918.', answer: true, note: 'True. The armistice was signed at about 5 a.m., and men kept dying until 11.' },
     ],
   },
   {
@@ -69,7 +69,7 @@ export const wwi: CardData[] = [
     headline: 'Four years on the Western Front',
     base: 'westernFront',
     where: { name: 'Verdun', at: [5.38, 49.16] },
-    source: 'Wikipedia: Western Front (World War I); Hindenburg Line; Spring Offensive; Hundred Days Offensive',
+    source: 'Wikipedia: Western Front (World War I); Hindenburg Line; German spring offensive; Hundred Days Offensive',
     frames: [
       {
         label: 'Late 1914',

@@ -31,7 +31,7 @@ export const pl: Translations = {
         label: 'Pechowa data',
         paras: [
           '28 czerwca to Vidovdan, serbskie święto upamiętniające bitwę na Kosowym Polu z 1389 roku. Przejazd habsburskiego następcy tronu przez Sarajewo akurat tego dnia odebrano jako prowokację.',
-          'Dla Habsburgów Zofia była zbyt nisko urodzona, więc ich dzieci nie miały prawa do tronu. Oficjalne wizyty były jedną z nielicznych okazji, gdy mogła publicznie stanąć u jego boku.',
+          'Według zasad dworu Zofia była niższa rangą od Franciszka Ferdynanda, więc ich dzieci nie mogły dziedziczyć tronu. Podczas wizyt wojskowych mogła występować u jego boku.',
         ],
       },
       {
@@ -53,11 +53,11 @@ export const pl: Translations = {
     headline: 'Wielka Wojna: prawda czy fałsz?',
     where: { name: 'Front zachodni' },
     items: [
-      { text: 'W Boże Narodzenie 1914 roku brytyjscy i niemieccy żołnierze spotkali się na ziemi niczyjej i wymienili się prezentami.', note: 'Prawda. Na niektórych odcinkach frontu doszło do nieoficjalnych rozejmów. Dowódcy dopilnowali, żeby się to nie powtórzyło.' },
+      { text: 'W Boże Narodzenie 1914 roku brytyjscy i niemieccy żołnierze spotkali się na ziemi niczyjej i wymienili się prezentami.', note: 'Prawda. Na części frontu doszło do nieoficjalnych rozejmów. Rok później w kilku miejscach powtórzyły się mimo zakazów.' },
       { text: 'Stany Zjednoczone walczyły od samego początku wojny.', note: 'Fałsz. USA wypowiedziały wojnę Niemcom dopiero w kwietniu 1917 roku, prawie trzy lata później.' },
       { text: 'Czołgi pierwszy raz poszły do boju w czasie I wojny światowej.', note: 'Prawda. Brytyjskie czołgi weszły do akcji nad Sommą 15 września 1916 roku.' },
       { text: 'Polska walczyła w I wojnie światowej jako niepodległe państwo.', note: 'Fałsz. Polski nie było na mapie. Polaków wcielano do armii rosyjskiej, niemieckiej i austro-węgierskiej, i zdarzało się, że strzelali do siebie nawzajem.' },
-      { text: 'Walki ustały 11 listopada 1918 roku o jedenastej rano.', note: 'Prawda. Rozejm podpisano około piątej, a żołnierze ginęli jeszcze do jedenastej.' },
+      { text: 'Na froncie zachodnim rozejm wszedł w życie 11 listopada 1918 roku o jedenastej rano.', note: 'Prawda. Rozejm podpisano około piątej, a żołnierze ginęli jeszcze do jedenastej.' },
     ],
   },
   'wwi-western-front': {
@@ -224,12 +224,12 @@ export const pl: Translations = {
     events: [
       { date: '1 wrz 1939', title: 'Niemcy napadają na Polskę', text: 'Dwa dni później Wielka Brytania i Francja wypowiadają wojnę.' },
       { date: '17 wrz 1939', title: 'ZSRR uderza od wschodu', text: 'Zgodnie z paktem Ribbentrop–Mołotow Polska zostaje podzielona.' },
-      { date: '22 cze 1940', title: 'Francja kapituluje', text: 'Sześć tygodni walk. Wielka Brytania zostaje na zachodzie sama.' },
+      { date: '22 cze 1940', title: 'Francja podpisuje rozejm', text: 'Po sześciu tygodniach walk Francja zawiera rozejm z Niemcami. Wielka Brytania, jej sojusznicy ze Wspólnoty Narodów i Wolni Francuzi walczą dalej.' },
       { date: '22 cze 1941', title: 'Niemcy atakują ZSRR', text: 'Operacja Barbarossa: największa inwazja w historii.' },
       { date: '7 gru 1941', title: 'Japonia atakuje Pearl Harbor', text: 'Stany Zjednoczone przystępują do wojny.' },
       { date: '2 lut 1943', title: 'Niemcy kapitulują pod Stalingradem', text: 'Punkt zwrotny na wschodzie.' },
       { date: '6 cze 1944', title: 'D-Day', text: 'Alianci lądują w Normandii.' },
-      { date: '1 sie 1944', title: 'Wybucha Powstanie Warszawskie', text: 'Armia Krajowa walczy 63 dni, praktycznie sama.' },
+      { date: '1 sie 1944', title: 'Wybucha Powstanie Warszawskie', text: 'Armia Krajowa prowadzi walkę przez 63 dni przy ograniczonej pomocy z zewnątrz.' },
       { date: '8 maja 1945', title: 'Niemcy kapitulują', text: 'Koniec wojny w Europie.' },
       { date: '6 i 9 sie 1945', title: 'Hiroszima i Nagasaki', text: 'Jedyny raz, gdy w wojnie użyto broni jądrowej.' },
       { date: '2 wrz 1945', title: 'Japonia podpisuje kapitulację', text: 'Koniec II wojny światowej.' },
@@ -270,7 +270,7 @@ export const pl: Translations = {
   /* ───────────── Wczesna zimna wojna ───────────── */
   'earlycw-airlift': {
     kicker: 'Berlin',
-    unit: 'miliona ton',
+    unit: 'mln ton amerykańskich',
     headline: 'Tyle przywiózł do Berlina Zachodniego most powietrzny',
     lines: [
       'W czerwcu 1948 roku Sowieci odcięli wszystkie drogi, tory i kanały prowadzące do Berlina Zachodniego. Żywności starczyłoby na jakieś pięć tygodni.',
@@ -290,7 +290,7 @@ export const pl: Translations = {
         label: 'Dlaczego to ważne',
         paras: [
           'To był pierwszy wielki kryzys zimnej wojny, i nie padł w nim ani jeden strzał.',
-          'Przypieczętował też podział Niemiec: RFN powstała w maju 1949 roku, NRD w październiku.',
+          'W 1949 roku powstały dwa państwa niemieckie: w maju RFN, a w październiku NRD. Niemcy zjednoczyły się w 1990 roku.',
         ],
         facts: [
           { k: 'Blokada', v: '11 miesięcy' },
@@ -309,7 +309,7 @@ export const pl: Translations = {
       { date: '29 lip 1958', text: 'Wystraszone USA powołują NASA.' },
       { date: '12 kwi 1961', text: 'Jurij Gagarin zostaje pierwszym człowiekiem w kosmosie. Znowu Sowieci są pierwsi.' },
       { date: '25 maja 1961', text: 'Kennedy prosi Kongres o pieniądze i wyznacza cel: człowiek na Księżycu przed końcem dekady.' },
-      { date: '20 lip 1969', text: 'Apollo 11 ląduje. Neil Armstrong i Buzz Aldrin stają na Księżycu.' },
+      { date: '20 lip 1969', text: 'Apollo 11 ląduje. Kilka godzin później Armstrong i Aldrin stają na Księżycu. Według czasu uniwersalnego jest już 21 lipca.' },
     ],
     more: [
       {
@@ -353,7 +353,7 @@ export const pl: Translations = {
     unit: 'nowych państw',
     headline: 'Tyle afrykańskich państw uzyskało niepodległość w 1960 roku',
     lines: [
-      'Czternaście z nich było koloniami francuskimi. Pozostałe to Nigeria, Kongo Belgijskie i Somalia.',
+      'Czternaście z nich podlegało wcześniej administracji francuskiej. Pozostałe to Nigeria, Kongo Belgijskie i Somalia.',
       'W ciągu jednego roku mapa Afryki zmieniła się bardziej niż przez pół wieku wcześniej.',
     ],
     date: '1960',
@@ -366,7 +366,7 @@ export const pl: Translations = {
           'Ruchy niepodległościowe rosły w siłę, a oba supermocarstwa, każde z innych powodów, były przeciwne staremu kolonializmowi.',
         ],
         facts: [
-          { k: 'Byłe kolonie Francji', v: '14' },
+          { k: 'Pod zarządem Francji', v: '14' },
           { k: 'Najludniejsza', v: 'Nigeria' },
           { k: 'Pierwszy w 1960', v: 'Kamerun' },
         ],
@@ -483,12 +483,12 @@ export const pl: Translations = {
       {
         label: 'Co było dalej',
         paras: [
-          'Głosowanie odbyło się 4 czerwca 1989 roku, tego samego dnia, gdy w Pekinie wojsko krwawo rozprawiło się z protestującymi na placu Tiananmen.',
+          'Pierwsza tura odbyła się 4 czerwca 1989 roku, gdy w Pekinie wojsko tłumiło protesty. Druga tura przypadła na 18 czerwca.',
           'W sierpniu premierem został Tadeusz Mazowiecki, pierwszy niekomunistyczny szef rządu w bloku sowieckim od ponad 40 lat. Jesienią komunistyczne reżimy w regionie padały jak kostki domina.',
         ],
         facts: [
           { k: 'Okrągły Stół', v: 'lut–kwi 1989' },
-          { k: 'Wybory', v: '4 czerwca 1989' },
+          { k: 'Wybory', v: '4 i 18 czerwca 1989' },
           { k: 'Mazowiecki premierem', v: 'sie 1989' },
         ],
       },
@@ -510,7 +510,7 @@ export const pl: Translations = {
         label: 'Co się stało',
         paras: [
           'W marcu 1989 roku Berners-Lee przedstawił propozycję systemu dokumentów połączonych odnośnikami. Jego szef, Mike Sendall, dopisał na okładce: „Vague but exciting”, czyli „mgliste, ale ekscytujące”.',
-          'Pierwsza strona internetowa, info.cern.ch, ruszyła w 1991 roku. Wyjaśniała, czym jest WWW i jak zrobić własną stronę.',
+          'Pierwsza strona WWW, info.cern.ch, działała w CERN już pod koniec 1990 roku. Berners-Lee ogłosił powstanie WWW w internecie w sierpniu 1991 roku.',
         ],
       },
       {
@@ -521,7 +521,7 @@ export const pl: Translations = {
         ],
         facts: [
           { k: 'Propozycja', v: 'mar 1989' },
-          { k: 'Pierwsza strona', v: '1991' },
+          { k: 'Pierwsza strona', v: '1990' },
           { k: 'Za darmo', v: '30 kwi 1993' },
         ],
       },
@@ -532,7 +532,7 @@ export const pl: Translations = {
     headline: 'Lata 90.: co było wcześniej?',
     items: [
       { text: 'Upadek muru berlińskiego | Rozpad ZSRR', note: 'Mur upadł 9 listopada 1989 roku. Związek Sowiecki przestał istnieć 26 grudnia 1991 roku.' },
-      { text: 'Powstaje Google | Rodzi się owca Dolly', note: 'Dolly, pierwszy sklonowany ssak, przyszła na świat w lipcu 1996 roku. Google założono we wrześniu 1998 roku.' },
+      { text: 'Powstaje Google | Rodzi się owca Dolly', note: 'Dolly, pierwszy ssak sklonowany z komórki dorosłego osobnika, przyszła na świat w lipcu 1996 roku. Google założono we wrześniu 1998 roku.' },
       { text: 'Traktat z Maastricht | Tunel pod La Manche', note: 'Traktat, który powołał Unię Europejską, podpisano w lutym 1992 roku. Tunel otwarto w maju 1994 roku.' },
       { text: 'Polska w NATO | Porozumienie wielkopiątkowe', note: 'Porozumienie wielkopiątkowe podpisano w kwietniu 1998 roku. Polska, Czechy i Węgry weszły do NATO w marcu 1999 roku.' },
     ],
@@ -655,7 +655,7 @@ export const pl: Translations = {
         label: 'Liczby',
         paras: [
           'Za wyjściem głosowało około 17,4 miliona osób, za pozostaniem 16,1 miliona. Różnica: mniej więcej 1,3 miliona.',
-          'Premier David Cameron, który zarządził referendum i namawiał do pozostania, następnego ranka podał się do dymisji.',
+          'David Cameron, który popierał pozostanie w UE, następnego ranka zapowiedział dymisję. Ze stanowiska premiera odszedł w lipcu.',
         ],
         facts: [
           { k: 'Wyjście', v: '51,9%' },

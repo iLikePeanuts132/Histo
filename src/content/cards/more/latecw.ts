@@ -8,7 +8,7 @@ export const latecwMore: Bi[] = [
       headline: 'The Shah flees and Ayatollah Khomeini comes home',
       lines: [
         'Months of mass protests drove out the Shah, America’s close ally. On 1 February 1979 the exiled cleric Ruhollah Khomeini flew back to Tehran to a vast crowd.',
-        'By April Iran was an Islamic Republic, with Khomeini as its supreme leader.',
+        'A referendum made Iran an Islamic Republic in April. A new constitution established the office of supreme leader in December, with Khomeini in the role.',
       ],
       date: '1 February 1979',
       where: { name: 'Tehran', at: [51.39, 35.69] },
@@ -27,7 +27,7 @@ export const latecwMore: Bi[] = [
       headline: 'Szach ucieka, a ajatollah Chomeini wraca',
       lines: [
         'Miesiące masowych protestów zmusiły do ucieczki szacha, bliskiego sojusznika Ameryki. 1 lutego 1979 roku wygnany duchowny Ruhollah Chomeini przyleciał do Teheranu, witany przez gigantyczny tłum.',
-        'W kwietniu Iran był już republiką islamską, a Chomeini jej najwyższym przywódcą.',
+        'Po referendum w kwietniu Iran stał się republiką islamską. W grudniu nowa konstytucja ustanowiła urząd najwyższego przywódcy, który objął Chomeini.',
       ],
       date: '1 lutego 1979',
       where: { name: 'Teheran' },
@@ -131,7 +131,7 @@ export const latecwMore: Bi[] = [
         'Overnight, tanks took to the streets, phone lines went dead and Solidarity’s leaders were rounded up. General Jaruzelski announced a “state of war” on radio and TV.',
         'Around 10,000 people were interned. At the Wujek coal mine in Katowice, police shot nine striking miners dead.',
       ],
-      source: 'Wikipedia: Martial law in Poland; Pacification of Wujek Coal Mine',
+      source: 'Wikipedia: Martial law in Poland; Pacification of Wujek',
       more: [{
         label: 'How it ended',
         paras: [
@@ -416,9 +416,9 @@ export const latecwMore: Bi[] = [
         { t: 1989.42, label: 'Jun' }, { t: 1989.58, label: 'Aug' }, { t: 1989.75, label: 'Oct' }, { t: 1989.92, label: 'Dec' },
       ],
       where: { name: 'Central Europe', at: [17, 50] },
-      source: 'Wikipedia: Revolutions of 1989',
+      source: 'Wikipedia: Revolutions of 1989; 1989 Polish parliamentary election',
       events: [
-        { date: '4 Jun', t: 1989.42, title: 'Poland votes', text: 'Solidarity sweeps every seat it is allowed to contest.' },
+        { date: '4 Jun', t: 1989.42, title: 'Poland votes', text: 'Solidarity wins a landslide. After two rounds it holds all 161 freely contested Sejm seats and 99 of the 100 Senate seats.' },
         { date: '24 Aug', t: 1989.645, title: 'A non-communist prime minister', text: 'The Sejm chooses Tadeusz Mazowiecki, the first non-communist head of government in the bloc in over 40 years.' },
         { date: '11 Sep', t: 1989.69, title: 'Hungary opens its border', text: 'East Germans holidaying in Hungary pour into Austria.' },
         { date: '9 Nov', t: 1989.86, title: 'The Berlin Wall opens', text: 'Crowds stream through the checkpoints and climb on the Wall.' },
@@ -433,7 +433,7 @@ export const latecwMore: Bi[] = [
       ticks: [{ label: 'cze' }, { label: 'sie' }, { label: 'paź' }, { label: 'gru' }],
       where: { name: 'Europa Środkowa' },
       events: [
-        { date: '4 cze', title: 'Polska głosuje', text: 'Solidarność bierze wszystkie mandaty, o które wolno jej walczyć.' },
+        { date: '4 cze', title: 'Polska głosuje', text: 'Solidarność wygrywa zdecydowanie. Po dwóch turach ma wszystkie 161 mandatów sejmowych obsadzanych w wolnych wyborach i 99 ze 100 miejsc w Senacie.' },
         { date: '24 sie', title: 'Niekomunistyczny premier', text: 'Sejm wybiera na premiera Tadeusza Mazowieckiego, pierwszego niekomunistycznego szefa rządu w bloku od ponad 40 lat.' },
         { date: '11 wrz', title: 'Węgry otwierają granicę', text: 'Obywatele NRD na wakacjach na Węgrzech ruszają tłumnie do Austrii.' },
         { date: '9 lis', title: 'Mur berliński otwarty', text: 'Tłumy przechodzą przez przejścia i wspinają się na mur.' },

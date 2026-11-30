@@ -12,12 +12,12 @@ export const sixtiesMore: Bi[] = [
       ],
       date: '13 August 1961',
       where: { name: 'Berlin', at: [13.38, 52.51] },
-      source: 'Wikipedia: Berlin Wall',
+      source: 'Wikipedia: Berlin Wall; Deaths at the Berlin Wall',
       more: [{
         label: '28 years',
         paras: [
           'East Germany called it the “Anti-Fascist Protection Rampart”. Its guns pointed inward.',
-          'At least 140 people were killed at the Wall trying to cross it. It stood until 9 November 1989.',
+          'At least 140 people died at the Berlin Wall or in connection with its border regime, including escapees, bystanders and guards. The crossings opened on 9 November 1989.',
         ],
         facts: [{ k: 'Built', v: '13 Aug 1961' }, { k: 'Killed at the Wall', v: '140+' }, { k: 'Fell', v: '9 Nov 1989' }],
       }],
@@ -35,7 +35,7 @@ export const sixtiesMore: Bi[] = [
         label: '28 lat',
         paras: [
           'NRD nazywała go „antyfaszystowskim wałem ochronnym”. Jego karabiny celowały do środka.',
-          'Przy murze zginęło co najmniej 140 osób próbujących go przekroczyć. Stał do 9 listopada 1989 roku.',
+          'Co najmniej 140 osób straciło życie przy murze berlińskim lub w związku z ochroną granicy. Byli wśród nich uciekinierzy, osoby postronne i strażnicy. Przejścia otwarto 9 listopada 1989 roku.',
         ],
         facts: [{ k: 'Budowa', v: '13 sie 1961' }, { k: 'Zabici przy murze', v: '140+' }, { k: 'Upadek', v: '9 lis 1989' }],
       }],
@@ -173,7 +173,7 @@ export const sixtiesMore: Bi[] = [
       where: { name: 'Saigon (Ho Chi Minh City)', at: [106.66, 10.76] },
       source: 'Wikipedia: Vietnam War; Gulf of Tonkin incident; Tet Offensive; Paris Peace Accords; Fall of Saigon',
       events: [
-        { date: 'Aug 1964', t: 1964.6, title: 'The Gulf of Tonkin', text: 'After clashes with North Vietnamese boats, Congress gives President Johnson a free hand.' },
+        { date: 'Aug 1964', t: 1964.6, title: 'The Gulf of Tonkin', text: 'After a clash on 2 August and a mistaken report of a second attack, Congress gives Johnson broad authority to use force.' },
         { date: 'Mar 1965', t: 1965.18, title: 'Marines land at Da Nang', text: 'The first US combat troops arrive. By 1968 there are over half a million.' },
         { date: 'Jan 1968', t: 1968.08, title: 'The Tet Offensive', text: 'Communist forces attack cities across the South. They lose militarily, but Americans stop believing the war can be won.' },
         { date: 'Jan 1973', t: 1973.07, title: 'Paris Peace Accords', text: 'A ceasefire. The last US combat troops leave in March.' },
@@ -192,7 +192,7 @@ export const sixtiesMore: Bi[] = [
       headline: 'Ameryka w Wietnamie: od incydentu w zatoce do helikoptera na dachu',
       where: { name: 'Sajgon (Ho Chi Minh)' },
       events: [
-        { date: 'sie 1964', title: 'Zatoka Tonkińska', text: 'Po starciach z północnowietnamskimi kutrami Kongres daje prezydentowi Johnsonowi wolną rękę.' },
+        { date: 'sie 1964', title: 'Zatoka Tonkińska', text: 'Po starciu 2 sierpnia i błędnym doniesieniu o drugim ataku Kongres daje Johnsonowi szerokie uprawnienia do użycia siły.' },
         { date: 'mar 1965', title: 'Marines lądują w Da Nang', text: 'Przybywają pierwsze amerykańskie oddziały bojowe. W 1968 roku jest ich już ponad pół miliona.' },
         { date: 'sty 1968', title: 'Ofensywa Tet', text: 'Komuniści atakują miasta w całym Południu. Militarnie przegrywają, ale Amerykanie przestają wierzyć, że wojnę da się wygrać.' },
         { date: 'sty 1973', title: 'Porozumienia paryskie', text: 'Zawieszenie broni. Ostatnie amerykańskie oddziały bojowe wyjeżdżają w marcu.' },
@@ -294,12 +294,12 @@ export const sixtiesMore: Bi[] = [
       ],
       date: '20–21 August 1968',
       where: { name: 'Prague', at: [14.42, 50.09] },
-      source: 'Wikipedia: Prague Spring; Warsaw Pact invasion of Czechoslovakia; Jan Palach',
+      source: 'Wikipedia: Prague Spring; Warsaw Pact invasion of Czechoslovakia; Jan Palach; Ryszard Siwiec',
       more: [{
         label: 'Aftermath',
         paras: [
           'In January 1969 the student Jan Palach set himself on fire in Wenceslas Square in protest. He died three days later.',
-          'Weeks earlier, in September 1968, a Polish accountant, Ryszard Siwiec, had set himself on fire in protest at a stadium in Warsaw. At the time almost nobody heard about it.',
+          'Four months earlier, in September 1968, a Polish accountant, Ryszard Siwiec, had set himself on fire in protest at a stadium in Warsaw. At the time almost nobody heard about it.',
         ],
       }],
     },
@@ -316,7 +316,7 @@ export const sixtiesMore: Bi[] = [
         label: 'Co potem',
         paras: [
           'W styczniu 1969 roku student Jan Palach podpalił się na placu Wacława w proteście. Zmarł trzy dni później.',
-          'Kilka miesięcy wcześniej, we wrześniu 1968 roku, Ryszard Siwiec, księgowy z Przemyśla, podpalił się w proteście na Stadionie Dziesięciolecia w Warszawie. Wtedy prawie nikt się o tym nie dowiedział.',
+          'Cztery miesiące wcześniej, we wrześniu 1968 roku, Ryszard Siwiec, księgowy z Przemyśla, podpalił się w proteście na Stadionie Dziesięciolecia w Warszawie. Wtedy prawie nikt się o tym nie dowiedział.',
         ],
       }],
     },
@@ -474,7 +474,7 @@ export const sixtiesMore: Bi[] = [
       ],
       date: '11 September 1973',
       where: { name: 'Santiago', at: [-70.65, -33.45] },
-      source: 'Wikipedia: 1973 Chilean coup d’état; Augusto Pinochet',
+      source: 'Wikipedia: 1973 Chilean coup d\'état; Augusto Pinochet',
       more: [{
         label: 'Seventeen years',
         paras: [
@@ -510,10 +510,10 @@ export const sixtiesMore: Bi[] = [
       source: 'Wikipedia: 1973 oil crisis; Yom Kippur War; Stagflation',
       links: [
         { date: '6 Oct 1973', text: 'Egypt and Syria attack Israel on Yom Kippur. The US airlifts weapons to Israel.' },
-        { date: '17 Oct 1973', text: 'Arab oil producers cut output and embargo the US and the Netherlands.' },
+        { date: 'October 1973', text: 'Arab oil producers announce cuts on 17 October. Embargoes against the US and the Netherlands follow.' },
         { date: 'Early 1974', text: 'The price of oil has roughly quadrupled, from about $3 a barrel to around $12.' },
         { date: 'Winter 1973', text: 'West Germany and the Netherlands ban Sunday driving. People cycle and roller-skate on empty motorways.' },
-        { date: 'Mid-1970s', text: 'Stagflation: rising prices and rising unemployment at the same time, which economists had thought couldn’t happen.' },
+        { date: 'Mid-1970s', text: 'Stagflation: prices climb while growth stalls and unemployment rises.' },
       ],
     },
     pl: {
@@ -522,10 +522,10 @@ export const sixtiesMore: Bi[] = [
       where: { name: 'Zatoka Perska' },
       links: [
         { date: '6 paź 1973', text: 'Egipt i Syria atakują Izrael w święto Jom Kippur. USA dostarczają Izraelowi broń mostem powietrznym.' },
-        { date: '17 paź 1973', text: 'Arabscy producenci ropy ograniczają wydobycie i nakładają embargo na USA i Holandię.' },
+        { date: 'Październik 1973', text: '17 października arabscy producenci ropy zapowiadają ograniczenie wydobycia. W kolejnych dniach obejmują embargiem USA i Holandię.' },
         { date: 'początek 1974', text: 'Cena ropy rośnie mniej więcej czterokrotnie, z około 3 do około 12 dolarów za baryłkę.' },
         { date: 'zima 1973', text: 'RFN i Holandia zakazują jazdy samochodem w niedziele. Ludzie jeżdżą po pustych autostradach na rowerach i wrotkach.' },
-        { date: 'połowa lat 70.', text: 'Stagflacja: ceny i bezrobocie rosną jednocześnie, choć ekonomiści uważali, że to niemożliwe.' },
+        { date: 'połowa lat 70.', text: 'Stagflacja: ceny idą w górę, wzrost gospodarczy hamuje, a bezrobocie rośnie.' },
       ],
     },
   },
@@ -603,7 +603,7 @@ export const sixtiesMore: Bi[] = [
         'Karol Wojtyła, Archbishop of Kraków, became John Paul II. The last non-Italian pope had been elected in 1522.',
         'In June 1979 he visited Poland. By common estimates about a third of the country saw him in person, and at a mass in Warsaw he prayed for the Spirit to “renew the face of the earth. This earth.”',
       ],
-      source: 'Wikipedia: Pope John Paul II; Pope John Paul II’s 1979 visit to Poland',
+      source: 'John Paul II, Homily, Victory Square, Warsaw (2 June 1979); Wikipedia: Pope John Paul II',
     },
     pl: {
       kicker: 'Watykan · Kraków',

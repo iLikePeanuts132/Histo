@@ -103,7 +103,7 @@ function Settings() {
     <div className="sheet-body">
       <div className="setting">
         <span><b>{t.sound}</b><small>{t.soundHint}</small></span>
-        <button className={`switch ${sound ? 'is-on' : ''}`} role="switch" aria-checked={sound}
+        <button className={`switch ${sound ? 'is-on' : ''}`} role="switch" aria-label={t.sound} aria-checked={sound}
           onClick={() => { setSound(!sound); if (!sound) setTimeout(sfx.good, 30); }}>
           <span className="switch-knob" />
         </button>
@@ -111,8 +111,8 @@ function Settings() {
       <div className="setting">
         <span><b>{t.language}</b></span>
         <span className="seg">
-          <button data-on={lang === 'en' || undefined} onClick={() => setLang('en')}>English</button>
-          <button data-on={lang === 'pl' || undefined} onClick={() => setLang('pl')}>Polski</button>
+          <button aria-pressed={lang === 'en'} data-on={lang === 'en' || undefined} onClick={() => setLang('en')}>English</button>
+          <button aria-pressed={lang === 'pl'} data-on={lang === 'pl' || undefined} onClick={() => setLang('pl')}>Polski</button>
         </span>
       </div>
       <div className="setting">
@@ -142,6 +142,7 @@ export function Sheet({ cards }: { cards: CardData[] }) {
             className="sheet"
             role="dialog"
             aria-modal="true"
+            aria-label={t[sheet]}
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}

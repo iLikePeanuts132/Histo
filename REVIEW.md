@@ -1,0 +1,18 @@
+# Histo code review
+
+## Changes made
+
+- **Build-time content checks.** The Polish-overlay validator used to accept some wrong types, including a boolean in place of an object. It now rejects malformed objects and non-text leaf overrides with the card ID and field path. It also rejects orphan Polish IDs and fractional quiz answer indices. Optional overlays still support shared values, including the four names in the Ghana quiz. A temporary invalid-data fixture confirmed that each of the three failure cases exits with an error.
+- **Deck construction.** Build the combined English deck once before grouping by era. The old loop rebuilt it eleven times and allocated a wrapper for every card to break ties. The native stable sort retains input order for equal years. A comparison with the original deck confirmed all 225 IDs in the same order, including ties. Every numeric value, answer key, flag, array length and object shape matched.
+- **Like subscriptions.** Each mounted card now subscribes to its own liked state. Previously, liking one card notified every mounted double-tap handler because each subscribed to the entire likes object. The gesture thresholds and reward calls are identical.
+- **Accessible settings.** The sound switch uses the existing translated sound label. The dialog exposes the selected sheet’s name, and both language buttons expose their pressed state. A Chromium smoke test at 390 × 844 loaded all 225 feed slots, opened Settings, checked the switch name and state in both languages, switched back, closed the sheet and scrolled to the next card. It reported no page errors. This was mobile emulation; physical iPhone Safari was not exercised.
+- **Verification.** Installed the locked dependencies with `npm ci` under Node 22 and ran `npm run build`, including the content validator, TypeScript and Vite. The validator reports six cards without globe locations. Vite reports an entry chunk above its 500 kB warning threshold. Both are warnings. MapCard, the globe and country data are already separate production chunks.
+
+## Suggestions deferred because they affect appearance or behaviour
+
+- **Split content by language or era** if the entry bundle becomes a loading bottleneck. The app currently has the complete deck at startup and switches languages synchronously. Fetching content on demand introduces a loading or failure state. Measure first load and language switching on iPhone Safari before choosing that trade-off.
+- **Move and restore focus when a sheet opens or closes**, and implement keyboard navigation between sheet tabs. This would change where keyboard users land. The global feed keyboard handler also consumes Space on focused buttons outside the sheet, which merits a separate interaction change.
+- **Count active reading time for the recap** if the intention is to exclude time spent in the background. The current interval checks visibility but compares wall-clock time with the session start. Correcting that changes when the recap appears.
+- **Use the previous local calendar date for streaks.** Subtracting 24 elapsed hours can give the wrong day around a daylight-saving transition. A change would affect earned streaks and should be tested across both clock changes.
+- **Review sober-card rewards separately.** The bookmark burst and sound can still run on sober cards, and some interactions can trigger shared feedback. Changing those effects or applying sober styling to more cards would change the game or its appearance.
+- **Decide whether the six cards without coordinates should have a globe.** Adding coordinates creates another page or panel. The IDs are `wwi-deaths-quiz`, `wwi-which-first`, `interwar-truefalse`, `wwii-truefalse`, `sixties-which-first` and `nineties-which-first`.

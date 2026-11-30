@@ -59,12 +59,12 @@ export const latecw: CardData[] = [
       {
         label: 'What happened next',
         paras: [
-          'The vote was on 4 June 1989, the same day Chinese troops crushed the protests in Tiananmen Square.',
+          'The first round was on 4 June 1989, as Chinese troops suppressed the protests in Beijing. The second round followed on 18 June.',
           'In August, Tadeusz Mazowiecki became prime minister, the first non-communist head of government in the Soviet bloc in over forty years. That autumn, regimes across Central Europe fell one after another.',
         ],
         facts: [
           { k: 'Round Table', v: 'Feb–Apr 1989' },
-          { k: 'Election', v: '4 June 1989' },
+          { k: 'Election', v: '4 & 18 June 1989' },
           { k: 'Mazowiecki PM', v: 'Aug 1989' },
         ],
       },

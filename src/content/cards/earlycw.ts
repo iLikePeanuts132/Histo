@@ -8,7 +8,7 @@ export const earlycw: CardData[] = [
     kicker: 'Berlin',
     value: 2.3,
     decimals: 1,
-    unit: 'million tons',
+    unit: 'million US short tons',
     headline: 'Flown into West Berlin by the airlift',
     lines: [
       'In June 1948 the Soviets cut every road, railway and canal into West Berlin. The city had food for about five weeks.',
@@ -29,7 +29,7 @@ export const earlycw: CardData[] = [
         label: 'Why it matters',
         paras: [
           'It was the first big crisis of the Cold War, and nobody fired a shot.',
-          'It split Germany for good: the West German state was founded in May 1949 and East Germany in October.',
+          'Two German states emerged in 1949: West Germany in May and East Germany in October. They reunited in 1990.',
         ],
         facts: [
           { k: 'Blockade', v: '11 months' },
@@ -52,7 +52,7 @@ export const earlycw: CardData[] = [
       { date: '29 Jul 1958', text: 'Rattled, the United States creates NASA.' },
       { date: '12 Apr 1961', text: 'Yuri Gagarin becomes the first human in space. Another Soviet first.' },
       { date: '25 May 1961', text: 'Kennedy asks Congress to commit to landing a man on the Moon before the decade is out.' },
-      { date: '20 Jul 1969', text: 'Apollo 11 lands. Neil Armstrong and Buzz Aldrin walk on the Moon.' },
+      { date: '20 Jul 1969', text: 'Apollo 11 lands. Armstrong and Aldrin step onto the Moon hours later, on 21 July by universal time.' },
     ],
     more: [
       {
