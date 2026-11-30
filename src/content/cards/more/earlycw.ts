@@ -322,11 +322,11 @@ export const earlycwMore: Bi[] = [
       ],
       date: '16–17 June 1953',
       where: { name: 'East Berlin', at: [13.41, 52.52] },
-      source: 'Wikipedia: East German uprising of 1953',
+      source: 'Wikipedia: East German uprising of 1953; 1953 Plzeň uprising',
       more: [{
         label: 'The first crack',
         paras: [
-          'It was the first major uprising in the Soviet bloc, three months after Stalin died.',
+          'It came three months after Stalin died and weeks after workers had revolted in Plzeň, Czechoslovakia.',
           'West Germany made 17 June a national holiday until reunification. The East German regime learned to fear its own workers.',
         ],
       }],
@@ -343,7 +343,7 @@ export const earlycwMore: Bi[] = [
       more: [{
         label: 'Pierwsze pęknięcie',
         paras: [
-          'To był pierwszy wielki bunt w bloku sowieckim, trzy miesiące po śmierci Stalina.',
+          'Do buntu doszło trzy miesiące po śmierci Stalina i kilka tygodni po wystąpieniu robotników w czechosłowackim Pilźnie.',
           'RFN aż do zjednoczenia obchodziła 17 czerwca jako święto państwowe. Władze NRD nauczyły się bać własnych robotników.',
         ],
       }],
@@ -401,7 +401,7 @@ export const earlycwMore: Bi[] = [
         'In February 1956 Khrushchev denounced Stalin’s crimes at a closed session of the Soviet party congress. Copies went to fraternal parties, including Poland’s.',
         'A Polish journalist, Wiktor Grajewski, saw one at a party office, borrowed it and took it to the Israeli embassy. From there it reached the CIA, and in June 1956 the New York Times.',
       ],
-      source: 'Wikipedia: On the Cult of Personality and Its Consequences; Wiktor Grajewski',
+      source: 'Wikipedia: On the Cult of Personality and Its Consequences',
     },
     pl: {
       kicker: 'Moskwa · Warszawa',
@@ -542,7 +542,7 @@ export const earlycwMore: Bi[] = [
         { text: 'Soviet atomic bomb | NATO founded', answer: false, note: 'NATO was founded on 4 April 1949. The first Soviet atomic test came on 29 August 1949.' },
         { text: 'Stalin dies | Korean War armistice', answer: true, note: 'Stalin died on 5 March 1953. The armistice was signed on 27 July 1953.' },
         { text: 'Warsaw Pact | West Germany joins NATO', answer: false, note: 'West Germany joined NATO in early May 1955. The Warsaw Pact was signed days later, on 14 May, partly in response.' },
-        { text: 'Hungarian Revolution | Suez Crisis', answer: true, note: 'Hungary rose on 23 October 1956. Israel invaded Sinai on 29 October, starting the Suez Crisis.' },
+        { text: 'Hungarian Revolution | Israel invades Sinai', answer: true, note: 'The uprising began on 23 October 1956. Israel invaded Sinai on 29 October. The Suez dispute had begun in July when Egypt nationalised the canal.' },
       ],
     },
     pl: {
@@ -553,7 +553,7 @@ export const earlycwMore: Bi[] = [
         { text: 'Sowiecka bomba atomowa | Powstanie NATO', note: 'NATO powstało 4 kwietnia 1949 roku. Pierwszy sowiecki test atomowy odbył się 29 sierpnia 1949 roku.' },
         { text: 'Śmierć Stalina | Rozejm w Korei', note: 'Stalin zmarł 5 marca 1953 roku. Rozejm podpisano 27 lipca 1953 roku.' },
         { text: 'Układ Warszawski | RFN wchodzi do NATO', note: 'RFN weszła do NATO na początku maja 1955 roku. Układ Warszawski podpisano kilka dni później, 14 maja, po części w odpowiedzi.' },
-        { text: 'Rewolucja węgierska | Kryzys sueski', note: 'Węgry powstały 23 października 1956 roku. Izrael wkroczył na Synaj 29 października i zaczął się kryzys sueski.' },
+        { text: 'Rewolucja węgierska | Izrael wkracza na Synaj', note: 'Powstanie na Węgrzech wybuchło 23 października 1956 roku. Izrael wkroczył na Synaj 29 października. Spór o kanał trwał od lipca, gdy Egipt go znacjonalizował.' },
       ],
     },
   },

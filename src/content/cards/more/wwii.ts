@@ -10,7 +10,7 @@ export const wwiiMore: Bi[] = [
       date: '23 August 1939',
       where: { name: 'Moscow', at: [37.62, 55.75] },
       explain: [
-        'The Nazi–Soviet pact was officially a promise not to attack each other. A secret protocol split Eastern Europe into spheres: western Poland for Germany; eastern Poland, the Baltic states and Bessarabia for the USSR.',
+        'The pact promised non-aggression. A secret protocol put parts of Poland, Finland, Estonia and Latvia in the Soviet sphere and recorded Soviet interest in Bessarabia. Lithuania initially fell on the German side.',
         'The Soviet Union denied the protocol existed until 1989.',
       ],
       source: 'Wikipedia: Molotov–Ribbentrop Pact',
@@ -22,7 +22,7 @@ export const wwiiMore: Bi[] = [
       date: '23 sierpnia 1939',
       where: { name: 'Moskwa' },
       explain: [
-        'Pakt Ribbentrop–Mołotow oficjalnie był umową o nieagresji. Tajny protokół dzielił Europę Wschodnią na strefy: zachodnia Polska dla Niemiec, wschodnia Polska, kraje bałtyckie i Besarabia dla ZSRR.',
+        'Pakt przewidywał nieagresję. Tajny protokół zaliczał część Polski, Finlandię, Estonię i Łotwę do strefy sowieckiej i odnotowywał zainteresowanie Moskwy Besarabią. Litwa początkowo przypadła stronie niemieckiej.',
         'Związek Sowiecki zaprzeczał istnieniu protokołu aż do 1989 roku.',
       ],
     },
@@ -156,12 +156,12 @@ export const wwiiMore: Bi[] = [
       ],
       date: 'August–October 1940',
       where: { name: 'Northolt, London', at: [-0.42, 51.55] },
-      source: 'Wikipedia: No. 303 Polish Fighter Squadron; Battle of Britain',
+      source: 'Wikipedia: No. 303 Polish Fighter Squadron; Battle of Britain; London Victory Celebrations of 1946',
       more: [{
         label: 'Afterwards',
         paras: [
           'Polish pilots made up only a few percent of RAF Fighter Command in the battle, but had one of its highest kill rates.',
-          'After the war most could not go home to a communist Poland. They were left out of the 1946 victory parade in London.',
+          'Many Polish airmen stayed abroad after the war. Those invited to London’s 1946 victory parade declined because other Polish forces had been left out.',
         ],
         facts: [{ k: 'Claims', v: '126' }, { k: 'Squadron', v: 'No. 303' }, { k: 'Battle ends', v: 'Oct 1940' }],
       }],
@@ -179,7 +179,7 @@ export const wwiiMore: Bi[] = [
         label: 'Co potem',
         paras: [
           'Polacy stanowili tylko kilka procent pilotów myśliwskich RAF w bitwie o Anglię, ale mieli jedną z najwyższych skuteczności.',
-          'Po wojnie większość z nich nie mogła wrócić do komunistycznej Polski. Na paradę zwycięstwa w Londynie w 1946 roku ich nie zaproszono.',
+          'Po wojnie wielu polskich lotników pozostało na emigracji. Ci zaproszeni na londyńską paradę zwycięstwa w 1946 roku odmówili, bo pominięto inne polskie formacje.',
         ],
         facts: [{ k: 'Zestrzelenia', v: '126' }, { k: 'Dywizjon', v: '303' }, { k: 'Koniec bitwy', v: 'paź 1940' }],
       }],
@@ -197,7 +197,7 @@ export const wwiiMore: Bi[] = [
         'Witold Pilecki of the Polish underground walked into a German round-up in Warsaw on purpose. Inside the camp he organised a resistance network and smuggled out reports.',
         'He escaped in April 1943. In 1948 the communist authorities in Poland executed him as a “Western spy”.',
       ],
-      source: 'Wikipedia: Witold Pilecki; Witold’s Report',
+      source: 'Wikipedia: Witold Pilecki; Pilecki\'s Report',
     },
     pl: {
       kicker: 'Auschwitz',
@@ -300,7 +300,7 @@ export const wwiiMore: Bi[] = [
       headline: 'Codebreakers and dive bombers turn the Pacific war at Midway',
       lines: [
         'US Navy codebreakers worked out that Japan’s next target was Midway, and roughly when. The Americans set an ambush.',
-        'In one day of fighting, US dive bombers sank four Japanese aircraft carriers. Japan lost the initiative in the Pacific for good.',
+        'On 4 June US dive bombers fatally damaged four Japanese carriers. All four sank by the next day. The battle turned the Pacific war in the Allies’ favour.',
       ],
       date: '4–7 June 1942',
       where: { name: 'Midway Atoll', at: [-177.37, 28.21] },
@@ -318,7 +318,7 @@ export const wwiiMore: Bi[] = [
       headline: 'Kryptolodzy i bombowce nurkujące odwracają losy wojny na Pacyfiku',
       lines: [
         'Kryptolodzy marynarki USA ustalili, że następnym celem Japonii jest Midway, i to mniej więcej kiedy. Amerykanie zastawili pułapkę.',
-        'W jeden dzień walk amerykańskie bombowce nurkujące zatopiły cztery japońskie lotniskowce. Japonia na dobre straciła inicjatywę na Pacyfiku.',
+        '4 czerwca amerykańskie bombowce nurkujące ciężko uszkodziły cztery japońskie lotniskowce. Do następnego dnia wszystkie zatonęły. Bitwa odwróciła losy wojny na Pacyfiku.',
       ],
       date: '4–7 czerwca 1942',
       where: { name: 'Atol Midway' },
@@ -338,7 +338,7 @@ export const wwiiMore: Bi[] = [
       value: 91, unit: 'thousand German prisoners',
       headline: 'Taken at Stalingrad when the encircled German army surrendered',
       lines: [
-        'Hitler forbade the trapped Sixth Army to break out. It held on through the winter, starving and freezing, until its commander surrendered on 31 January 1943.',
+        'Hitler forbade the encircled Sixth Army to break out. Its soldiers endured hunger and cold. Its commander surrendered on 31 January 1943, and the last pocket two days later.',
         'Only about 5,000 of the prisoners ever came home, some as late as 1955.',
       ],
       date: '2 February 1943',
@@ -357,7 +357,7 @@ export const wwiiMore: Bi[] = [
       unit: 'tys. niemieckich jeńców',
       headline: 'Tylu Niemców wzięto do niewoli po kapitulacji okrążonej armii pod Stalingradem',
       lines: [
-        'Hitler zakazał okrążonej 6. Armii przebijać się z kotła. Wytrzymała do zimy, głodna i zamarznięta, aż 31 stycznia 1943 roku jej dowódca się poddał.',
+        'Hitler zakazał okrążonej 6. Armii próby przebicia się. Żołnierze cierpieli głód i zimno. Dowódca poddał się 31 stycznia 1943 roku, a ostatnie zgrupowanie dwa dni później.',
         'Do domu wróciło tylko około 5 tysięcy z tych jeńców, niektórzy dopiero w 1955 roku.',
       ],
       date: '2 lutego 1943',
@@ -420,7 +420,7 @@ export const wwiiMore: Bi[] = [
       ],
       date: '18 May 1944',
       where: { name: 'Monte Cassino', at: [13.81, 41.49] },
-      source: 'Wikipedia: Battle of Monte Cassino; Polish II Corps',
+      source: 'Wikipedia: Battle of Monte Cassino; 2nd Polish Corps (Polish Armed Forces in the West)',
       more: [{
         label: 'Who they were',
         paras: [
@@ -473,7 +473,7 @@ export const wwiiMore: Bi[] = [
       value: 63, unit: 'days',
       headline: 'How long the Warsaw Uprising held out',
       lines: [
-        'On 1 August 1944 the Home Army rose up to free Warsaw before the approaching Red Army could. The Soviets stopped across the Vistula and waited.',
+        'On 1 August 1944 the Home Army rose to free Warsaw before the Red Army arrived. Soviet troops reached the eastern district of Praga in September. The uprising received little help.',
         'About 16,000 insurgents and up to 200,000 civilians were killed. After the surrender, the Germans emptied the city and blew it up block by block.',
       ],
       date: '1 August – 2 October 1944',
@@ -493,7 +493,7 @@ export const wwiiMore: Bi[] = [
       unit: 'dni',
       headline: 'Tyle trwało Powstanie Warszawskie',
       lines: [
-        '1 sierpnia 1944 roku Armia Krajowa chwyciła za broń, żeby wyzwolić Warszawę przed nadejściem Armii Czerwonej. Sowieci zatrzymali się na drugim brzegu Wisły i czekali.',
+        '1 sierpnia 1944 roku Armia Krajowa chwyciła za broń, żeby wyzwolić Warszawę przed nadejściem Armii Czerwonej. Wojska sowieckie dotarły na Pragę we wrześniu. Pomoc dla powstania była niewielka.',
         'Zginęło około 16 tysięcy powstańców i nawet 200 tysięcy cywilów. Po kapitulacji Niemcy wysiedlili ludność i wysadzali miasto kwartał po kwartale.',
       ],
       date: '1 sierpnia – 2 października 1944',

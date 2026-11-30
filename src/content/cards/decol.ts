@@ -36,12 +36,12 @@ export const decol: CardData[] = [
     unit: 'new countries',
     headline: 'African states that became independent in 1960',
     lines: [
-      'Fourteen of them had been French colonies. The rest were Nigeria, the Belgian Congo and Somalia.',
+      'Fourteen had been under French administration. The other three were Nigeria, the Belgian Congo and Somalia.',
       'In one year the map of Africa changed more than in the half-century before it.',
     ],
     date: '1960',
     where: { name: 'Africa', at: [17, 5] },
-    source: 'Wikipedia: Year of Africa',
+    source: 'Wikipedia: Year of Africa; French Cameroon; French Togoland',
     more: [
       {
         label: 'Why all at once',
@@ -50,7 +50,7 @@ export const decol: CardData[] = [
           'Independence movements had grown strong, and both superpowers, for their own reasons, opposed old-style empires.',
         ],
         facts: [
-          { k: 'Former French', v: '14' },
+          { k: 'French-administered', v: '14' },
           { k: 'Most people', v: 'Nigeria' },
           { k: 'First of 1960', v: 'Cameroon' },
         ],

@@ -339,7 +339,7 @@ export const decolMore: Bi[] = [
       kicker: 'Sharpeville · South Africa',
       headline: 'Police open fire on a crowd protesting the pass laws',
       lines: [
-        'Under apartheid, Black South Africans had to carry passes saying where they were allowed to be. Thousands gathered at the police station in Sharpeville to hand theirs in and be arrested.',
+        'Apartheid pass laws restricted where Black South Africans could go. Thousands went to the Sharpeville police station without their passes and offered themselves for arrest.',
         'Police opened fire. Sixty-nine people were killed, many of them shot in the back.',
       ],
       date: '21 March 1960',
@@ -348,7 +348,7 @@ export const decolMore: Bi[] = [
       more: [{
         label: 'What it led to',
         paras: [
-          'The government banned the ANC. Nelson Mandela and others turned to armed resistance and, in 1964, Mandela was sentenced to life in prison.',
+          'The government banned the PAC, which organised the protest, and the ANC. Mandela and others turned to armed resistance. In 1964 he was sentenced to life in prison.',
           '21 March is now Human Rights Day in South Africa and the UN’s day against racial discrimination.',
         ],
       }],
@@ -357,7 +357,7 @@ export const decolMore: Bi[] = [
       kicker: 'Sharpeville · RPA',
       headline: 'Policja strzela do tłumu protestującego przeciw przepustkom',
       lines: [
-        'W czasach apartheidu czarni mieszkańcy RPA musieli nosić przepustki określające, gdzie wolno im przebywać. Tysiące ludzi przyszły pod komisariat w Sharpeville, żeby je oddać i dać się aresztować.',
+        'Przepisy apartheidu ograniczały swobodę przemieszczania się czarnych mieszkańców RPA. Tysiące ludzi przyszły pod komisariat w Sharpeville bez wymaganych przepustek, gotowe dać się aresztować.',
         'Policja otworzyła ogień. Zginęło 69 osób, wiele z nich postrzelono w plecy.',
       ],
       date: '21 marca 1960',
@@ -365,7 +365,7 @@ export const decolMore: Bi[] = [
       more: [{
         label: 'Do czego to doprowadziło',
         paras: [
-          'Rząd zdelegalizował ANC. Nelson Mandela i inni przeszli do walki zbrojnej, a w 1964 roku Mandelę skazano na dożywocie.',
+          'Rząd zdelegalizował Kongres Panafrykański, który zorganizował protest, oraz Afrykański Kongres Narodowy. Mandela i inni podjęli walkę zbrojną. W 1964 roku Mandela został skazany na dożywocie.',
           '21 marca to dziś w RPA Dzień Praw Człowieka, a w ONZ Dzień Walki z Dyskryminacją Rasową.',
         ],
       }],
@@ -521,24 +521,24 @@ export const decolMore: Bi[] = [
     en: {
       id: 'decol-bangladesh', type: 'really', era: 'decol', y: 1971.95,
       kicker: 'Dhaka',
-      claim: 'Bangladesh won independence twice: from Britain in 1947 and from Pakistan in 1971.',
+      claim: 'Before it became independent, Bangladesh was the eastern wing of Pakistan.',
       verdict: 'True',
       date: '16 December 1971',
       where: { name: 'Dhaka', at: [90.41, 23.81] },
       explain: [
-        'In 1947 it became East Pakistan, governed from West Pakistan, 1,600 km away across India. Bengalis felt ruled as a colony again.',
+        'In 1947 East Bengal became part of Pakistan. Renamed East Pakistan in 1955, it was governed from the other side of India, 1,600 km away.',
         'In 1971 the Pakistani army cracked down brutally. After a nine-month war, with India’s intervention at the end, Bangladesh became independent.',
       ],
       source: 'Wikipedia: Bangladesh Liberation War; East Pakistan',
     },
     pl: {
       kicker: 'Dhaka',
-      claim: 'Bangladesz wywalczył niepodległość dwa razy: od Wielkiej Brytanii w 1947 roku i od Pakistanu w 1971.',
+      claim: 'Zanim Bangladesz uzyskał niepodległość, był wschodnią częścią Pakistanu.',
       verdict: 'Prawda',
       date: '16 grudnia 1971',
       where: { name: 'Dhaka' },
       explain: [
-        'W 1947 roku stał się Pakistanem Wschodnim, rządzonym z Pakistanu Zachodniego, oddalonego o 1600 km po drugiej stronie Indii. Bengalczycy znów czuli się jak w kolonii.',
+        'W 1947 roku Bengal Wschodni stał się częścią Pakistanu. W 1955 roku zmieniono jego nazwę na Pakistan Wschodni. Rządzono nim z odległości 1600 km, z drugiej strony Indii.',
         'W 1971 roku armia pakistańska brutalnie stłumiła protesty. Po dziewięciu miesiącach wojny, rozstrzygniętej interwencją Indii, Bangladesz stał się niepodległy.',
       ],
     },
@@ -547,18 +547,18 @@ export const decolMore: Bi[] = [
     en: {
       id: 'decol-portugal-quiz', type: 'quiz', era: 'decol', y: 1975.1,
       kicker: 'Quick quiz · The last empire',
-      question: 'Which European country held on to its big African colonies longest, until 1975?',
+      question: 'Which European country ruled Angola and Mozambique until 1975?',
       options: ['Britain', 'France', 'Portugal', 'Belgium'],
       answer: 2,
-      explain: 'Portugal. Its dictatorship fought costly wars in Angola, Mozambique and Guinea-Bissau for over a decade. In April 1974 army officers overthrew it in the bloodless Carnation Revolution, and the colonies were free within two years.',
+      explain: 'Portugal. Its dictatorship fought wars in Angola, Mozambique and Guinea-Bissau. In April 1974 army officers overthrew it in the largely peaceful Carnation Revolution. Angola and Mozambique were independent the next year.',
       where: { name: 'Lisbon', at: [-9.14, 38.72] },
       source: 'Wikipedia: Carnation Revolution; Portuguese Colonial War',
     },
     pl: {
       kicker: 'Szybki quiz · Ostatnie imperium',
-      question: 'Który europejski kraj najdłużej, aż do 1975 roku, trzymał się swoich dużych kolonii w Afryce?',
+      question: 'Które europejskie państwo rządziło Angolą i Mozambikiem aż do 1975 roku?',
       options: ['Wielka Brytania', 'Francja', 'Portugalia', 'Belgia'],
-      explain: 'Portugalia. Jej dyktatura przez ponad dekadę prowadziła kosztowne wojny w Angoli, Mozambiku i Gwinei Bissau. W kwietniu 1974 roku oficerowie obalili ją w bezkrwawej rewolucji goździków, a w ciągu dwóch lat kolonie były wolne.',
+      explain: 'Portugalia. Jej dyktatura prowadziła wojny w Angoli, Mozambiku i Gwinei Bissau. W kwietniu 1974 roku oficerowie obalili ją w rewolucji goździków, która miała w dużej mierze pokojowy przebieg. Rok później Angola i Mozambik uzyskały niepodległość.',
       where: { name: 'Lizbona' },
     },
   },

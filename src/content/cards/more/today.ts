@@ -55,7 +55,7 @@ export const todayMore: Bi[] = [
         label: 'A war of many sides',
         paras: [
           'Russia and Iran fought for Assad. The US and others backed some rebels and fought the so-called Islamic State, which seized large parts of Syria and Iraq in 2014.',
-          'In December 2024 rebel forces took Damascus and Assad fled to Moscow, ending his family’s 53 years in power.',
+          'In December 2024 rebel forces took Damascus and Assad fled to Moscow. His family had ruled since his father seized power in 1970.',
         ],
       }],
     },
@@ -72,7 +72,7 @@ export const todayMore: Bi[] = [
         label: 'Wojna wielu stron',
         paras: [
           'Za Asadem walczyły Rosja i Iran. USA i inni wspierali część rebeliantów i walczyli z tak zwanym Państwem Islamskim, które w 2014 roku zajęło duże części Syrii i Iraku.',
-          'W grudniu 2024 roku rebelianci zajęli Damaszek, a Asad uciekł do Moskwy. Skończyły się 53 lata rządów jego rodziny.',
+          'W grudniu 2024 roku rebelianci zajęli Damaszek, a Asad uciekł do Moskwy. Jego rodzina rządziła od 1970 roku, gdy władzę przejął jego ojciec.',
         ],
       }],
     },
@@ -271,7 +271,7 @@ export const todayMore: Bi[] = [
       kicker: 'United States',
       headline: 'Donald Trump wins the White House while losing the popular vote',
       lines: [
-        'A property developer and reality-TV host with no political experience beat Hillary Clinton in the US presidential election.',
+        'A property developer and reality-TV host who had never held elected office beat Hillary Clinton in the US presidential election.',
         'Clinton won about 2.9 million more votes nationwide. Trump won the Electoral College, decided state by state.',
       ],
       date: '8 November 2016',
@@ -289,7 +289,7 @@ export const todayMore: Bi[] = [
       kicker: 'Stany Zjednoczone',
       headline: 'Donald Trump wygrywa wybory, choć dostaje mniej głosów',
       lines: [
-        'Deweloper i gwiazda reality show bez żadnego doświadczenia politycznego pokonał w wyborach prezydenckich Hillary Clinton.',
+        'Deweloper i gwiazda telewizji, który nigdy wcześniej nie sprawował urzędu z wyboru, pokonał Hillary Clinton w wyborach prezydenckich w USA.',
         'Clinton dostała w skali kraju o około 2,9 miliona głosów więcej. Trump wygrał w Kolegium Elektorów, gdzie liczą się poszczególne stany.',
       ],
       date: '8 listopada 2016',
@@ -403,10 +403,10 @@ export const todayMore: Bi[] = [
       where: { name: 'Wuhan', at: [114.3, 30.59] },
       source: 'Wikipedia: COVID-19 pandemic; COVID-19 pandemic in Poland; COVID-19 vaccine',
       events: [
-        { date: '31 Dec 2019', t: 2019.997, title: 'A mystery pneumonia', text: 'China tells the WHO about a cluster of pneumonia cases in Wuhan.' },
+        { date: '31 Dec 2019', t: 2019.997, title: 'A mystery pneumonia', text: 'WHO’s China office picks up a Wuhan health commission notice about a cluster of pneumonia cases.' },
         { date: '4 Mar 2020', t: 2020.17, title: 'Poland’s first case', text: 'Within weeks schools close and borders shut.' },
-        { date: '11 Mar 2020', t: 2020.19, title: 'A pandemic', text: 'The WHO declares a global pandemic. Much of the world goes into lockdown.' },
-        { date: '8 Dec 2020', t: 2020.94, title: 'The first vaccines', text: 'A 90-year-old woman in Britain gets the first approved jab. Poland starts on 27 December.' },
+        { date: '11 Mar 2020', t: 2020.19, title: 'A pandemic', text: 'WHO describes COVID-19 as a pandemic. Much of the world goes into lockdown.' },
+        { date: '8 Dec 2020', t: 2020.94, title: 'The first vaccines', text: 'A 90-year-old in Britain receives the first Pfizer–BioNTech dose in the national rollout. Poland starts vaccinations on 27 December.' },
         { date: '5 May 2023', t: 2023.34, title: 'The emergency ends', text: 'The WHO says COVID-19 is no longer a global health emergency. Millions have died.' },
       ],
     },
@@ -415,10 +415,10 @@ export const todayMore: Bi[] = [
       headline: 'COVID-19: od ogniska w Wuhanie do końca stanu zagrożenia',
       where: { name: 'Wuhan' },
       events: [
-        { date: '31 gru 2019', title: 'Tajemnicze zapalenie płuc', text: 'Chiny informują WHO o ognisku zachorowań na zapalenie płuc w Wuhanie.' },
+        { date: '31 gru 2019', title: 'Tajemnicze zapalenie płuc', text: 'Biuro WHO w Chinach odnotowuje komunikat władz sanitarnych Wuhanu o ognisku zapalenia płuc.' },
         { date: '4 mar 2020', title: 'Pierwszy przypadek w Polsce', text: 'W ciągu kilku tygodni zamknięte są szkoły i granice.' },
-        { date: '11 mar 2020', title: 'Pandemia', text: 'WHO ogłasza pandemię. Duża część świata wchodzi w lockdown.' },
-        { date: '8 gru 2020', title: 'Pierwsze szczepionki', text: '90-letnia Brytyjka dostaje pierwszą dopuszczoną dawkę. Polska zaczyna szczepić 27 grudnia.' },
+        { date: '11 mar 2020', title: 'Pandemia', text: 'WHO określa COVID-19 jako pandemię. W wielu krajach wprowadza się ograniczenia.' },
+        { date: '8 gru 2020', title: 'Pierwsze szczepionki', text: '90-letnia pacjentka dostaje pierwszą dawkę szczepionki Pfizer–BioNTech w brytyjskim programie szczepień. W Polsce szczepienia ruszają 27 grudnia.' },
         { date: '5 maja 2023', title: 'Koniec stanu zagrożenia', text: 'WHO ogłasza, że COVID-19 nie jest już globalnym zagrożeniem dla zdrowia. Zmarły miliony ludzi.' },
       ],
     },
@@ -462,7 +462,7 @@ export const todayMore: Bi[] = [
       where: { name: 'Kyiv', at: [30.52, 50.45] },
       source: 'Wikipedia: Russian invasion of Ukraine; Bucha massacre',
       more: [{
-        label: 'The longest war in Europe since 1945',
+        label: 'Ukraine’s counteroffensives',
         paras: [
           'In autumn 2022 Ukraine retook large areas around Kharkiv and the city of Kherson. Since then the front has moved slowly, at enormous human cost.',
           'Tens of thousands of civilians have been killed and millions forced from their homes.',
@@ -479,7 +479,7 @@ export const todayMore: Bi[] = [
       date: '24 lutego 2022',
       where: { name: 'Kijów' },
       more: [{
-        label: 'Najdłuższa wojna w Europie od 1945 roku',
+        label: 'Ukraińskie kontrofensywy',
         paras: [
           'Jesienią 2022 roku Ukraina odbiła duże obszary wokół Charkowa oraz Chersoń. Od tamtej pory front przesuwa się powoli, za ogromną cenę w ludziach.',
           'Zginęły dziesiątki tysięcy cywilów, a miliony musiały opuścić domy.',
@@ -492,9 +492,9 @@ export const todayMore: Bi[] = [
       id: 'today-refugees-poland', type: 'numbers', era: 'today', y: 2022.3,
       kicker: 'Poland',
       value: 1.5, decimals: 1, unit: 'million Ukrainians',
-      headline: 'Registered for protection in Poland at the peak in 2022',
+      headline: 'Registered for protection in Poland by the end of 2022',
       lines: [
-        'In the first weeks of the invasion, millions of people, mostly women and children, crossed into Poland. There were no refugee camps: Poles took them into their own homes.',
+        'Millions crossed into Poland in the first weeks, mostly women and children. Many stayed with local families. Others found shelter in reception centres and shared accommodation.',
         'Volunteers met trains at the border with food, SIM cards and offers of a bed.',
       ],
       date: '2022',
@@ -511,9 +511,9 @@ export const todayMore: Bi[] = [
     pl: {
       kicker: 'Polska',
       unit: 'mln Ukraińców',
-      headline: 'Tylu Ukraińców zarejestrowało się w Polsce w szczytowym momencie w 2022 roku',
+      headline: 'Tyle osób z Ukrainy zarejestrowało się w Polsce do końca 2022 roku, by uzyskać ochronę',
       lines: [
-        'W pierwszych tygodniach inwazji przez granicę z Polską przeszły miliony ludzi, głównie kobiety i dzieci. Nie było obozów dla uchodźców: Polacy przyjmowali ich do własnych domów.',
+        'W pierwszych tygodniach do Polski dotarły miliony osób, głównie kobiety i dzieci. Wiele znalazło gościnę u rodzin, inne zatrzymały się w punktach recepcyjnych i ośrodkach zbiorowego zakwaterowania.',
         'Wolontariusze czekali na pociągi na granicy z jedzeniem, kartami SIM i propozycją noclegu.',
       ],
       date: '2022',
@@ -531,7 +531,7 @@ export const todayMore: Bi[] = [
     en: {
       id: 'today-chatgpt', type: 'story', era: 'today', y: 2022.91,
       kicker: 'San Francisco',
-      headline: 'ChatGPT reaches 100 million users in about two months',
+      headline: 'ChatGPT drew an estimated 100 million monthly users after two months',
       lines: [
         'OpenAI released ChatGPT as a free “research preview” on 30 November 2022. People used it to write essays, code, poems and emails.',
         'By most estimates it became the fastest-growing consumer app in history up to that point.',
@@ -549,7 +549,7 @@ export const todayMore: Bi[] = [
     },
     pl: {
       kicker: 'San Francisco',
-      headline: 'ChatGPT zdobywa 100 milionów użytkowników w około dwa miesiące',
+      headline: 'Według szacunków po dwóch miesiącach z ChatGPT korzystało miesięcznie 100 milionów osób',
       lines: [
         'OpenAI udostępniło ChatGPT jako darmową „wersję badawczą” 30 listopada 2022 roku. Ludzie pisali z nim wypracowania, kod, wiersze i maile.',
         'Według większości szacunków stał się najszybciej rosnącą aplikacją konsumencką w dotychczasowej historii.',
@@ -635,7 +635,7 @@ export const todayMore: Bi[] = [
       kicker: 'Which came first?',
       headline: 'Since 2010: which came first?',
       where: { name: 'Brussels', at: [4.35, 50.85] },
-      source: 'Wikipedia: 2016 United Kingdom European Union membership referendum; 2016 United States presidential election; ChatGPT; COVID-19 pandemic; Annexation of Crimea; Malaysia Airlines Flight 17; Finland–NATO relations; Russian invasion of Ukraine',
+      source: 'Wikipedia: 2016 United Kingdom European Union membership referendum; 2016 United States presidential election; ChatGPT; COVID-19 pandemic; Russian annexation of Crimea (2014); Malaysia Airlines Flight 17; Finland–NATO relations; Russian invasion of Ukraine',
       items: [
         { text: 'The Brexit vote | Trump elected', answer: true, note: 'Brexit came first, in June 2016. Trump was elected that November.' },
         { text: 'ChatGPT launches | COVID declared a pandemic', answer: false, note: 'The pandemic was declared in March 2020. ChatGPT launched in November 2022.' },

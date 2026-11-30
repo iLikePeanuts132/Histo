@@ -22,7 +22,7 @@ export const today: CardData[] = [
         label: 'The numbers',
         paras: [
           'About 17.4 million people voted Leave and 16.1 million voted Remain: a gap of roughly 1.3 million.',
-          'Prime Minister David Cameron, who had called the vote and campaigned to stay, resigned the next morning.',
+          'David Cameron, who had campaigned to stay, announced the next morning that he would stand down. He left office in July.',
         ],
         facts: [
           { k: 'Leave', v: '51.9%' },

@@ -42,10 +42,10 @@ export const noughtiesMore: Bi[] = [
       more: [{
         label: 'Who they were',
         paras: [
-          'The victims came from more than 90 countries. Among them were 343 New York firefighters who went into the towers.',
+          'The victims came from more than 90 countries. Among those who died were 343 members of the New York City Fire Department.',
           'Both towers collapsed within two hours of being hit.',
         ],
-        facts: [{ k: 'Killed', v: '2,977' }, { k: 'Firefighters', v: '343' }, { k: 'Countries', v: '90+' }],
+        facts: [{ k: 'Killed', v: '2,977' }, { k: 'FDNY members', v: '343' }, { k: 'Countries', v: '90+' }],
       }],
     },
     pl: {
@@ -60,10 +60,10 @@ export const noughtiesMore: Bi[] = [
       more: [{
         label: 'Kim byli',
         paras: [
-          'Ofiary pochodziły z ponad 90 krajów. Wśród nich było 343 nowojorskich strażaków, którzy weszli do wież.',
+          'Ofiary pochodziły z ponad 90 krajów. Wśród osób, które zginęły, było 343 członków nowojorskiej straży pożarnej.',
           'Obie wieże runęły w ciągu niecałych dwóch godzin od uderzenia.',
         ],
-        facts: [{ k: 'Zabici', v: '2977' }, { k: 'Strażacy', v: '343' }, { k: 'Kraje', v: '90+' }],
+        facts: [{ k: 'Zabici', v: '2977' }, { k: 'Nowojorska straż pożarna', v: '343' }, { k: 'Kraje', v: '90+' }],
       }],
     },
   },
@@ -83,7 +83,7 @@ export const noughtiesMore: Bi[] = [
         { date: '9:03', t: 9.05, title: 'The South Tower is hit', text: 'United Flight 175 hits the South Tower, live on television. It is clearly an attack.' },
         { date: '9:37', t: 9.62, title: 'The Pentagon', text: 'American Flight 77 crashes into the headquarters of the US military.' },
         { date: '9:59', t: 9.98, title: 'The South Tower collapses', text: 'It falls 56 minutes after it was hit.' },
-        { date: '10:03', t: 10.05, title: 'Flight 93', text: 'After passengers storm the cockpit, United Flight 93 crashes near Shanksville, Pennsylvania.' },
+        { date: '10:03', t: 10.05, title: 'Flight 93', text: 'Passengers and crew try to retake the plane. United Flight 93 crashes near Shanksville, Pennsylvania.' },
         { date: '10:28', t: 10.47, title: 'The North Tower collapses', text: '102 minutes after the first plane hit.' },
       ],
     },
@@ -96,7 +96,7 @@ export const noughtiesMore: Bi[] = [
         { date: '9:03', title: 'Uderzenie w Wieżę Południową', text: 'Samolot United lot 175 uderza w Wieżę Południową, na żywo w telewizji. Wiadomo już, że to atak.' },
         { date: '9:37', title: 'Pentagon', text: 'Samolot American lot 77 uderza w siedzibę dowództwa amerykańskiej armii.' },
         { date: '9:59', title: 'Wieża Południowa się wali', text: 'Runęła 56 minut po uderzeniu.' },
-        { date: '10:03', title: 'Lot 93', text: 'Po tym, jak pasażerowie szturmują kokpit, samolot United lot 93 rozbija się pod Shanksville w Pensylwanii.' },
+        { date: '10:03', title: 'Lot 93', text: 'Pasażerowie i członkowie załogi próbują odzyskać kontrolę nad samolotem. Samolot linii United, lot 93, rozbija się koło Shanksville w Pensylwanii.' },
         { date: '10:28', title: 'Wieża Północna się wali', text: '102 minuty po uderzeniu pierwszego samolotu.' },
       ],
     },
@@ -191,7 +191,7 @@ export const noughtiesMore: Bi[] = [
       id: 'noughties-genome', type: 'numbers', era: 'noughties', y: 2003.3,
       kicker: 'The Human Genome Project',
       value: 3, unit: 'billion letters',
-      headline: 'The length of the human genetic code, read in full for the first time',
+      headline: 'The approximate length of one copy of the human genome',
       lines: [
         'Scientists in six countries spent 13 years and about $2.7 billion reading the human genome. They declared it essentially complete in April 2003.',
         'Today a whole genome can be sequenced in a day or two for a few hundred dollars.',
@@ -209,7 +209,7 @@ export const noughtiesMore: Bi[] = [
     pl: {
       kicker: 'Projekt poznania ludzkiego genomu',
       unit: 'mld liter',
-      headline: 'Tyle liczy ludzki kod genetyczny, po raz pierwszy odczytany w całości',
+      headline: 'W przybliżeniu tyle liter ma jedna kopia ludzkiego genomu',
       lines: [
         'Naukowcy z sześciu krajów przez 13 lat i za około 2,7 miliarda dolarów odczytywali ludzki genom. W kwietniu 2003 roku ogłosili, że praca jest w zasadzie skończona.',
         'Dziś cały genom można zsekwencjonować w dzień lub dwa za kilkaset dolarów.',
@@ -555,11 +555,11 @@ export const noughtiesMore: Bi[] = [
       headline: 'Living abroad by 2007, three years after Poland joined the EU',
       lines: [
         'In 2004 Britain, Ireland and Sweden opened their job markets to the new EU members straight away. Young Poles went in huge numbers.',
-        'Polish became the second most spoken language in England and Wales, and Polish shops appeared on high streets everywhere.',
+        'In the 2011 census, Polish was the most common main language after English in England and Wales taken together. Polish shops appeared on high streets across Britain.',
       ],
       date: '2004–2007',
       where: { name: 'London', at: [-0.13, 51.51] },
-      source: 'Wikipedia: Polish diaspora; Polish people in the United Kingdom',
+      source: 'ONS, Language in England and Wales: 2011; Wikipedia: Poles in the United Kingdom',
       more: [{
         label: 'What it changed',
         paras: [
@@ -573,7 +573,7 @@ export const noughtiesMore: Bi[] = [
       headline: 'Tylu Polaków mieszkało za granicą w 2007 roku, trzy lata po wejściu do UE',
       lines: [
         'W 2004 roku Wielka Brytania, Irlandia i Szwecja od razu otworzyły rynki pracy dla nowych członków Unii. Młodzi Polacy wyjeżdżali masowo.',
-        'Polski stał się drugim najczęściej używanym językiem w Anglii i Walii, a polskie sklepy pojawiły się na ulicach wszędzie.',
+        'Według spisu z 2011 roku polski był w Anglii i Walii drugim po angielskim najczęściej wskazywanym językiem głównym. W wielu brytyjskich miastach powstały polskie sklepy.',
       ],
       date: '2004–2007',
       where: { name: 'Londyn' },

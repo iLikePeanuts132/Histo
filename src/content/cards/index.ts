@@ -1,5 +1,5 @@
 import type { CardData, EraId } from '../types';
-import type { Bi, Translations } from '../localize';
+import type { Translations } from '../localize';
 import { pl as plBase } from './pl';
 import { wwi } from './wwi';
 import { interwar } from './interwar';
@@ -19,7 +19,6 @@ const base: CardData[] = [
   ...wwi, ...interwar, ...wwii, ...earlycw, ...decol, ...sixties,
   ...latecw, ...nineties, ...noughties, ...crash, ...today,
 ];
-const extra: Bi[] = more;
 
 /** Years for the original cards (new cards carry their own `y`). */
 const baseYears: Record<string, number> = {
@@ -37,17 +36,17 @@ const baseYears: Record<string, number> = {
 };
 for (const c of base) c.y ??= baseYears[c.id];
 
+const deck = [...base, ...more.map((entry) => entry.en)];
+
 /** All cards: grouped by era (in era order), then by year inside each era. */
 export const allCards: CardData[] = ORDER.flatMap((era) =>
-  [...base, ...extra.map((b) => b.en)]
+  deck
     .filter((c) => c.era === era)
-    .map((c, i) => ({ c, i }))
-    .sort((a, b) => (a.c.y ?? 0) - (b.c.y ?? 0) || a.i - b.i)
-    .map(({ c }) => c),
+    .sort((a, b) => (a.y ?? 0) - (b.y ?? 0)),
 );
 
 /** Polish text for every card. */
-export const pl: Translations = { ...plBase, ...Object.fromEntries(extra.map((b) => [b.en.id, b.pl])) };
+export const pl: Translations = { ...plBase, ...Object.fromEntries(more.map((b) => [b.en.id, b.pl])) };
 
 if (import.meta.env.DEV) {
   const ids = new Set<string>();

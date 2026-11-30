@@ -5,7 +5,7 @@ export const crashMore: Bi[] = [
     en: {
       id: 'crash-northern-rock', type: 'story', era: 'crash', y: 2007.7,
       kicker: 'Newcastle · Britain',
-      headline: 'Britain sees its first bank run in over 150 years',
+      headline: 'Savers queue outside Northern Rock to withdraw their money',
       lines: [
         'Northern Rock had lent heavily for mortgages using money borrowed short-term from other banks. When that market seized up, it asked the Bank of England for help.',
         'As soon as the news broke, savers queued around the block to take their money out.',
@@ -23,7 +23,7 @@ export const crashMore: Bi[] = [
     },
     pl: {
       kicker: 'Newcastle · Wielka Brytania',
-      headline: 'Pierwszy od ponad 150 lat szturm na bank w Wielkiej Brytanii',
+      headline: 'Klienci Northern Rock stoją w kolejkach po swoje oszczędności',
       lines: [
         'Northern Rock udzielał masy kredytów hipotecznych za pieniądze pożyczane krótkoterminowo od innych banków. Gdy ten rynek stanął, poprosił o pomoc Bank Anglii.',
         'Gdy tylko wiadomość wyszła na jaw, klienci ustawili się w kolejkach wokół całych kwartałów, żeby wypłacić oszczędności.',
@@ -562,7 +562,7 @@ export const crashMore: Bi[] = [
       source: 'Wikipedia: Financial crisis of 2007–2008; Great Recession; European debt crisis',
       events: [
         { date: 'Aug 2007', t: 2007.6, title: 'The first crack', text: 'French bank BNP Paribas freezes funds full of US mortgage bonds it can no longer value.' },
-        { date: 'Sep 2007', t: 2007.7, title: 'Run on Northern Rock', text: 'Britain’s first bank run in over 150 years.' },
+        { date: 'Sep 2007', t: 2007.7, title: 'Run on Northern Rock', text: 'Savers queue outside Northern Rock branches to withdraw their deposits.' },
         { date: 'Mar 2008', t: 2008.21, title: 'Bear Stearns', text: 'A Wall Street bank is sold off for scraps to avoid collapse.' },
         { date: 'Sep 2008', t: 2008.7, title: 'Lehman Brothers', text: 'The biggest bankruptcy in US history. Global panic.' },
         { date: 'Apr 2009', t: 2009.25, title: 'The G20 in London', text: 'World leaders promise about $1 trillion to steady the global economy.' },
@@ -576,7 +576,7 @@ export const crashMore: Bi[] = [
       where: { name: 'Londyn' },
       events: [
         { date: 'sie 2007', title: 'Pierwsze pęknięcie', text: 'Francuski bank BNP Paribas zamraża fundusze pełne amerykańskich obligacji hipotecznych, których nie umie już wycenić.' },
-        { date: 'wrz 2007', title: 'Szturm na Northern Rock', text: 'Pierwszy od ponad 150 lat szturm na bank w Wielkiej Brytanii.' },
+        { date: 'wrz 2007', title: 'Szturm na Northern Rock', text: 'Klienci Northern Rock ustawiają się w kolejkach przed oddziałami, żeby wypłacić oszczędności.' },
         { date: 'mar 2008', title: 'Bear Stearns', text: 'Bank z Wall Street zostaje sprzedany za grosze, żeby nie upadł.' },
         { date: 'wrz 2008', title: 'Lehman Brothers', text: 'Największe bankructwo w historii USA. Panika na całym świecie.' },
         { date: 'kwi 2009', title: 'G20 w Londynie', text: 'Przywódcy świata obiecują około biliona dolarów na ustabilizowanie gospodarki.' },

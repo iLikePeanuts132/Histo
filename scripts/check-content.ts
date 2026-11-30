@@ -14,10 +14,16 @@ function cmp(id: string, path: string, en: unknown, o: unknown) {
     if (o.length !== en.length) errors.push(`${id}: ${path} has ${en.length} items in EN but ${o.length} in PL`);
     en.forEach((e, i) => cmp(id, `${path}[${i}]`, e, o[i]));
   } else if (en && typeof en === 'object') {
-    for (const k of Object.keys(o as object)) {
+    if (!o || typeof o !== 'object' || Array.isArray(o)) {
+      errors.push(`${id}: ${path} should be an object in PL`);
+      return;
+    }
+    for (const k of Object.keys(o)) {
       if (!(k in (en as object))) errors.push(`${id}: PL has "${path}.${k}" which EN lacks`);
       else cmp(id, `${path}.${k}`, (en as Record<string, unknown>)[k], (o as Record<string, unknown>)[k]);
     }
+  } else if (typeof en !== 'string' || typeof o !== 'string') {
+    errors.push(`${id}: ${path} must be a text override in PL`);
   }
 }
 
@@ -28,12 +34,16 @@ for (const c of allCards) {
   const o = pl[c.id];
   if (!o) errors.push(`${c.id}: no Polish text`);
   else cmp(c.id, '', c, o);
-  if (c.type === 'quiz' && (c.answer < 0 || c.answer >= c.options.length)) errors.push(`${c.id}: answer out of range`);
+  if (c.type === 'quiz' && (!Number.isInteger(c.answer) || c.answer < 0 || c.answer >= c.options.length)) errors.push(`${c.id}: answer out of range`);
   if (c.type === 'swipe' && c.mode === 'first' && c.items.some((it) => !it.text.includes(' | '))) errors.push(`${c.id}: "first" items need "A | B"`);
   if (c.type === 'timeline') {
     for (const e of c.events) if (e.t < c.start || e.t > c.end) errors.push(`${c.id}: event "${e.title}" outside range`);
   }
   if (!c.where && c.type !== 'timeline') warn.push(`${c.id}: no globe place`);
+}
+
+for (const id of Object.keys(pl)) {
+  if (!ids.has(id)) errors.push(`Polish text has no matching card: ${id}`);
 }
 
 const byEra: Record<string, number> = {};
