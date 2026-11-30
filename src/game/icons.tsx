@@ -1,0 +1,42 @@
+/* Hand-drawn icons. Square-ish, ink-stamp weight, to sit with the print aesthetic. */
+
+export function Flame({ tier = 1, lit = true }: { tier?: number; lit?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 28" className={`flame tier-${tier} ${lit ? 'is-lit' : 'is-out'}`} aria-hidden="true">
+      <g className="flame-body">
+        <path
+          className="flame-outer"
+          d="M12 1.5c1 4.2 4.2 6.3 6.3 9.6 1.9 3 2.2 6.6.6 9.6A8.2 8.2 0 0 1 12 26.5a8.2 8.2 0 0 1-6.9-5.8c-1.1-3.2-.2-6.4 1.7-8.7.3 2.1 1.3 3.6 2.8 4.2-.9-5.1.6-10 2.4-14.7Z"
+        />
+        <path
+          className="flame-inner"
+          d="M12.3 12.2c.6 2.4 2.6 3.6 3.2 5.9.6 2.6-.9 5.5-3.5 6-2.8.5-5.1-1.8-4.7-4.5.2-1.5 1-2.6 2.1-3.4.1 1 .6 1.8 1.3 2.1-.4-2.1.5-4.2 1.6-6.1Z"
+        />
+      </g>
+    </svg>
+  );
+}
+
+export function Heart({ on }: { on: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`ico heart ${on ? 'is-on' : ''}`} aria-hidden="true">
+      <path d="M12 21 3.4 12.6a5.2 5.2 0 0 1 0-7.4 5 5 0 0 1 7.2 0L12 6.6l1.4-1.4a5 5 0 0 1 7.2 0 5.2 5.2 0 0 1 0 7.4Z" />
+    </svg>
+  );
+}
+
+export function Bookmark({ on }: { on: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`ico bookmark ${on ? 'is-on' : ''}`} aria-hidden="true">
+      <path d="M5.5 2.5h13v19L12 16.4l-6.5 5.1Z" />
+    </svg>
+  );
+}
+
+export function Stack() {
+  return (
+    <svg viewBox="0 0 24 24" className="ico stack" aria-hidden="true">
+      <path d="M3 5.5h18M3 12h18M3 18.5h12" />
+    </svg>
+  );
+}

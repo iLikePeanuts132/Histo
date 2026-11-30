@@ -203,7 +203,5 @@
   padding: 0 2px;
 }
 .lang-switch::before { content: ''; position: absolute; inset: -16px -10px; } /* 44px+ tap area */
-.lang-switch span { opacity: 0.45; transition: opacity 160ms; }
-.lang-switch span[data-on] { opacity: 1; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.lang-switch span { padding: 2px 4px 1px; box-shadow: inset 0 0 0 1px currentColor; font-weight: 700; }
 .lang-switch:active { transform: scale(0.92); }
-.theme-noughties .lang-switch span[data-on] { text-decoration-color: var(--accent); }

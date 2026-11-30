@@ -4,10 +4,13 @@ import type { ReallyCardData } from '../content/types';
 import { stamp, printIn } from '../lib/motion';
 import { Burst } from '../game/Burst';
 import { useT } from '../i18n';
+import { useCardGame } from '../game/cardGame';
+import { XP } from '../game/store';
 
 export function ReallyCard({ card }: { card: ReallyCardData }) {
   const [open, setOpen] = useState(false);
   const t = useT();
+  const game = useCardGame(card);
   const result = useRef<HTMLDivElement>(null);
   // On short screens the explanation can land below the fold: bring it up.
   useEffect(() => {
@@ -31,7 +34,7 @@ export function ReallyCard({ card }: { card: ReallyCardData }) {
             ))}
           </>
         ) : (
-          <button className="big-btn print" style={{ ['--d' as string]: 3 }} onClick={() => setOpen(true)}>
+          <button className="big-btn print" style={{ ['--d' as string]: 3 }} onClick={(e) => { setOpen(true); game.reward('reveal', XP.reveal, e.currentTarget); }}>
             {t.really}
           </button>
         )}

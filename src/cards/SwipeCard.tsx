@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
 import type { SwipeCardData, SwipeItem } from '../content/types';
 import { stamp, printIn } from '../lib/motion';
 import { Burst } from '../game/Burst';
 import { useT } from '../i18n';
+import { useCardGame } from '../game/cardGame';
+import { XP } from '../game/store';
 
 type Phase = { kind: 'ask' } | { kind: 'feedback'; right: boolean; dir: 1 | -1 } | { kind: 'done' };
 
@@ -77,6 +79,8 @@ export function SwipeCard({ card }: { card: SwipeCardData }) {
   const [score, setScore] = useState(0);
   const [phase, setPhase] = useState<Phase>({ kind: 'ask' });
   const t = useT();
+  const game = useCardGame(card);
+  const stage = useRef<HTMLDivElement>(null);
   const item = card.items[i];
   const tf = card.mode === 'truefalse';
   const [a, b] = tf ? [t.false, t.true] : item ? item.text.split(' | ') : ['', ''];
@@ -87,6 +91,7 @@ export function SwipeCard({ card }: { card: SwipeCardData }) {
     const saidYes = tf ? dir === 1 : dir === -1; // first-mode: left = A came first
     const right = saidYes === item.answer;
     if (right) setScore((s) => s + 1);
+    game.answer(right, stage.current, XP.swipeItem, `:i${i}`);
     setPhase({ kind: 'feedback', right, dir });
   };
   const next = () => {
@@ -121,7 +126,7 @@ export function SwipeCard({ card }: { card: SwipeCardData }) {
         </span>
       </div>
 
-      <div className="swipe-stage">
+      <div className="swipe-stage" ref={stage}>
         <AnimatePresence mode="popLayout">
           <Item key={i} item={item} tf={tf} a={a} b={b} phase={phase} onChoose={choose} />
         </AnimatePresence>

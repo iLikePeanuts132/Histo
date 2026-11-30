@@ -4,12 +4,14 @@ import type { QuizCardData } from '../content/types';
 import { stamp, shake, printIn } from '../lib/motion';
 import { Burst } from '../game/Burst';
 import { useT } from '../i18n';
+import { useCardGame } from '../game/cardGame';
 
 export function QuizCard({ card }: { card: QuizCardData }) {
   const [picked, setPicked] = useState<number | null>(null);
   const done = picked !== null;
   const right = picked === card.answer;
   const t = useT();
+  const game = useCardGame(card);
   const result = useRef<HTMLDivElement>(null);
   // On short screens the explanation can land below the fold: bring it up.
   useEffect(() => {
@@ -27,9 +29,8 @@ export function QuizCard({ card }: { card: QuizCardData }) {
             <motion.button
               className={`option ${state}`}
               disabled={done}
-              onClick={() => setPicked(i)}
+              onClick={(e) => { setPicked(i); game.answer(i === card.answer, e.currentTarget); }}
               animate={done && i === picked && !right ? shake : undefined}
-              whileTap={{ scale: 0.96 }}
             >
               <span className="option-key">{String.fromCharCode(65 + i)}</span>
               <span className="option-text">{o}</span>

@@ -18,6 +18,7 @@ import './styles/tokens.css';
 import './styles/feed.css';
 import './styles/eras.css';
 import './styles/cards.css';
+import './styles/game.css';
 import { App } from './App';
 
 createRoot(document.getElementById('root')!).render(

@@ -34,6 +34,22 @@ Swipe up for the next card. Swipe sideways for more about the one you're on. Eac
 
 Every card can also carry a **globe** that spins to the place where it happened.
 
+## The game layer
+
+Learning should feel good, so small rewards are everywhere, though never on cards about tragedies:
+
+- **XP** for every card you view and everything you answer, with numbers that pop and a counter that ticks up.
+- A **daily streak** whose flame grows at 3, 7 and 30 days.
+- **Combos** for answers in a row: ×1.5 XP from 3, ×2 from 5, with stamps that get louder and a full-screen flash.
+- **Era badges**: see every card of an era and its seal is stamped into your progress.
+- Rare **golden cards** (about 1 in 12) in gold foil, worth ×3 XP.
+- **Like** (or double-tap) and **save** cards to your Collection.
+- **Spaced repetition**: get one wrong and it comes back 8–12 cards later as a *second chance*, then again the next day.
+- After about 15 minutes, a **session report** card: a natural place to stop, though the feed carries on.
+- Every button squeezes, springs back and leaves an ink ring. Sounds are optional and off by default.
+
+Progress is saved on your device (localStorage); nothing is sent anywhere.
+
 ## Era designs
 
 Each era borrows the real graphic design of its period. No stock photos, no photos of real people: every illustration, map and texture is drawn in CSS or SVG.
@@ -124,7 +140,7 @@ The app is served under `/Histo/` (see `base` in `vite.config.ts`), so open `htt
 - [x] All 8 card types, sideways context pages, globe
 - [x] A visual theme for each of the 11 eras; tablet and laptop layout
 - [x] English and Polish
-- [ ] Game layer: XP, daily streak, combos, era badges, rare golden cards, likes and a Collection, wrong answers coming back later, a session recap
+- [x] Game layer: XP, daily streak, combos, era badges, rare golden cards, likes and a Collection, wrong answers coming back later, a session recap
 - [ ] Full content (about 60 cards) and a full fact-check pass
 - [ ] Installable PWA: offline mode, icons, splash screens
 
@@ -135,3 +151,11 @@ The app is served under `/Histo/` (see `base` in `vite.config.ts`), so open `htt
 - Card facts are sourced on each card, mostly from Wikipedia.
 
 No licence has been chosen for this project's own code and content yet.
+
+---
+
+<p align="center">
+  <a href="https://claude.com/claude-code"><img alt="Built with Claude Code" src="https://img.shields.io/badge/Built%20with-Claude%20Code-D97757?style=for-the-badge&logo=claude&logoColor=white"></a>
+  <a href="https://www.anthropic.com"><img alt="Anthropic" src="https://img.shields.io/badge/Anthropic-191919?style=for-the-badge&logo=anthropic&logoColor=white"></a>
+</p>
+<p align="center"><sub>Designed, written and coded with <a href="https://claude.com/claude-code">Claude Code</a> by Anthropic, built entirely from an iPhone.</sub></p>

@@ -4,10 +4,13 @@ import type { ChainCardData } from '../content/types';
 import { ease } from '../lib/motion';
 import { Burst } from '../game/Burst';
 import { useT } from '../i18n';
+import { useCardGame } from '../game/cardGame';
+import { XP } from '../game/store';
 
 export function ChainCard({ card }: { card: ChainCardData }) {
   const [shown, setShown] = useState(1);
   const t = useT();
+  const game = useCardGame(card);
   const all = shown >= card.links.length;
   const actions = useRef<HTMLDivElement>(null);
   // Keep the newest link and the button in view on short screens.
@@ -42,7 +45,7 @@ export function ChainCard({ card }: { card: ChainCardData }) {
       </ol>
       <div className="chain-actions" ref={actions}>
         {!all ? (
-          <button className="big-btn" onClick={() => setShown((n) => n + 1)}>
+          <button className="big-btn" onClick={(e) => { const n = shown + 1; setShown(n); if (n >= card.links.length) game.reward('chain', XP.chain, e.currentTarget); }}>
             {t.thenWhat} <span className="btn-count">{shown}/{card.links.length}</span>
           </button>
         ) : (

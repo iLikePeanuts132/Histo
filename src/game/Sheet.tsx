@@ -1,0 +1,182 @@
+import { useState } from 'react';
+import { AnimatePresence, motion, useDragControls } from 'framer-motion';
+import type { CardData } from '../content/types';
+import { eras } from '../content/eras';
+import { eraProgress, flameTier, useGame } from './store';
+import { BadgeSeal, eraOrder } from './Badge';
+import { Bookmark, Flame } from './icons';
+import { sfx } from './sound';
+import { useLang, useT, locale } from '../i18n';
+
+export const cardTitle = (c: CardData) =>
+  'headline' in c ? c.headline : 'claim' in c ? c.claim : 'question' in c ? c.question : '';
+
+function Ring({ have, total }: { have: number; total: number }) {
+  const r = 15, c = 2 * Math.PI * r;
+  const p = total ? have / total : 0;
+  return (
+    <svg viewBox="0 0 36 36" className="ring" aria-hidden="true">
+      <circle cx="18" cy="18" r={r} className="ring-track" />
+      <circle cx="18" cy="18" r={r} className="ring-fill" strokeDasharray={`${c * p} ${c}`} transform="rotate(-90 18 18)" />
+    </svg>
+  );
+}
+
+function Progress() {
+  const g = useGame();
+  const t = useT();
+  const { lang } = useLang();
+  const nf = (n: number) => n.toLocaleString(locale(lang));
+  const earned = eraOrder.filter((e) => g.badges[e]).length;
+  return (
+    <div className="sheet-body">
+      <div className="stat-row">
+        <div className="stat"><span className="stat-v">{nf(g.xp)}</span><span className="stat-k">XP</span></div>
+        <div className="stat">
+          <span className="stat-v stat-flame"><Flame tier={flameTier(g.streak)} lit={g.streak > 0} />{g.streak}</span>
+          <span className="stat-k">{t.streak}</span>
+        </div>
+        <div className="stat"><span className="stat-v">×{g.bestCombo}</span><span className="stat-k">{t.bestCombo}</span></div>
+      </div>
+      <p className="sheet-label">{t.eras} · {earned}/{eraOrder.length} {t.badges}</p>
+      <ul className="era-list">
+        {eraOrder.map((e, i) => {
+          const pr = eraProgress(g.seen, e);
+          const got = !!g.badges[e];
+          return (
+            <motion.li key={e} className={`era-row theme-${e}`} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.04 * i, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}>
+              <span className="era-badge"><BadgeSeal era={e} locked={!got} size={44} /></span>
+              <span className="era-text">
+                <b>{t.eraNames[e]}</b>
+                <span>{eras[e].years}</span>
+              </span>
+              <span className="era-ring">
+                <Ring have={pr.have} total={pr.total} />
+                <span className="era-count">{pr.have}/{pr.total}</span>
+              </span>
+            </motion.li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function Collection({ cards }: { cards: CardData[] }) {
+  const saved = useGame((s) => s.saved);
+  const jump = useGame((s) => s.jump);
+  const t = useT();
+  const list = cards.filter((c) => saved[c.id]).sort((a, b) => saved[b.id] - saved[a.id]);
+  if (!list.length) {
+    return (
+      <div className="sheet-body sheet-empty">
+        <Bookmark on={false} />
+        <p className="line">{t.collectionEmpty}</p>
+      </div>
+    );
+  }
+  return (
+    <div className="sheet-body">
+      <ul className="saved-list">
+        {list.map((c, i) => (
+          <motion.li key={c.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i }}>
+            <button className={`saved-item theme-${c.era}`} onClick={() => jump(c.id)}>
+              <span className="saved-era">{t.eraNames[c.era]}</span>
+              <span className="saved-title">{cardTitle(c)}</span>
+            </button>
+          </motion.li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Settings() {
+  const sound = useGame((s) => s.sound);
+  const setSound = useGame((s) => s.setSound);
+  const reset = useGame((s) => s.reset);
+  const { lang, setLang } = useLang();
+  const t = useT();
+  const [confirm, setConfirm] = useState(false);
+  return (
+    <div className="sheet-body">
+      <div className="setting">
+        <span><b>{t.sound}</b><small>{t.soundHint}</small></span>
+        <button className={`switch ${sound ? 'is-on' : ''}`} role="switch" aria-checked={sound}
+          onClick={() => { setSound(!sound); if (!sound) setTimeout(sfx.good, 30); }}>
+          <span className="switch-knob" />
+        </button>
+      </div>
+      <div className="setting">
+        <span><b>{t.language}</b></span>
+        <span className="seg">
+          <button data-on={lang === 'en' || undefined} onClick={() => setLang('en')}>English</button>
+          <button data-on={lang === 'pl' || undefined} onClick={() => setLang('pl')}>Polski</button>
+        </span>
+      </div>
+      <div className="setting">
+        <span><b>{t.resetTitle}</b><small>{t.resetHint}</small></span>
+        <button className={`big-btn is-quiet small ${confirm ? 'is-danger' : ''}`}
+          onClick={() => { if (confirm) { reset(); setConfirm(false); } else setConfirm(true); }}>
+          {confirm ? t.resetConfirm : t.reset}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function Sheet({ cards }: { cards: CardData[] }) {
+  const sheet = useGame((s) => s.sheet);
+  const open = useGame((s) => s.openSheet);
+  const era = useGame((s) => s.activeEra);
+  const t = useT();
+  const drag = useDragControls(); // only the grip starts a drag, so the list inside can scroll
+  const tabs = [['progress', t.progress], ['collection', t.collection], ['settings', t.settings]] as const;
+  return (
+    <AnimatePresence>
+      {sheet && (
+        <motion.div className={`sheet-wrap theme-${era}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          onClick={() => open(null)}>
+          <motion.div
+            className="sheet"
+            role="dialog"
+            aria-modal="true"
+            initial={{ y: '100%' }}
+            animate={{ y: 0 }}
+            exit={{ y: '100%' }}
+            transition={{ type: 'spring', stiffness: 380, damping: 36 }}
+            drag="y"
+            dragControls={drag}
+            dragListener={false}
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={{ top: 0, bottom: 0.6 }}
+            onDragEnd={(_, i) => { if (i.offset.y > 120 || i.velocity.y > 700) open(null); }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sheet-grip-zone" onPointerDown={(e) => drag.start(e)} style={{ touchAction: 'none' }}>
+              <span className="sheet-grip" aria-hidden="true" />
+            </div>
+            <nav className="sheet-tabs" role="tablist">
+              {tabs.map(([k, label]) => (
+                <button key={k} role="tab" aria-selected={sheet === k} data-on={sheet === k || undefined} onClick={() => open(k)}>
+                  {label}
+                  {sheet === k && <motion.span layoutId="tab-ink" className="tab-ink" />}
+                </button>
+              ))}
+              <button className="sheet-close" onClick={() => open(null)} aria-label={t.close}>✕</button>
+            </nav>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={sheet} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.2 }} className="sheet-scroll">
+                {sheet === 'progress' && <Progress />}
+                {sheet === 'collection' && <Collection cards={cards} />}
+                {sheet === 'settings' && <Settings />}
+              </motion.div>
+            </AnimatePresence>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

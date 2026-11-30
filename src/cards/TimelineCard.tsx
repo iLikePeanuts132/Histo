@@ -4,6 +4,8 @@ import type { TimelineCardData } from '../content/types';
 import { ease } from '../lib/motion';
 import { Burst } from '../game/Burst';
 import { useT } from '../i18n';
+import { useCardGame } from '../game/cardGame';
+import { XP } from '../game/store';
 
 export function TimelineCard({ card, active }: { card: TimelineCardData; active: boolean }) {
   const track = useRef<HTMLDivElement>(null);
@@ -11,6 +13,7 @@ export function TimelineCard({ card, active }: { card: TimelineCardData; active:
   const [touched, setTouched] = useState(false);
   const reduce = useReducedMotion();
   const t9 = useT();
+  const game = useCardGame(card);
   const span = card.end - card.start;
   const pct = (v: number) => ((v - card.start) / span) * 100;
 
@@ -47,6 +50,10 @@ export function TimelineCard({ card, active }: { card: TimelineCardData; active:
   const ticks = card.ticks ?? [];
   if (!card.ticks) for (let y = Math.ceil(card.start); y <= Math.floor(card.end); y++) ticks.push({ t: y, label: String(y) });
   const atEnd = touched && idx === card.events.length - 1;
+  useEffect(() => {
+    if (atEnd) game.reward('timeline', XP.timeline, track.current?.querySelector('.tl-handle'));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [atEnd]);
 
   return (
     <>

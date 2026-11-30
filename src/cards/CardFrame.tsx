@@ -2,6 +2,10 @@ import { lazy, Suspense, useRef, useState, type ReactNode } from 'react';
 import type { CardData, ContextPage } from '../content/types';
 import { useWide } from '../lib/useWide';
 import { useLang, useT } from '../i18n';
+import { Hud } from '../game/Hud';
+import { CardActions, useDoubleTapLike } from '../game/Actions';
+import { useCardGame } from '../game/cardGame';
+import { sfx } from '../game/sound';
 
 const Globe = lazy(() => import('../maps/Globe'));
 
@@ -19,9 +23,8 @@ function LangSwitch() {
   const t = useT();
   return (
     <button className="lang-switch" onClick={() => setLang(lang === 'en' ? 'pl' : 'en')} aria-label={t.switchTo}>
-      <span data-on={lang === 'en' || undefined}>EN</span>
-      <span aria-hidden="true">|</span>
-      <span data-on={lang === 'pl' || undefined}>PL</span>
+      {/* shows the language you can switch to */}
+      <span>{lang === 'en' ? 'PL' : 'EN'}</span>
     </button>
   );
 }
@@ -63,12 +66,19 @@ export function CardFrame({ card, index, total, active, children }: Props) {
   const more = card.more ?? [];
   const hasWhere = !!card.where;
   const pages = 1 + more.length + (hasWhere ? 1 : 0);
+  const game = useCardGame(card);
+  const dbl = useDoubleTapLike(card);
 
   const onScroll = () => {
     const el = pager.current;
     if (!el) return;
     const p = Math.round(el.scrollLeft / el.clientWidth);
-    if (p !== page) setPage(p);
+    if (p !== page) {
+      setPage(p);
+      sfx.page();
+      // read to the end of the extra pages: a small reward
+      if (p === pages - 1) game.reward('explored', 5, el.querySelector('.more-label'));
+    }
   };
   const goTo = (p: number) => {
     const el = pager.current;
@@ -82,15 +92,26 @@ export function CardFrame({ card, index, total, active, children }: Props) {
   );
 
   return (
-    <article className={`card card-${card.type} ${wide ? 'is-wide' : ''}`}>
+    <article
+      className={`card card-${card.type} ${wide ? 'is-wide' : ''} ${game.golden ? 'is-golden' : ''}`}
+      onPointerUp={dbl.onPointerUp}
+    >
       <div className="texture" aria-hidden="true" />
+      {game.golden && <div className="gold-sheen" aria-hidden="true" />}
       <header className="card-top">
-        <span className="kicker">{card.kicker}</span>
+        <span className="kicker">
+          {game.repeat && <span className="chip chip-repeat">{t.secondChance}</span>}
+          {game.golden && <span className="chip chip-gold">{t.golden}</span>}
+          {card.kicker}
+        </span>
         <span className="top-right">
           <LangSwitch />
-          <span className="counter">
-            {String(index + 1).padStart(2, '0')}/{String(total).padStart(2, '0')}
-          </span>
+          {wide && (
+            <span className="counter">
+              {String(index + 1).padStart(2, '0')}/{String(total).padStart(2, '0')}
+            </span>
+          )}
+          <Hud />
         </span>
       </header>
 
@@ -130,6 +151,7 @@ export function CardFrame({ card, index, total, active, children }: Props) {
       )}
 
       <footer className="card-foot">
+        <CardActions card={card} />
         <span className="source">{t.source} — {card.source}</span>
         {!wide && pages > 1 && (
           <div className="pager-nav">
@@ -152,6 +174,7 @@ export function CardFrame({ card, index, total, active, children }: Props) {
       </footer>
       {index === 0 && page === 0 && !wide && <p className="hint" aria-hidden="true">{t.hintPhone}</p>}
       {index === 0 && wide && <p className="hint" aria-hidden="true">{t.hintWide}</p>}
+      {dbl.layer}
     </article>
   );
 }
