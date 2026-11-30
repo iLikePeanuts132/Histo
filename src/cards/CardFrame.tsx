@@ -29,7 +29,7 @@ function LangSwitch() {
   );
 }
 
-function MorePage({ m, n }: { m: ContextPage; n: number }) {
+function MorePage({ m, n, fill = false }: { m: ContextPage; n: number; fill?: boolean }) {
   return (
     <>
       <p className="more-label">
@@ -48,6 +48,8 @@ function MorePage({ m, n }: { m: ContextPage; n: number }) {
           ))}
         </dl>
       )}
+      {/* short pages: the era's signature graphic fills the space instead of blank paper */}
+      {fill && <div className="art art-end" aria-hidden="true" />}
     </>
   );
 }
@@ -136,7 +138,7 @@ export function CardFrame({ card, index, total, active, children }: Props) {
           </section>
           {more.map((m, i) => (
             <section key={i} className="page page-more" data-shown={page === i + 1 || undefined}>
-              <MorePage m={m} n={i + 2} />
+              <MorePage m={m} n={i + 2} fill={!m.facts} />
             </section>
           ))}
           {hasWhere && (

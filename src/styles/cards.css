@@ -120,18 +120,21 @@
 
 /* ---------- timeline ---------- */
 .card-timeline .page-main > :first-child { margin-top: 0; }
-.tl-headline { font: var(--hw) clamp(30px, 4.6dvh, 40px)/0.95 var(--hf); text-transform: var(--hc); }
-.tl-event { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 180px; }
+.tl-headline { font: var(--hw) clamp(30px, 4.6dvh, 40px)/0.95 var(--hf); text-transform: var(--hc); margin-bottom: var(--sp-4); }
+.tl-event { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
 .tl-date { font: 500 var(--t-s)/1 var(--f-mono); color: var(--accent); margin-bottom: var(--sp-3); }
-.tl-title { font: var(--hw) clamp(36px, 5.8dvh, 50px)/0.92 var(--hf); text-transform: var(--hc); margin-bottom: var(--sp-3); }
-.tl-track { position: relative; height: 72px; margin: 0 14px; cursor: pointer; outline-offset: 6px; }
+.tl-title { font: var(--hw) clamp(30px, 4.6dvh, 46px)/0.92 var(--hf); text-transform: var(--hc); margin-bottom: var(--sp-3); }
+.tl-track { position: relative; height: 66px; margin: 0 14px; cursor: pointer; outline-offset: 6px; }
 .tl-rail { position: absolute; left: 0; right: 0; top: 26px; height: 2px; background: var(--ink); opacity: 0.35; }
 .tl-fill { position: absolute; left: 0; right: 0; top: 25px; height: 4px; background: var(--accent); transform-origin: left; }
 .tl-dot { position: absolute; top: 22px; width: 10px; height: 10px; margin-left: -5px; background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); }
-.tl-dot[data-on] { background: var(--ink); }
+.tl-dot[data-on] { background: var(--ink); animation: dotpop 380ms var(--ease-print); }
+@keyframes dotpop { 0% { transform: scale(1); } 45% { transform: scale(1.9); } 100% { transform: scale(1); } }
 .tl-year { position: absolute; top: 48px; transform: translateX(-50%); font: 500 11px/1 var(--f-mono); }
+/* full-width layer moved by translateX(%), so the handle travels on transforms only */
+.tl-handle-rail { position: absolute; inset: 0; pointer-events: none; }
 .tl-handle {
-  position: absolute; top: 9px; width: 36px; height: 36px; margin-left: -18px;
+  position: absolute; left: 0; top: 9px; width: 36px; height: 36px; margin-left: -18px;
   background: var(--accent); box-shadow: inset 0 0 0 3px var(--ink);
   pointer-events: none;
 }
@@ -207,3 +210,19 @@
 @media (prefers-reduced-motion: reduce) {
   .globe-pin-ring, .globe-pin { animation: none; }
 }
+
+/* ---------- spacing fixes ---------- */
+/* big numbers: room for the comma's tail before the unit line */
+.big-number-value { padding-bottom: 0.1em; }
+.tl-event { padding-bottom: var(--sp-3); }
+/* era graphic at the end of short context pages */
+.page-more .art-end {
+  flex: 1 1 auto; min-height: 0; max-height: 46%;
+  margin: var(--sp-5) calc(-1 * (var(--safe-r) + var(--sp-4))) 0 calc(-1 * (var(--safe-l) + var(--sp-4)));
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-dot[data-on] { animation: none; }
+}
+/* timeline parts keep their size; long event text scrolls the page instead of squashing the track */
+.tl-headline, .tl-track, .tl-steps { flex-shrink: 0; }
+.page-more .art-end { opacity: 1; }
