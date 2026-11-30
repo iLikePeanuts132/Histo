@@ -1,24 +1,53 @@
-import { useRef, useState, type ReactNode } from 'react';
-import type { CardData } from '../content/types';
+import { lazy, Suspense, useRef, useState, type ReactNode } from 'react';
+import type { CardData, ContextPage } from '../content/types';
+import { useWide } from '../lib/useWide';
+
+const Globe = lazy(() => import('../maps/Globe'));
 
 interface Props {
   card: CardData;
   index: number;
   total: number;
-  className?: string;
+  active: boolean;
   children: ReactNode; // the card's main page
 }
 
+function MorePage({ m, n }: { m: ContextPage; n: number }) {
+  return (
+    <>
+      <p className="more-label">
+        <span className="more-num">{String(n).padStart(2, '0')}</span> {m.label}
+      </p>
+      {m.paras.map((p, j) => (
+        <p key={j} className="more-para">{p}</p>
+      ))}
+      {m.facts && (
+        <dl className="facts">
+          {m.facts.map((f) => (
+            <div key={f.k} className="fact">
+              <dt>{f.k}</dt>
+              <dd>{f.v}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </>
+  );
+}
+
 /**
- * Shared chrome for every card. Two axes, both native scroll-snap:
- *   vertical   (the feed)   = next card
- *   horizontal (this pager) = more about this card
+ * Shared chrome for every card.
+ * Phone: two axes, both native scroll-snap. Vertical (the feed) = next card,
+ *        horizontal (this pager) = more about this card, ending with the globe.
+ * Tablet / laptop: main page on the left, globe + all context stacked on the right.
  */
-export function CardFrame({ card, index, total, className = '', children }: Props) {
+export function CardFrame({ card, index, total, active, children }: Props) {
+  const wide = useWide();
   const pager = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
   const more = card.more ?? [];
-  const pages = 1 + more.length;
+  const hasWhere = !!card.where;
+  const pages = 1 + more.length + (hasWhere ? 1 : 0);
 
   const onScroll = () => {
     const el = pager.current;
@@ -31,8 +60,14 @@ export function CardFrame({ card, index, total, className = '', children }: Prop
     if (el) el.scrollTo({ left: p * el.clientWidth, behavior: 'smooth' });
   };
 
+  const globe = hasWhere && (
+    <Suspense fallback={<div className="globe globe-loading" />}>
+      <Globe place={card.where!} active={active && (wide || page === pages - 1)} />
+    </Suspense>
+  );
+
   return (
-    <article className={`card card-${card.type} ${className}`}>
+    <article className={`card card-${card.type} ${wide ? 'is-wide' : ''}`}>
       <div className="texture" aria-hidden="true" />
       <header className="card-top">
         <span className="kicker">{card.kicker}</span>
@@ -41,36 +76,44 @@ export function CardFrame({ card, index, total, className = '', children }: Prop
         </span>
       </header>
 
-      <div className="pager" ref={pager} onScroll={pages > 1 ? onScroll : undefined}>
-        <section className="page page-main" data-shown={page === 0 || undefined}>
-          {children}
-        </section>
-
-        {more.map((m, i) => (
-          <section key={i} className="page page-more" data-shown={page === i + 1 || undefined}>
-            <p className="more-label">
-              <span className="more-num">{String(i + 2).padStart(2, '0')}</span> {m.label}
-            </p>
-            {m.paras.map((p, j) => (
-              <p key={j} className="more-para">{p}</p>
-            ))}
-            {m.facts && (
-              <dl className="facts">
-                {m.facts.map((f) => (
-                  <div key={f.k} className="fact">
-                    <dt>{f.k}</dt>
-                    <dd>{f.v}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
+      {wide ? (
+        <div className="spread">
+          <section className="page page-main" data-shown>{children}</section>
+          {(more.length > 0 || hasWhere) && (
+            <aside className="side">
+              {globe}
+              {more.map((m, i) => (
+                <section key={i} className="side-block" data-shown>
+                  <MorePage m={m} n={i + 2} />
+                </section>
+              ))}
+            </aside>
+          )}
+        </div>
+      ) : (
+        <div className="pager" ref={pager} onScroll={pages > 1 ? onScroll : undefined}>
+          <section className="page page-main" data-shown={page === 0 || undefined}>
+            {children}
           </section>
-        ))}
-      </div>
+          {more.map((m, i) => (
+            <section key={i} className="page page-more" data-shown={page === i + 1 || undefined}>
+              <MorePage m={m} n={i + 2} />
+            </section>
+          ))}
+          {hasWhere && (
+            <section className="page page-more page-where" data-shown={page === pages - 1 || undefined}>
+              <p className="more-label">
+                <span className="more-num">{String(pages).padStart(2, '0')}</span> Where
+              </p>
+              {page >= pages - 2 && globe}
+            </section>
+          )}
+        </div>
+      )}
 
       <footer className="card-foot">
         <span className="source">Source — {card.source}</span>
-        {pages > 1 && (
+        {!wide && pages > 1 && (
           <div className="pager-nav">
             <div className="dots" aria-hidden="true">
               {Array.from({ length: pages }, (_, i) => (
@@ -79,7 +122,7 @@ export function CardFrame({ card, index, total, className = '', children }: Prop
             </div>
             {page < pages - 1 ? (
               <button className="more-btn" onClick={() => goTo(page + 1)} aria-label="More about this">
-                More <span aria-hidden="true">→</span>
+                {page === pages - 2 && hasWhere ? 'Where' : 'More'} <span aria-hidden="true">→</span>
               </button>
             ) : (
               <button className="more-btn" onClick={() => goTo(0)} aria-label="Back to the start of this card">
@@ -89,7 +132,8 @@ export function CardFrame({ card, index, total, className = '', children }: Prop
           </div>
         )}
       </footer>
-      {index === 0 && page === 0 && <p className="hint" aria-hidden="true">↑ next card · ← more</p>}
+      {index === 0 && page === 0 && !wide && <p className="hint" aria-hidden="true">↑ next card · ← more</p>}
+      {index === 0 && wide && <p className="hint" aria-hidden="true">Scroll or press ↓ for the next card</p>}
     </article>
   );
 }

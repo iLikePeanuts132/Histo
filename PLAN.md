@@ -88,7 +88,11 @@ Reduced motion: all four collapse to instant opacity changes.
 7. **Quiz** — 2–4 options, instant feedback + explanation
 8. **Swipe game** — "Which came first?" or "True or false?", swipe left/right through 3–5 items
 Every card can carry extra **context pages** reached by swiping sideways (native horizontal scroll-snap); swiping up/down always moves the feed.
+Every card can carry a `where` place: a **globe** (Natural Earth 1:110m, public domain, d3-geo) spins to it. Phones: last sideways page. Tablet/laptop (≥740×560): two columns, card left, globe + all context stacked right; arrow keys move the feed.
 + system cards: **Recap** (after ~15 min), **Badge unlock**
+
+## Content files
+`src/content/cards/<era>.ts`, merged in `src/content/cards/index.ts`. Themes: `.theme-<era id>` in `src/styles/eras.css`.
 
 ## The ~60 cards
 (S Story · R Really · M Map · T Timeline · N Numbers · C Cause→effect · Q Quiz · W Swipe · ⚑ sober)

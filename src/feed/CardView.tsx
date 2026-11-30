@@ -31,7 +31,7 @@ function Body({ card, active }: { card: CardData; active: boolean }) {
 
 export function CardView({ card, index, total, active }: { card: CardData; index: number; total: number; active: boolean }) {
   return (
-    <CardFrame card={card} index={index} total={total}>
+    <CardFrame card={card} index={index} total={total} active={active}>
       <Body card={card} active={active} />
     </CardFrame>
   );

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { TimelineCardData } from '../content/types';
 import { ease } from '../lib/motion';
+import { Burst } from '../game/Burst';
 
 export function TimelineCard({ card, active }: { card: TimelineCardData; active: boolean }) {
   const track = useRef<HTMLDivElement>(null);
@@ -41,8 +42,9 @@ export function TimelineCard({ card, active }: { card: TimelineCardData; active:
     return () => clearTimeout(id);
   }, [active, touched, reduce]);
 
-  const years: number[] = [];
-  for (let y = Math.ceil(card.start); y <= Math.floor(card.end); y++) years.push(y);
+  const ticks = card.ticks ?? [];
+  if (!card.ticks) for (let y = Math.ceil(card.start); y <= Math.floor(card.end); y++) ticks.push({ t: y, label: String(y) });
+  const atEnd = touched && idx === card.events.length - 1;
 
   return (
     <>
@@ -87,9 +89,10 @@ export function TimelineCard({ card, active }: { card: TimelineCardData; active:
         {card.events.map((e, i) => (
           <span key={i} className="tl-dot" data-on={i <= idx || undefined} style={{ left: `${pct(e.t)}%` }} />
         ))}
-        {years.map((y) => (
-          <span key={y} className="tl-year" style={{ left: `${pct(y)}%` }}>{y}</span>
+        {ticks.map((y) => (
+          <span key={y.t} className="tl-year" style={{ left: `${pct(y.t)}%` }}>{y.label}</span>
         ))}
+        {atEnd && <span className="burst-anchor tl-end-burst" style={{ left: `${pct(t)}%` }}><Burst /></span>}
         <motion.span
           className="tl-handle"
           style={{ left: `${pct(t)}%` }}

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import type { QuizCardData } from '../content/types';
 import { stamp, shake, printIn } from '../lib/motion';
+import { Burst } from '../game/Burst';
 
 export function QuizCard({ card }: { card: QuizCardData }) {
   const [picked, setPicked] = useState<number | null>(null);
@@ -38,9 +39,12 @@ export function QuizCard({ card }: { card: QuizCardData }) {
       <div className="quiz-result" aria-live="polite" ref={result}>
         {done && (
           <>
-            <motion.div className={`verdict-stamp ${right ? '' : 'is-wrong'}`} {...stamp}>
-              {right ? 'Correct' : 'Not quite'}
-            </motion.div>
+            <div className="burst-anchor">
+              <motion.div className={`verdict-stamp ${right ? '' : 'is-wrong'}`} {...stamp}>
+                {right ? 'Correct' : 'Not quite'}
+              </motion.div>
+              {right && !card.sober && <Burst />}
+            </div>
             <motion.p className="line" {...printIn(1)}>{card.explain}</motion.p>
           </>
         )}

@@ -13,7 +13,7 @@
 .verdict-stamp {
   display: inline-block; align-self: flex-start;
   padding: 6px 14px 4px;
-  font: 900 44px/1 var(--f-display); text-transform: uppercase; letter-spacing: 0.02em;
+  font: var(--hw) 44px/1 var(--hf); text-transform: var(--hc); letter-spacing: 0.02em;
   color: var(--accent); box-shadow: inset 0 0 0 4px var(--accent);
   mix-blend-mode: multiply;
   margin-bottom: var(--sp-4);
@@ -23,10 +23,10 @@
 /* ---------- really ---------- */
 
 .really-label {
-  font: 900 clamp(64px, 11dvh, 92px)/0.82 var(--f-display); text-transform: uppercase;
+  font: var(--hw) clamp(64px, 11dvh, 92px)/0.82 var(--hf); text-transform: var(--hc);
   color: var(--accent); margin-bottom: var(--sp-4);
 }
-.claim { font: 900 clamp(30px, 4.6dvh, 38px)/1 var(--f-display); text-transform: uppercase; margin-bottom: var(--sp-3); }
+.claim { font: var(--hw) clamp(30px, 4.6dvh, 38px)/1 var(--hf); text-transform: var(--hc); margin-bottom: var(--sp-3); }
 .really[data-open] .really-label { font-size: clamp(40px, 6dvh, 52px); transition: font-size 300ms var(--ease-out); }
 .really { display: flex; flex-direction: column; }
 .really-reveal { min-height: 150px; display: flex; flex-direction: column; justify-content: flex-start; padding-top: var(--sp-4); }
@@ -35,15 +35,15 @@
 .big-number { display: flex; flex-direction: column; margin-bottom: var(--sp-3); }
 .big-number-value {
   display: inline-block; transform-origin: left bottom;
-  font: 900 clamp(110px, 20dvh, 172px)/0.82 var(--f-display); color: var(--accent);
+  font: var(--hw) clamp(110px, 20dvh, 172px)/0.82 var(--hf); color: var(--accent);
   font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
 }
-.big-number-unit { font: 900 clamp(28px, 4.4dvh, 38px)/1 var(--f-display); text-transform: uppercase; }
+.big-number-unit { font: var(--hw) clamp(28px, 4.4dvh, 38px)/1 var(--hf); text-transform: var(--hc); }
 .num-headline { font: 500 var(--t-s)/1.3 var(--f-mono); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: var(--sp-3); }
 
 /* ---------- quiz ---------- */
 .question.is-long { font-size: clamp(21px, 3dvh, 26px); }
-.question { font: 900 clamp(24px, 3.7dvh, 32px)/1.02 var(--f-display); text-transform: uppercase; margin-bottom: var(--sp-4); }
+.question { font: var(--hw) clamp(24px, 3.7dvh, 32px)/1.02 var(--hf); text-transform: var(--hc); margin-bottom: var(--sp-4); }
 .options { display: grid; gap: var(--sp-2); }
 .option {
   display: flex; align-items: center; gap: var(--sp-3); width: 100%;
@@ -67,7 +67,7 @@
 
 /* ---------- chain ---------- */
 .card-chain .page-main > :first-child { margin-top: 0; }
-.chain-headline { font: 900 clamp(30px, 4.6dvh, 40px)/0.95 var(--f-display); text-transform: uppercase; margin-bottom: var(--sp-4); }
+.chain-headline { font: var(--hw) clamp(30px, 4.6dvh, 40px)/0.95 var(--hf); text-transform: var(--hc); margin-bottom: var(--sp-4); }
 .chain { list-style: none; flex: 1; }
 .chain-link { position: relative; display: grid; grid-template-columns: 84px 1fr; gap: var(--sp-3); padding: 6px 0; }
 .chain-link + .chain-link { margin-top: 16px; }
@@ -88,7 +88,7 @@
 /* ---------- swipe ---------- */
 .card-swipe .page-main > :first-child { margin-top: 0; }
 .swipe-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); margin-bottom: var(--sp-4); }
-.swipe-title { font: 900 clamp(26px, 4dvh, 34px)/0.95 var(--f-display); text-transform: uppercase; }
+.swipe-title { font: var(--hw) clamp(26px, 4dvh, 34px)/0.95 var(--hf); text-transform: var(--hc); }
 .swipe-progress { font: 500 13px/1 var(--f-mono); }
 .swipe-stage { position: relative; flex: 1 1 auto; min-height: 200px; margin-bottom: var(--sp-4); }
 .swipe-item {
@@ -99,10 +99,10 @@
   cursor: grab; user-select: none; -webkit-user-select: none;
 }
 .swipe-text { font: 400 clamp(21px, 3.1dvh, 26px)/1.25 var(--f-text); text-align: center; }
-.swipe-text b { font: 900 1.15em/1.1 var(--f-display); text-transform: uppercase; }
+.swipe-text b { display: block; margin: 6px 0; font: var(--hw) clamp(26px, 4dvh, 34px)/1 var(--hf); text-transform: var(--hc); }
 .swipe-tag {
   position: absolute; top: var(--sp-4);
-  padding: 6px 10px 4px; font: 900 24px/1 var(--f-display); text-transform: uppercase;
+  padding: 6px 10px 4px; font: var(--hw) 24px/1 var(--hf); text-transform: var(--hc);
   box-shadow: inset 0 0 0 3px currentColor;
 }
 /* the tag sits on the side the card moves away from, so it stays on screen */
@@ -116,14 +116,14 @@
 .swipe-note { font-size: 15px; }
 .swipe-done { display: flex; flex-direction: column; gap: var(--sp-4); justify-content: center; flex: 1; }
 .swipe-done .really-label { font-size: clamp(34px, 5dvh, 44px); color: var(--ink); }
-.swipe-score { font: 900 clamp(110px, 20dvh, 160px)/0.85 var(--f-display); color: var(--accent); }
+.swipe-score { font: var(--hw) clamp(110px, 20dvh, 160px)/0.85 var(--hf); color: var(--accent); }
 
 /* ---------- timeline ---------- */
 .card-timeline .page-main > :first-child { margin-top: 0; }
-.tl-headline { font: 900 clamp(30px, 4.6dvh, 40px)/0.95 var(--f-display); text-transform: uppercase; }
+.tl-headline { font: var(--hw) clamp(30px, 4.6dvh, 40px)/0.95 var(--hf); text-transform: var(--hc); }
 .tl-event { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 180px; }
 .tl-date { font: 500 var(--t-s)/1 var(--f-mono); color: var(--accent); margin-bottom: var(--sp-3); }
-.tl-title { font: 900 clamp(36px, 5.8dvh, 50px)/0.92 var(--f-display); text-transform: uppercase; margin-bottom: var(--sp-3); }
+.tl-title { font: var(--hw) clamp(36px, 5.8dvh, 50px)/0.92 var(--hf); text-transform: var(--hc); margin-bottom: var(--sp-3); }
 .tl-track { position: relative; height: 72px; margin: 0 14px; cursor: pointer; outline-offset: 6px; }
 .tl-rail { position: absolute; left: 0; right: 0; top: 26px; height: 2px; background: var(--ink); opacity: 0.35; }
 .tl-fill { position: absolute; left: 0; right: 0; top: 25px; height: 4px; background: var(--accent); transform-origin: left; }
@@ -143,7 +143,7 @@
 
 /* ---------- map ---------- */
 .card-map .page-main > :first-child { margin-top: 0; }
-.map-headline { font: 900 clamp(28px, 4.2dvh, 36px)/0.95 var(--f-display); text-transform: uppercase; margin-bottom: var(--sp-3); }
+.map-headline { font: var(--hw) clamp(28px, 4.2dvh, 36px)/0.95 var(--hf); text-transform: var(--hc); margin-bottom: var(--sp-3); }
 .map-wrap { position: relative; flex: 0 1 auto; min-height: 0; display: flex; justify-content: center; }
 .map { display: block; width: 100%; height: auto; max-height: 42dvh; }
 .map-note { position: absolute; right: 0; bottom: 0; font: 500 10px/1 var(--f-mono); text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; }
@@ -167,3 +167,43 @@
   transition: background-color 160ms, color 160ms;
 }
 .map-step[data-on] { background: var(--ink); color: var(--paper); }
+
+/* ---------- globe ---------- */
+.globe { position: relative; width: 100%; max-width: min(340px, 44dvh); margin: 0 auto; }
+.globe svg { display: block; width: 100%; height: auto; }
+.globe-loading { aspect-ratio: 1; }
+.globe-sphere { fill: color-mix(in srgb, var(--paper) 88%, var(--ink)); }
+.globe-grid { fill: none; stroke: var(--ink); stroke-width: 0.5; opacity: 0.16; }
+.globe-land { fill: var(--ink); opacity: 0.14; }
+.globe-dot { fill: var(--ink); opacity: 0.55; }
+.globe-borders { fill: none; stroke: var(--paper); stroke-width: 0.6; opacity: 0.9; }
+.globe-rim { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.globe-pin-core { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
+.globe-pin-ring { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pin 1.6s var(--ease-out) infinite; }
+.globe-pin { transform-box: fill-box; transform-origin: center; animation: pinDrop 420ms var(--ease-print) both; }
+@keyframes pin { from { transform: scale(1); opacity: 1; } to { transform: scale(3.4); opacity: 0; } }
+@keyframes pinDrop { from { transform: scale(2.6); opacity: 0; } }
+.globe-caption { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); margin-top: var(--sp-3); padding-top: var(--sp-2); border-top: 1px solid currentColor; }
+.globe-name { font: var(--hw) var(--t-m)/1 var(--hf); text-transform: var(--hc); }
+.globe-coords { font: 500 11px/1 var(--f-mono); opacity: 0.7; }
+
+/* ---------- burst ---------- */
+.burst-anchor { position: relative; align-self: flex-start; }
+.chain-actions .burst-anchor { align-self: stretch; }
+.burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; z-index: 5; }
+.swipe-stage > .burst { top: 45%; }
+.burst-bit { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; }
+.burst-bit.is-bar { width: 4px; height: 16px; left: -2px; top: -8px; }
+.burst-bit.is-ink { background: var(--ink); }
+.burst-bit.is-accent { background: var(--accent); }
+.tl-end-burst { position: absolute; top: 27px; width: 0; height: 0; }
+
+/* ---------- swipe progress pips ---------- */
+.swipe-progress { display: flex; gap: 4px; align-items: center; }
+.swipe-pip { width: 14px; height: 5px; background: currentColor; opacity: 0.22; transition: opacity 200ms, background-color 200ms; }
+.swipe-pip[data-state='done'] { opacity: 1; }
+.swipe-pip[data-state='now'] { opacity: 1; background: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .globe-pin-ring, .globe-pin { animation: none; }
+}

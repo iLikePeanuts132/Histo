@@ -27,22 +27,37 @@ export function Feed({ cards }: { cards: CardData[] }) {
 
   // Safari's status bar (Dynamic Island area) and toolbar take the paper colour of the card on screen.
   useEffect(() => {
-    const era = eras[cards[active]?.era];
-    const colour = era?.paper ?? '#e9dcc0';
+    const colour = eras[cards[active]?.era]?.paper ?? '#e9dcc0';
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colour);
     document.documentElement.style.backgroundColor = colour;
     document.body.style.backgroundColor = colour;
   }, [active, cards]);
 
+  // Laptop: arrow keys / Page keys / space move one card. (The browser's own scroll does the snapping.)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (t.closest('[role="slider"], input, textarea')) return;
+      const el = ref.current;
+      if (!el) return;
+      const down = ['ArrowDown', 'PageDown', ' ', 'j'].includes(e.key);
+      const up = ['ArrowUp', 'PageUp', 'k'].includes(e.key);
+      if (!down && !up) return;
+      e.preventDefault();
+      el.scrollTo({ top: (active + (down ? 1 : -1)) * el.clientHeight, behavior: 'smooth' });
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [active]);
+
   return (
     <main className="feed" ref={ref}>
       {cards.map((card, i) => {
-        const era = eras[card.era];
         const near = Math.abs(i - active) <= KEEP;
         return (
           <section
             key={card.id}
-            className={`slot theme-${era.theme} era-${era.id}`}
+            className={`slot theme-${card.era}`}
             data-index={i}
             data-active={i === active || undefined}
             aria-roledescription="card"

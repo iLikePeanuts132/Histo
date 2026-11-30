@@ -76,7 +76,7 @@
 .page-more { justify-content: flex-start; padding-top: var(--sp-5); }
 .more-label {
   display: flex; align-items: baseline; gap: var(--sp-3);
-  font: 900 var(--t-l)/1 var(--f-display); text-transform: uppercase;
+  font: var(--hw) var(--t-l)/1 var(--hf); text-transform: var(--hc);
   padding-bottom: var(--sp-3); margin-bottom: var(--sp-4);
   border-bottom: 3px solid var(--accent);
 }
@@ -87,7 +87,7 @@
 .fact { padding: var(--sp-3) var(--sp-2) 0 0; }
 .fact + .fact { padding-left: var(--sp-2); border-left: 1px solid currentColor; }
 .fact dt { font: 500 10px/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.7; margin-bottom: var(--sp-1); }
-.fact dd { font: 900 var(--t-m)/1 var(--f-display); text-transform: uppercase; }
+.fact dd { font: var(--hw) var(--t-m)/1 var(--hf); text-transform: var(--hc); }
 
 .page-more > * { opacity: 0; transform: translateX(18px); }
 .page-more[data-shown] > * { animation: slidein 420ms var(--ease-out) forwards; }
@@ -109,7 +109,7 @@
 }
 .more-btn:active { transform: scale(0.94); }
 .date { font: 500 var(--t-s)/1 var(--f-mono); letter-spacing: 0.04em; margin-bottom: var(--sp-3); }
-.headline { font: 900 var(--t-xl)/0.95 var(--f-display); text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: var(--sp-4); }
+.headline { font: var(--hw) var(--t-xl)/0.95 var(--hf); text-transform: var(--hc); letter-spacing: -0.01em; margin-bottom: var(--sp-4); }
 .rule { height: 6px; width: 64px; background: var(--accent); margin-bottom: var(--sp-4); transform-origin: left; }
 .line { font: 400 clamp(15px, 2.05dvh, 17px)/1.4 var(--f-text); max-width: 34ch; }
 .line + .line { margin-top: var(--sp-3); }
@@ -146,3 +146,51 @@
   .page-more[data-shown] > * { animation: none; }
 }
 
+
+/* ---------- "Where" page (phones) ---------- */
+.page-where { align-items: stretch; }
+.page-where .globe { margin: auto; }
+
+/* ---------- tablet & laptop: two columns, no sideways paging ---------- */
+.card.is-wide {
+  --gut: clamp(28px, 4vw, 56px);
+  max-width: 1320px; margin: 0 auto;
+  padding: calc(var(--safe-t) + 24px) calc(var(--safe-r) + var(--gut)) calc(var(--safe-b) + 20px) calc(var(--safe-l) + var(--gut));
+}
+.spread {
+  position: relative; min-height: 0;
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr); gap: clamp(28px, 4vw, 64px);
+}
+.spread .page { padding: var(--sp-5) 0 var(--sp-5); }
+.spread .page-main { max-width: 720px; }
+.is-wide .art { margin: 0 0 var(--sp-5); }
+.side {
+  min-height: 0; overflow-y: auto; scrollbar-width: none;
+  padding: var(--sp-5) 0 var(--sp-5) clamp(20px, 3vw, 40px);
+  border-left: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  display: flex; flex-direction: column; gap: var(--sp-5);
+}
+.side::-webkit-scrollbar { display: none; }
+.side .globe { max-width: 300px; }
+.side-block .facts { margin-top: var(--sp-4); }
+.side > * { opacity: 0; transform: translateY(14px); }
+.slot[data-active] .side > * { animation: print 600ms var(--ease-print) forwards; }
+.slot[data-active] .side > :nth-child(2) { animation-delay: 140ms; }
+.slot[data-active] .side > :nth-child(3) { animation-delay: 260ms; }
+.slot[data-active] .side > :nth-child(4) { animation-delay: 380ms; }
+
+/* bigger type when there is room */
+.is-wide .card-top { font-size: 14px; }
+.is-wide .line, .is-wide .more-para { font-size: clamp(17px, 2.05dvh, 21px); max-width: 38ch; }
+/* sized by the smaller of height and width, so big type never outgrows its column */
+.card.is-wide :is(.headline) { font-size: clamp(40px, min(7.4dvh, 6vw), 88px); }
+.card.is-wide :is(.claim, .question, .chain-headline, .tl-headline, .map-headline, .swipe-title) { font-size: clamp(30px, min(4.8dvh, 4vw), 52px); }
+.card.is-wide .tl-title { font-size: clamp(36px, min(7dvh, 5.4vw), 76px); }
+.is-wide .map { max-height: 54dvh; }
+.is-wide .hint { left: auto; right: calc(var(--safe-r) + var(--gut)); bottom: calc(var(--safe-b) + 24px); animation: none; }
+.is-wide .source { max-width: 60%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .side > * { opacity: 1; transform: none; }
+  .slot[data-active] .side > * { animation: none; }
+}

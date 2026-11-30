@@ -3,6 +3,14 @@
   --f-text: 'Source Serif 4', Georgia, serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --f-news: 'Old Standard TT', 'Times New Roman', serif;
+  --f-type: 'Special Elite', 'Courier New', monospace;   /* telegrams, samizdat */
+  --f-grot: 'Archivo', 'Helvetica Neue', sans-serif;     /* Swiss style, stamps, TV news */
+  --f-term: 'VT323', ui-monospace, monospace;            /* CRT terminals */
+
+  /* headline voice, overridden per era: font, weight, case */
+  --hf: var(--f-display);
+  --hw: 900;
+  --hc: uppercase;
 
   /* type scale at 390px */
   --t-xxl: 72px; --t-xl: 48px; --t-l: 32px; --t-m: 22px; --t-s: 17px; --t-xs: 13px;

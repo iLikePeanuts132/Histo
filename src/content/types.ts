@@ -2,22 +2,26 @@ export type EraId =
   | 'wwi' | 'interwar' | 'wwii' | 'earlycw' | 'decol' | 'sixties'
   | 'latecw' | 'nineties' | 'noughties' | 'crash' | 'today';
 
-/** Visual theme. Several eras can share one until Stage 3 gives each its own. */
-export type ThemeId = 'newsprint' | 'poster' | 'constructivist' | 'editorial';
-
+/** Each era has its own theme: the CSS class is `theme-<era id>`. */
 export interface Era {
   id: EraId;
   name: string;
   years: string;
-  theme: ThemeId;
   paper: string; // Safari bar colour + page background
+  style: string; // one-line description of the look, for the era intro
 }
 
-/** Extra pages reached by swiping sideways on a card. */
+/** Extra pages: swiped to sideways on phones, shown in a side column on wide screens. */
 export interface ContextPage {
   label: string;
   paras: string[];
   facts?: { k: string; v: string }[];
+}
+
+/** Where it happened, for the globe. Modern coordinates. */
+export interface Place {
+  name: string;
+  at: [number, number]; // [lon, lat]
 }
 
 interface Base {
@@ -26,6 +30,7 @@ interface Base {
   kicker: string;   // place or topic, shown top-left
   source: string;
   sober?: boolean;  // tragedies: no wit, no rewards
+  where?: Place;
   more?: ContextPage[];
 }
 
@@ -61,8 +66,10 @@ export interface TimelineEvent { date: string; t: number; title: string; text: s
 export interface TimelineCardData extends Base {
   type: 'timeline';
   headline: string;
-  start: number;  // decimal years, e.g. 1939.67
+  start: number;  // decimal years (1939.67) or any linear unit, e.g. days
   end: number;
+  /** Labels under the track. Defaults to whole years between start and end. */
+  ticks?: { t: number; label: string }[];
   events: TimelineEvent[];
 }
 

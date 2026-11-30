@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import type { ReallyCardData } from '../content/types';
 import { stamp, printIn } from '../lib/motion';
+import { Burst } from '../game/Burst';
 
 export function ReallyCard({ card }: { card: ReallyCardData }) {
   const [open, setOpen] = useState(false);
@@ -19,7 +20,10 @@ export function ReallyCard({ card }: { card: ReallyCardData }) {
       <div className="really-reveal" ref={result}>
         {open ? (
           <>
-            <motion.div className="verdict-stamp" {...stamp} role="status">{card.verdict}</motion.div>
+            <div className="burst-anchor">
+              <motion.div className="verdict-stamp" {...stamp} role="status">{card.verdict}</motion.div>
+              {!card.sober && <Burst />}
+            </div>
             {card.explain.map((t, i) => (
               <motion.p key={i} className="line" {...printIn(i + 2)}>{t}</motion.p>
             ))}

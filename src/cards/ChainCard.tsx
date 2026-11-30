@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import type { ChainCardData } from '../content/types';
 import { ease } from '../lib/motion';
+import { Burst } from '../game/Burst';
 
 export function ChainCard({ card }: { card: ChainCardData }) {
   const [shown, setShown] = useState(1);
@@ -43,7 +44,10 @@ export function ChainCard({ card }: { card: ChainCardData }) {
             Then what? <span className="btn-count">{shown}/{card.links.length}</span>
           </button>
         ) : (
-          <button className="big-btn is-quiet" onClick={() => setShown(1)}>Replay the chain</button>
+          <div className="burst-anchor">
+            {!card.sober && <Burst />}
+            <button className="big-btn is-quiet" onClick={() => setShown(1)}>Replay the chain</button>
+          </div>
         )}
       </div>
     </>

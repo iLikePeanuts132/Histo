@@ -1,9 +1,74 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
-import type { SwipeCardData } from '../content/types';
+import type { SwipeCardData, SwipeItem } from '../content/types';
 import { stamp, printIn } from '../lib/motion';
+import { Burst } from '../game/Burst';
 
 type Phase = { kind: 'ask' } | { kind: 'feedback'; right: boolean; dir: 1 | -1 } | { kind: 'done' };
+
+interface ItemProps {
+  item: SwipeItem;
+  tf: boolean;
+  a: string;
+  b: string;
+  phase: Phase;
+  onChoose: (dir: 1 | -1) => void;
+}
+
+/**
+ * One statement card. Each item owns its motion value, so the exit animation of the
+ * previous card can never drag the next one with it.
+ */
+function Item({ item, tf, a, b, phase, onChoose }: ItemProps) {
+  const x = useMotionValue(0);
+  const rotate = useTransform(x, [-160, 160], [-10, 10]);
+  const leftOp = useTransform(x, [-110, -30], [1, 0]);
+  const rightOp = useTransform(x, [30, 110], [0, 1]);
+
+  const onDragEnd = (_: unknown, info: PanInfo) => {
+    const dx = info.offset.x, v = info.velocity.x;
+    // A real swipe: far enough, or a fast flick that also travelled a bit.
+    if (dx > 100 || (dx > 45 && v > 700)) onChoose(1);
+    else if (dx < -100 || (dx < -45 && v < -700)) onChoose(-1);
+  };
+
+  const exitDir = phase.kind === 'feedback' ? phase.dir : 1;
+
+  return (
+    <motion.div
+      className="swipe-item"
+      style={{ x, rotate, touchAction: 'pan-y' }}
+      drag={phase.kind === 'ask' ? 'x' : false}
+      dragSnapToOrigin
+      dragElastic={0.85}
+      dragMomentum={false}
+      onDragEnd={onDragEnd}
+      initial={{ opacity: 0, scale: 0.92, y: 16 }}
+      animate={
+        phase.kind === 'feedback'
+          ? { x: phase.dir * 10, opacity: 1, scale: 1, y: 0 }
+          : { opacity: 1, scale: 1, y: 0 }
+      }
+      exit={{ opacity: 0, x: exitDir * 420, rotate: exitDir * 14, transition: { duration: 0.28, ease: 'easeIn' } }}
+      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+    >
+      <motion.span className="swipe-tag is-left" style={{ opacity: leftOp }} aria-hidden="true">{a}</motion.span>
+      <motion.span className="swipe-tag is-right" style={{ opacity: rightOp }} aria-hidden="true">{b}</motion.span>
+      {tf ? (
+        <p className="swipe-text">{item.text}</p>
+      ) : (
+        <p className="swipe-text">
+          Which came first?<br /><b>← {a}</b><br />or<br /><b>{b} →</b>
+        </p>
+      )}
+      {phase.kind === 'feedback' && (
+        <motion.span className={`verdict-stamp in-item ${phase.right ? '' : 'is-wrong'}`} {...stamp}>
+          {phase.right ? 'Right' : 'Wrong'}
+        </motion.span>
+      )}
+    </motion.div>
+  );
+}
 
 export function SwipeCard({ card }: { card: SwipeCardData }) {
   const [i, setI] = useState(0);
@@ -12,11 +77,6 @@ export function SwipeCard({ card }: { card: SwipeCardData }) {
   const item = card.items[i];
   const tf = card.mode === 'truefalse';
   const [a, b] = tf ? ['False', 'True'] : item ? item.text.split(' | ') : ['', ''];
-
-  const x = useMotionValue(0);
-  const rotate = useTransform(x, [-160, 160], [-10, 10]);
-  const leftOp = useTransform(x, [-110, -20], [1, 0]);
-  const rightOp = useTransform(x, [20, 110], [0, 1]);
 
   /** dir 1 = right (True / B first), -1 = left (False / A first) */
   const choose = (dir: 1 | -1) => {
@@ -27,24 +87,21 @@ export function SwipeCard({ card }: { card: SwipeCardData }) {
     setPhase({ kind: 'feedback', right, dir });
   };
   const next = () => {
-    x.set(0);
     if (i + 1 >= card.items.length) setPhase({ kind: 'done' });
     else { setI(i + 1); setPhase({ kind: 'ask' }); }
   };
-  const restart = () => { x.set(0); setI(0); setScore(0); setPhase({ kind: 'ask' }); };
-
-  const onDragEnd = (_: unknown, info: PanInfo) => {
-    const dx = info.offset.x, v = info.velocity.x;
-    if (dx > 90 || v > 600) choose(1);
-    else if (dx < -90 || v < -600) choose(-1);
-  };
+  const restart = () => { setI(0); setScore(0); setPhase({ kind: 'ask' }); };
 
   if (phase.kind === 'done') {
+    const perfect = score === card.items.length;
     return (
       <div className="swipe-done">
         <p className="really-label">{card.headline}</p>
-        <motion.p className="swipe-score" {...stamp}>{score}/{card.items.length}</motion.p>
-        <p className="line">{score === card.items.length ? 'Clean sweep.' : score >= card.items.length - 1 ? 'Nearly flawless.' : 'History is sneaky like that.'}</p>
+        <div className="burst-anchor">
+          <motion.p className="swipe-score" {...stamp}>{score}/{card.items.length}</motion.p>
+          {score >= card.items.length - 1 && <Burst big={perfect} />}
+        </div>
+        <p className="line">{perfect ? 'Clean sweep.' : score >= card.items.length - 1 ? 'Nearly flawless.' : 'History is sneaky like that.'}</p>
         <button className="big-btn is-quiet" onClick={restart}>Play again</button>
       </div>
     );
@@ -54,44 +111,18 @@ export function SwipeCard({ card }: { card: SwipeCardData }) {
     <>
       <div className="swipe-head print" style={{ ['--d' as string]: 0 }}>
         <h1 className="swipe-title">{card.headline}</h1>
-        <span className="swipe-progress">{i + 1}/{card.items.length}</span>
+        <span className="swipe-progress">
+          {card.items.map((_, k) => (
+            <span key={k} className="swipe-pip" data-state={k < i ? 'done' : k === i ? 'now' : undefined} />
+          ))}
+        </span>
       </div>
 
       <div className="swipe-stage">
         <AnimatePresence mode="popLayout">
-          <motion.div
-            key={i}
-            className="swipe-item"
-            style={{ x, rotate, touchAction: 'pan-y' }}
-            drag={phase.kind === 'ask' ? 'x' : false}
-            dragSnapToOrigin
-            dragElastic={0.9}
-            onDragEnd={onDragEnd}
-            initial={{ opacity: 0, scale: 0.94, y: 12 }}
-            animate={
-              phase.kind === 'feedback'
-                ? { x: phase.dir * 10, opacity: 1, scale: 1, y: 0 }
-                : { opacity: 1, scale: 1, y: 0 }
-            }
-            exit={{ opacity: 0, x: (phase.kind === 'feedback' ? phase.dir : 1) * 400, transition: { duration: 0.25 } }}
-            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-          >
-            <motion.span className="swipe-tag is-left" style={{ opacity: leftOp }} aria-hidden="true">{a}</motion.span>
-            <motion.span className="swipe-tag is-right" style={{ opacity: rightOp }} aria-hidden="true">{b}</motion.span>
-            {tf ? (
-              <p className="swipe-text">{item.text}</p>
-            ) : (
-              <p className="swipe-text">
-                Which came first?<br /><b>← {a}</b><br />or<br /><b>{b} →</b>
-              </p>
-            )}
-            {phase.kind === 'feedback' && (
-              <motion.span className={`verdict-stamp in-item ${phase.right ? '' : 'is-wrong'}`} {...stamp}>
-                {phase.right ? 'Right' : 'Wrong'}
-              </motion.span>
-            )}
-          </motion.div>
+          <Item key={i} item={item} tf={tf} a={a} b={b} phase={phase} onChoose={choose} />
         </AnimatePresence>
+        {phase.kind === 'feedback' && phase.right && <Burst />}
       </div>
 
       <div className="swipe-foot" aria-live="polite">

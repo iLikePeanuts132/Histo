@@ -1,57 +1,244 @@
-/* Themes. Stage 3 gives every era its own; for now four shared looks. */
+/*
+ * One theme per era, each based on the real graphic design of its period.
+ * Tokens: --paper, --ink, --accent (+ --accent2), headline voice --hf/--hw/--hc.
+ * Signature graphics live in `.art` (story cards) and `.texture` (whole card).
+ */
 
-/* ---- newsprint: WWI & interwar letterpress ---- */
-.theme-newsprint { --paper: #e9dcc0; --ink: #2a2118; --accent: #8c3b22; --head-font: var(--f-news); }
-.theme-newsprint .texture {
+/* ================= 1. WWI · letterpress broadsheet + telegrams ================= */
+.theme-wwi { --paper: #e9dcc0; --ink: #2a2118; --accent: #8c3b22; --hf: var(--f-news); --hw: 700; --hc: none; }
+.theme-wwi .texture {
   background:
-    radial-gradient(circle at 50% 50%, rgba(42,33,24,0.16) 0.9px, transparent 1.3px) 0 0 / 5px 5px,
+    radial-gradient(circle, rgba(42,33,24,0.16) 0.9px, transparent 1.3px) 0 0 / 5px 5px,
     radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(60,40,20,0.32) 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, transparent 55%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 55%);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 55%);
+  mask-image: linear-gradient(to bottom, #000, transparent 55%);
 }
-.theme-newsprint .card-top { border-bottom: 3px double currentColor; }
-.theme-newsprint :is(.headline, .claim, .question, .chain-headline, .tl-headline, .map-headline, .swipe-title, .num-headline) {
-  font-family: var(--f-news); font-weight: 700; text-transform: none; letter-spacing: -0.01em;
+.theme-wwi .card-top { border-bottom: 3px double currentColor; }
+.theme-wwi .headline { font-size: clamp(34px, 5.2dvh, 44px); line-height: 1.02; letter-spacing: -0.01em; }
+.theme-wwi .rule { height: 2px; width: 100%; background: var(--ink); box-shadow: 0 4px 0 var(--ink); }
+.theme-wwi .card-story .line:first-of-type::first-letter { float: left; font: 700 52px/0.8 var(--f-news); margin: 4px 6px 0 0; color: var(--accent); }
+/* dates arrive as telegram tape */
+.theme-wwi .date {
+  align-self: flex-start; font-family: var(--f-type); text-transform: uppercase; font-size: 15px;
+  background: #f4ecd6; padding: 6px 10px 4px; box-shadow: 0 1px 0 rgba(42,33,24,0.25), 0 0 0 1px rgba(42,33,24,0.12);
 }
-.theme-newsprint .headline { font-size: clamp(34px, 5.2dvh, 44px); line-height: 1.02; }
-.theme-newsprint .rule { height: 2px; width: 100%; background: var(--ink); box-shadow: 0 4px 0 var(--ink); }
-.theme-newsprint .card-story .line:first-of-type::first-letter {
-  float: left; font: 700 52px/0.8 var(--f-news); margin: 4px 6px 0 0; color: var(--accent);
-}
-.theme-newsprint .art {
+.theme-wwi .date::after { content: ' STOP'; color: var(--accent); }
+.theme-wwi .art {
   background: radial-gradient(circle, rgba(42,33,24,0.55) 1.2px, transparent 1.7px) 0 0 / 6px 6px;
-  -webkit-mask-image: radial-gradient(ellipse at 70% 60%, #000 0%, transparent 62%);
-  mask-image: radial-gradient(ellipse at 70% 60%, #000 0%, transparent 62%);
+  -webkit-mask-image: radial-gradient(ellipse at 70% 60%, #000, transparent 62%);
+  mask-image: radial-gradient(ellipse at 70% 60%, #000, transparent 62%);
 }
-.theme-newsprint .more-label { font-family: var(--f-news); font-weight: 700; text-transform: none; border-bottom: 3px double var(--ink); }
-.theme-newsprint .fact dd { font-family: var(--f-news); text-transform: none; }
-.theme-newsprint .really-label { font-family: var(--f-news); font-style: italic; text-transform: none; }
+.theme-wwi .more-label { border-bottom: 3px double var(--ink); }
+.theme-wwi .really-label { font-style: italic; }
 
-/* ---- poster: WWII three-colour ---- */
-.theme-poster { --paper: #efe6d2; --ink: #1f2a44; --accent: #a3271f; }
-.theme-poster .headline { font-size: clamp(38px, 6.4dvh, 54px); line-height: 0.9; }
-.theme-poster .date { display: inline-block; align-self: flex-start; background: var(--accent); color: var(--paper); padding: 6px 8px; }
-.theme-poster .rule { background: var(--ink); width: 100%; height: 10px; }
-.theme-poster .art {
-  background: repeating-conic-gradient(from 0deg at 100% 100%, #a3271f 0 5deg, transparent 5deg 10deg);
+/* ================= 2. Interwar · tabloid newsprint + ticker tape ================= */
+.theme-interwar { --paper: #e4ded0; --ink: #1c1c1c; --accent: #2f4a3a; --accent2: #b0261c; }
+.theme-interwar .texture {
+  background: radial-gradient(circle, rgba(0,0,0,0.13) 0.8px, transparent 1.2px) 0 0 / 4px 4px;
+  -webkit-mask-image: linear-gradient(170deg, #000, transparent 40%);
+  mask-image: linear-gradient(170deg, #000, transparent 40%);
+}
+/* masthead strip */
+.theme-interwar .card-top {
+  background: var(--ink); color: var(--paper); border: 0;
+  margin: 0 calc(-1 * var(--sp-4)); padding: var(--sp-3) var(--sp-4);
+}
+.theme-interwar .headline { font-size: clamp(42px, 7dvh, 62px); line-height: 0.88; letter-spacing: -0.015em; }
+.theme-interwar .date { display: inline-block; align-self: flex-start; border: 2px solid var(--ink); padding: 5px 8px 4px; }
+.theme-interwar .rule { width: 100%; height: 4px; background: var(--ink); box-shadow: 0 6px 0 -2px var(--ink); }
+.theme-interwar .art {
+  /* ticker tape curling across */
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 9px) 0 50% / 100% 3px no-repeat,
+    linear-gradient(#f1ecdf, #f1ecdf) 0 50% / 100% 30px no-repeat;
+  transform: rotate(-6deg);
+}
+.theme-interwar .big-number-value { color: var(--accent2); }
+.theme-interwar .verdict-stamp { color: var(--accent2); box-shadow: inset 0 0 0 4px var(--accent2); }
+
+/* ================= 3. WWII · three-colour propaganda poster ================= */
+.theme-wwii { --paper: #efe6d2; --ink: #1f2a44; --accent: #a3271f; }
+.theme-wwii .headline {
+  font-size: clamp(38px, 6.4dvh, 56px); line-height: 0.9;
+  text-shadow: 3px 3px 0 rgba(163, 39, 31, 0.85); /* slightly off-register screenprint */
+}
+.theme-wwii .date { display: inline-block; align-self: flex-start; background: var(--accent); color: var(--paper); padding: 6px 8px; }
+.theme-wwii .rule { background: var(--ink); width: 100%; height: 10px; }
+.theme-wwii .art {
+  background: repeating-conic-gradient(from 0deg at 100% 100%, var(--accent) 0 5deg, transparent 5deg 10deg);
   border-bottom: 10px solid var(--ink);
 }
-.theme-poster .page-more { background: var(--paper); }
-.theme-poster .more-label { border-bottom-width: 10px; border-color: var(--ink); }
+.theme-wwii .page-more { background: var(--paper); }
+.theme-wwii .more-label { border-bottom-width: 10px; border-color: var(--ink); }
 
-/* ---- constructivist: Cold War red / black / grey-cream ---- */
-.theme-constructivist { --paper: #dcdad3; --ink: #121212; --accent: #d0021b; }
-.theme-constructivist .texture { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.035) 0 1px, transparent 1px 3px); }
-.theme-constructivist .headline { font-size: clamp(38px, 6.2dvh, 52px); line-height: 0.92; }
-.theme-constructivist .card-story .line,
-.theme-constructivist .more-para { font-family: var(--f-mono); font-size: 14px; line-height: 1.55; }
-.theme-constructivist .date { color: var(--accent); font-size: var(--t-m); }
-.theme-constructivist .rule { background: var(--ink); width: 40%; transform: skewX(-24deg); }
-.theme-constructivist .art::after {
+/* ================= 4. Early Cold War · Constructivist ================= */
+.theme-earlycw { --paper: #f1e9d6; --ink: #111; --accent: #c8281e; }
+.theme-earlycw .texture {
+  background: linear-gradient(-62deg, transparent 0 78%, rgba(200,40,30,0.12) 78% 86%, transparent 86%);
+}
+.theme-earlycw .art {
+  background:
+    radial-gradient(circle at 78% 55%, var(--ink) 0 34px, transparent 35px),
+    linear-gradient(-28deg, transparent 0 42%, var(--accent) 42% 62%, transparent 62%);
+}
+.theme-earlycw .headline, .theme-earlycw .chain-headline, .theme-earlycw .num-headline { letter-spacing: 0.01em; }
+.theme-earlycw .date { display: inline-block; align-self: flex-start; background: var(--accent); color: var(--paper); padding: 6px 10px; transform: skewX(-12deg); }
+.theme-earlycw .rule { background: var(--accent); width: 70%; height: 10px; transform: skewX(-30deg); }
+.theme-earlycw .more-label { border: 0; background: var(--ink); color: var(--paper); padding: 8px 10px; transform: rotate(-2deg); transform-origin: left; }
+.theme-earlycw .more-num { color: var(--accent); }
+.theme-earlycw .chain-arrow { background: var(--accent); color: var(--accent); }
+
+/* ================= 5. Decolonisation · commemorative postage stamps ================= */
+.theme-decol { --paper: #f4eee2; --ink: #1d3b2a; --accent: #c9502b; --accent2: #e0a526; --hf: var(--f-grot); --hw: 800; }
+.theme-decol .headline { font-size: clamp(34px, 5.4dvh, 46px); line-height: 0.95; letter-spacing: -0.01em; }
+/* perforated stamp: a dotted border in paper colour over the stamp's ink */
+.theme-decol .art::before {
+  content: ''; position: absolute; top: 12%; bottom: 8%; left: 20px; width: min(46%, 180px);
+  background: var(--accent2); border: 7px dotted var(--paper);
+  box-shadow: inset 0 0 0 6px var(--accent2), inset 0 0 0 8px var(--ink);
+  transform: rotate(-4deg);
+}
+/* postmark rings */
+.theme-decol .art::after {
+  content: ''; position: absolute; top: 18%; left: calc(20px + min(46%, 180px) - 40px); width: 110px; aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 8px, rgba(29,59,42,0.75) 8px 10px, transparent 10px 18px);
+  -webkit-mask-image: radial-gradient(circle, #000 60%, transparent 71%);
+  mask-image: radial-gradient(circle, #000 60%, transparent 71%);
+}
+.theme-decol .big-number-value { color: var(--accent); }
+.theme-decol .option-key, .theme-decol .big-btn { background: var(--ink); }
+.theme-decol .more-label { border-bottom: 7px dotted var(--accent2); }
+.theme-decol .verdict-stamp { border-radius: 50%; padding: 18px 14px; }
+
+/* ================= 6. 60s & 70s · Swiss grid, pop colour ================= */
+.theme-sixties { --paper: #f7f5ef; --ink: #111; --accent: #e2231a; --accent2: #e3a72f; --hf: var(--f-grot); --hw: 800; --hc: none; }
+.theme-sixties .texture {
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0 1px, transparent 1px calc((100% - 1px) / 6));
+}
+.theme-sixties :is(.headline, .claim, .question, .tl-headline, .tl-title, .chain-headline, .map-headline, .swipe-title) { letter-spacing: -0.035em; line-height: 0.95; }
+.theme-sixties .art {
+  background:
+    radial-gradient(circle at 70% 55%, var(--accent) 0 30%, transparent 30.5%),
+    radial-gradient(circle, var(--accent2) 1.6px, transparent 2px) 0 0 / 7px 7px;
+}
+.theme-sixties .card-top { font-family: var(--f-grot); font-weight: 500; letter-spacing: 0; text-transform: none; border-bottom-width: 2px; }
+.theme-sixties .date { color: var(--accent); font: 800 var(--t-m)/1 var(--f-grot); letter-spacing: -0.02em; }
+.theme-sixties .rule { height: 2px; width: 100%; background: var(--ink); }
+.theme-sixties .really-label { color: var(--accent); }
+.theme-sixties .tl-handle { border-radius: 50%; }
+.theme-sixties .verdict-stamp { mix-blend-mode: normal; background: var(--accent); color: #fff; box-shadow: none; transform: none; }
+
+/* ================= 7. Late Cold War · samizdat photocopy + stencil ================= */
+.theme-latecw { --paper: #dcdad3; --ink: #121212; --accent: #d0021b; }
+.theme-latecw .texture {
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.035) 0 1px, transparent 1px 3px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.theme-latecw .headline { font-size: clamp(38px, 6.2dvh, 52px); line-height: 0.92; }
+/* samizdat: retyped on a typewriter, run off on a copier */
+.theme-latecw :is(.card-story .line, .more-para, .chain-text, .tl-event .line) { font-family: var(--f-type); font-size: 15px; line-height: 1.5; }
+.theme-latecw .date { color: var(--accent); font-size: var(--t-m); }
+.theme-latecw .rule { background: var(--ink); width: 40%; transform: skewX(-24deg); }
+.theme-latecw .art::after {
   content: ''; position: absolute; left: -10%; right: -10%; top: 30%; height: 22px;
   background: var(--accent); transform: rotate(7deg);
 }
-.theme-constructivist .chain-arrow { background: var(--accent); }
+.theme-latecw .chain-arrow { background: var(--accent); color: var(--accent); }
 
-/* ---- editorial: fallback until Stage 3 ---- */
-.theme-editorial { --paper: #f6f5f1; --ink: #111; --accent: #ff5a1f; }
+/* ================= 8. 90s · CRT phosphor, VHS, magazine yellow ================= */
+.theme-nineties { --paper: #0b0f0c; --ink: #a8e6b4; --accent: #f7d417; --hf: var(--f-term); --hw: 400; }
+.theme-nineties .texture {
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.38) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(0,0,0,0.55) 100%);
+}
+.theme-nineties :is(.headline, .claim, .question, .tl-headline, .tl-title, .chain-headline, .map-headline, .swipe-title, .more-label, .really-label, .big-number-value, .big-number-unit, .swipe-score) { letter-spacing: 0.01em; line-height: 0.88; }
+.theme-nineties .headline { font-size: clamp(46px, 7.4dvh, 64px); }
+.theme-nineties .kicker::before { content: '▶ PLAY  '; color: var(--accent); white-space: pre; }
+.theme-nineties :is(.line, .more-para, .option, .swipe-text, .chain-text) { font-family: var(--f-mono); font-size: 14.5px; line-height: 1.5; }
+.theme-nineties .date { color: var(--accent); font-family: var(--f-term); font-size: 26px; }
+/* SMPTE-style colour bars */
+.theme-nineties .art {
+  background: linear-gradient(90deg, #c0c0c0 0 14.3%, #c0c000 0 28.6%, #00c0c0 0 42.9%, #00c000 0 57.1%, #c000c0 0 71.4%, #c00000 0 85.7%, #0000c0 0);
+  -webkit-mask-image: linear-gradient(#000 0 82%, transparent 82% 86%, #000 86%);
+  mask-image: linear-gradient(#000 0 82%, transparent 82% 86%, #000 86%);
+  opacity: 0.9;
+}
+.theme-nineties .rule { background: var(--accent); }
+.theme-nineties :is(.big-btn, .more-btn) { background: var(--accent); color: #111; }
+.theme-nineties .big-btn.is-quiet, .theme-nineties .big-btn.is-split:first-child { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.theme-nineties .swipe-item { box-shadow: inset 0 0 0 2px var(--ink), 6px 6px 0 var(--accent); }
+.theme-nineties .verdict-stamp { mix-blend-mode: normal; }
+.theme-nineties .option.is-right { background: var(--ink); color: #0b0f0c; }
+
+/* ================= 9. 2000s · 24-hour news ================= */
+.theme-noughties { --paper: #0e1a2b; --ink: #f2f4f7; --accent: #c4161c; --hf: var(--f-grot); --hw: 800; }
+.theme-noughties .texture { background: linear-gradient(180deg, rgba(255,255,255,0.05), transparent 30%); }
+.theme-noughties .kicker { background: var(--accent); color: #fff; padding: 4px 8px; margin: -4px 0; }
+/* headlines sit in lower-third bars */
+.theme-noughties :is(.headline, .claim) {
+  display: inline; background: var(--ink); color: var(--paper);
+  padding: 2px 10px; line-height: 1.32; font-size: clamp(30px, 4.8dvh, 40px);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.theme-noughties :is(.headline, .claim) + * { margin-top: var(--sp-4); }
+.theme-noughties .date { display: inline-block; align-self: flex-start; background: var(--accent); color: #fff; padding: 5px 8px; }
+.theme-noughties .rule { display: none; }
+.theme-noughties .art { overflow: hidden; }
+.theme-noughties .art::after {
+  /* ticker */
+  content: 'THE 2000s ◆ NEWS AROUND THE CLOCK ◆ THE 2000s ◆ NEWS AROUND THE CLOCK ◆ THE 2000s ◆ NEWS AROUND THE CLOCK ◆ ';
+  position: absolute; left: 0; bottom: 8px; white-space: nowrap;
+  font: 500 12px/1 var(--f-mono); letter-spacing: 0.08em; color: rgba(242,244,247,0.6);
+  border-top: 1px solid rgba(242,244,247,0.3); border-bottom: 1px solid rgba(242,244,247,0.3); padding: 6px 0;
+}
+.slot[data-active].theme-noughties .art::after { animation: ticker 22s linear infinite; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.theme-noughties .verdict-stamp { mix-blend-mode: normal; background: var(--accent); color: #fff; box-shadow: none; }
+.theme-noughties .option.is-right { background: var(--ink); color: var(--paper); }
+
+/* ================= 10. 2008 · salmon financial paper ================= */
+.theme-crash { --paper: #f2dfd3; --ink: #1a1a1a; --accent: #b3261e; --accent2: #1f6f43; --hf: var(--f-text); --hw: 600; --hc: none; }
+.theme-crash :is(.headline, .claim, .question, .chain-headline, .tl-headline, .map-headline, .swipe-title) { letter-spacing: -0.02em; line-height: 1.02; }
+.theme-crash .headline { font-size: clamp(32px, 5dvh, 42px); }
+.theme-crash .card-top { border-bottom: 1px solid var(--ink); box-shadow: 0 3px 0 -2px var(--ink); }
+.theme-crash .date::before { content: '▼ '; color: var(--accent); }
+.theme-crash .rule { height: 1px; width: 100%; background: var(--ink); }
+/* a falling price line on a chart grid, revealed left to right */
+.theme-crash .art {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpolyline fill='none' stroke='%23b3261e' stroke-width='2.5' vector-effect='non-scaling-stroke' points='0,22 20,18 38,24 55,15 72,20 90,12 108,19 125,16 140,30 152,26 165,45 178,40 192,62 205,55 218,78 232,70 248,88 262,84 280,95 300,92'/%3E%3C/svg%3E") center / 100% 80% no-repeat,
+    repeating-linear-gradient(0deg, rgba(26,26,26,0.14) 0 1px, transparent 1px 24px);
+  overflow: hidden;
+}
+.theme-crash .art::after { content: ''; position: absolute; inset: 0; background: var(--paper); transform: translateX(101%); }
+.slot[data-active].theme-crash .art::after { animation: chartReveal 1.4s var(--ease-out) both; }
+@keyframes chartReveal { from { transform: translateX(0); } to { transform: translateX(101%); } }
+.theme-crash .fact dd { font-family: var(--f-mono); font-weight: 500; font-size: 18px; }
+.theme-crash .verdict-stamp { color: var(--accent2); box-shadow: inset 0 0 0 4px var(--accent2); }
+
+/* ================= 11. 2010s–today · editorial data graphics ================= */
+.theme-today { --paper: #f6f5f1; --ink: #111; --accent: #ff5a1f; --accent2: #0f7c7a; --hf: var(--f-text); --hw: 600; --hc: none; }
+.theme-today :is(.headline, .claim, .question, .chain-headline, .tl-headline, .map-headline, .swipe-title, .num-headline) { letter-spacing: -0.02em; line-height: 1.02; }
+.theme-today .num-headline { font: 600 var(--t-m)/1.1 var(--f-text); text-transform: none; }
+.theme-today .card-top { border-bottom: 2px solid var(--ink); }
+.theme-today .date { color: var(--accent2); }
+.theme-today .rule { width: 32px; height: 4px; background: var(--accent); }
+.theme-today .art {
+  background:
+    linear-gradient(var(--accent), var(--accent)) 68% 40% / 2px 60% no-repeat,
+    repeating-linear-gradient(90deg, rgba(15,124,122,0.5) 0 10px, transparent 10px 14px) 0 100% / 100% 10px no-repeat,
+    repeating-linear-gradient(0deg, rgba(17,17,17,0.1) 0 1px, transparent 1px 20px);
+}
+.theme-today .big-number-value { color: var(--accent); }
+.theme-today .option-key { background: var(--accent2); }
+.theme-today .verdict-stamp { mix-blend-mode: normal; color: var(--accent2); box-shadow: inset 0 0 0 3px var(--accent2); transform: none; }
+.theme-today .chain-arrow { background: var(--accent2); color: var(--accent2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .slot[data-active].theme-noughties .art::after,
+  .slot[data-active].theme-crash .art::after { animation: none; }
+  .theme-crash .art::after { display: none; }
+}
