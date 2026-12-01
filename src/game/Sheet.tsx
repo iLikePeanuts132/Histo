@@ -4,7 +4,8 @@ import type { CardData } from '../content/types';
 import { eras } from '../content/eras';
 import { eraProgress, flameTier, todayKey, useGame } from './store';
 import { BadgeSeal, eraOrder } from './Badge';
-import { Bookmark, Close, Flame, Freeze } from './icons';
+import { Arrow, Bookmark, Close, Flame, Freeze } from './icons';
+import { storage } from '../lib/storage';
 import { sfx } from './sound';
 import { allCards } from '../content/deck';
 import { useLang, useT, locale } from '../i18n';
@@ -169,9 +170,59 @@ function Settings() {
           {confirm ? t.resetConfirm : t.reset}
         </button>
       </div>
-      <div className="setting setting-note">
-        <span><b>{t.privacyTitle}</b><small>{t.privacyText}</small></span>
+      <div className="setting">
+        <span><b>{t.about}</b><small>{t.aboutHint}</small></span>
+        <button className="big-btn is-quiet small" onClick={() => open('about')}>{t.aboutOpen}</button>
       </div>
+    </div>
+  );
+}
+
+const ISSUES_URL = 'https://github.com/iLikePeanuts132/Histo/issues';
+const GITHUB_PRIVACY_URL = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
+
+function Ext({ href, children }: { href: string; children: string }) {
+  return (
+    <a className="about-link" href={href} target="_blank" rel="noopener noreferrer">
+      {children} <Arrow dir="right" />
+    </a>
+  );
+}
+
+/** Accuracy, privacy, credits and contact: what a visitor (or a rights holder) needs to know. */
+function About() {
+  const open = useGame((s) => s.openSheet);
+  const t = useT();
+  const [confirm, setConfirm] = useState(false);
+  const erase = () => {
+    storage.clear('histo.');
+    window.location.reload();
+  };
+  return (
+    <div className="sheet-body about">
+      <button className="about-back" onClick={() => open('settings')}><Arrow dir="left" /> {t.settings}</button>
+      <p className="about-lead">{t.aboutLead}</p>
+      {t.aboutSections.map((sec) => (
+        <section key={sec.id} className="about-sec">
+          <h3>{sec.h}</h3>
+          {sec.p.map((para, i) => <p key={i}>{para}</p>)}
+          {sec.id === 'accuracy' && <Ext href={ISSUES_URL}>{t.reportIssue}</Ext>}
+          {sec.id === 'privacy' && (
+            <>
+              <Ext href={GITHUB_PRIVACY_URL}>{t.githubPrivacy}</Ext>
+              <div className="setting">
+                <span><b>{t.eraseTitle}</b><small>{t.eraseHint}</small></span>
+                <button className={`big-btn is-quiet small ${confirm ? 'is-danger' : ''}`}
+                  onClick={() => (confirm ? erase() : setConfirm(true))}>
+                  {confirm ? t.eraseConfirm : t.erase}
+                </button>
+              </div>
+            </>
+          )}
+          {sec.id === 'contact' && <Ext href={ISSUES_URL}>{t.reportIssue}</Ext>}
+          {sec.id === 'credits' && <Ext href={`${import.meta.env.BASE_URL}licenses.txt`}>{t.licenceTexts}</Ext>}
+        </section>
+      ))}
     </div>
   );
 }
@@ -209,12 +260,15 @@ export function Sheet({ cards }: { cards: CardData[] }) {
               <span className="sheet-grip" aria-hidden="true" />
             </div>
             <nav className="sheet-tabs" role="tablist">
-              {tabs.map(([k, label]) => (
-                <button key={k} role="tab" aria-selected={sheet === k} data-on={sheet === k || undefined} onClick={() => open(k)}>
+              {tabs.map(([k, label]) => {
+                const on = sheet === k || (k === 'settings' && sheet === 'about'); // About lives under Settings
+                return (
+                <button key={k} role="tab" aria-selected={on} data-on={on || undefined} onClick={() => open(k)}>
                   {label}
-                  {sheet === k && <motion.span layoutId="tab-ink" className="tab-ink" />}
+                  {on && <motion.span layoutId="tab-ink" className="tab-ink" />}
                 </button>
-              ))}
+                );
+              })}
               <button className="sheet-close" onClick={() => open(null)} aria-label={t.close}><Close /></button>
             </nav>
             <AnimatePresence mode="wait" initial={false}>
@@ -223,6 +277,7 @@ export function Sheet({ cards }: { cards: CardData[] }) {
                 {sheet === 'progress' && <Progress />}
                 {sheet === 'collection' && <Collection cards={cards} />}
                 {sheet === 'settings' && <Settings />}
+                {sheet === 'about' && <About />}
               </motion.div>
             </AnimatePresence>
           </motion.div>

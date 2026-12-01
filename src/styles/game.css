@@ -258,3 +258,12 @@ button, [role='button'], [role='tab'], .press { position: relative; }
 .ico.freeze.is-off { color: currentColor; opacity: 0.35; }
 .toast-check { display: grid; place-items: center; width: 44px; height: 44px; background: var(--accent); color: var(--paper); }
 .toast-check .ico { width: 28px; height: 28px; stroke-width: 3; }
+
+/* About Histo: a long-read page inside the sheet, set like a colophon */
+.about-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 500 12px/1 var(--f-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.about-lead { margin: var(--sp-2) 0 var(--sp-4); font: var(--hw) 26px/1.05 var(--hf); text-transform: var(--hc); }
+.about-sec { padding: var(--sp-4) 0; border-top: 2px solid var(--ink); }
+.about-sec h3 { margin: 0 0 var(--sp-2); font: 500 12px/1 var(--f-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.about-sec p { margin: 0 0 var(--sp-2); font: 400 15px/1.5 var(--f-text); max-width: 38em; }
+.about-sec .setting { border-bottom: 0; padding-bottom: 0; }
+.about-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 500 13px/1.2 var(--f-mono); color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }

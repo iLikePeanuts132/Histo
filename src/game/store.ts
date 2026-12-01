@@ -57,7 +57,7 @@ interface Session {
   flash: number;                 // increments to trigger a full-card flash
   toast: Toast;
   badgeReveal: EraId | null;
-  sheet: null | 'progress' | 'collection' | 'settings';
+  sheet: null | 'progress' | 'collection' | 'settings' | 'about';
   repeatNow: string[];           // ids the feed should re-insert soon
   activeEra: EraId;
   jumpTo: string | null;         // card id the feed should scroll to

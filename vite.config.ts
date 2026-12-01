@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { licenses } from './scripts/licenses-plugin.mjs';
 
 // GitHub Pages serves this repo at /Histo/ — must match the repo name exactly.
 const base = '/Histo/';
@@ -9,6 +10,8 @@ export default defineConfig({
   base,
   plugins: [
     react(),
+    // licenses.txt: notices for every bundled package; the service worker is built separately, so its libraries are named here
+    licenses(['workbox-core', 'workbox-precaching', 'workbox-routing', 'workbox-strategies', 'workbox-expiration']),
     VitePWA({
       registerType: 'autoUpdate', // new deploys replace the old version on the next open
       injectRegister: 'script-defer',

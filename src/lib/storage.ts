@@ -14,4 +14,13 @@ export const storage = {
       /* storage unavailable: the app still works, it just won't remember */
     }
   },
+  /** Removes every key that starts with the prefix (all of Histo's data on this device). */
+  clear(prefix: string) {
+    try {
+      const ls = window.localStorage;
+      for (const k of Object.keys(ls)) if (k.startsWith(prefix)) ls.removeItem(k);
+    } catch {
+      /* nothing stored, or storage blocked: nothing to erase */
+    }
+  },
 };
