@@ -173,6 +173,13 @@ const ui = {
     obSkip: 'Skip',
     obDialog: 'Welcome to Histo',
     whatsNew: (v: string) => `New in ${v}`,
+    onThisDay: (y: string) => `On this day · ${y}`,
+    search: (n: number) => `Search ${n} cards`,
+    searchClear: 'Clear search',
+    searchCount: (n: number) => (n === 0 ? 'No card matches' : n === 1 ? '1 card' : `${n} cards`),
+    searchMore: (n: number) => `Showing the first ${n}. Add a word to narrow it down.`,
+    browseHint: 'Tap an era to list its cards. Tap a card to go to it.',
+    seen: 'Seen',
     eraNames: {
       wwi: 'First World War', interwar: 'Interwar & Depression', wwii: 'Second World War',
       earlycw: 'Early Cold War', decol: 'Decolonisation', sixties: 'The 60s & 70s',
@@ -350,6 +357,14 @@ const ui = {
     obSkip: 'Pomiń',
     obDialog: 'Witaj w Histo',
     whatsNew: (v: string) => `Nowe w wersji ${v}`,
+    onThisDay: (y: string) => `Tego dnia · ${y}`,
+    search: (n: number) => `Szukaj wśród ${n} kart`,
+    searchClear: 'Wyczyść wyszukiwanie',
+    searchCount: (n: number) => (n === 0 ? 'Żadna karta nie pasuje' : n === 1 ? '1 karta'
+      : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? `${n} karty` : `${n} kart`),
+    searchMore: (n: number) => `Pokazuję pierwsze ${n}. Dopisz słowo, żeby zawęzić.`,
+    browseHint: 'Stuknij epokę, żeby zobaczyć jej karty. Stuknij kartę, żeby do niej przejść.',
+    seen: 'Widziana',
     eraNames: {
       wwi: 'I wojna światowa', interwar: 'Dwudziestolecie i Wielki Kryzys', wwii: 'II wojna światowa',
       earlycw: 'Wczesna zimna wojna', decol: 'Dekolonizacja', sixties: 'Lata 60. i 70.',

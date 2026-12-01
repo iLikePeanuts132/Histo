@@ -134,3 +134,13 @@ export function AddHome() {
     </svg>
   );
 }
+
+/** Search: a magnifier with a square-cut handle. */
+export function Search() {
+  return (
+    <svg viewBox="0 0 24 24" className="ico ico-search" aria-hidden="true">
+      <circle cx="10.2" cy="10.2" r="6.2" />
+      <path d="M14.8 14.8 20.6 20.6" />
+    </svg>
+  );
+}

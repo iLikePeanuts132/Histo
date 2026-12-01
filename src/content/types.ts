@@ -33,6 +33,8 @@ interface Base {
   y?: number;       // year (decimal ok) for ordering inside an era
   where?: Place;
   more?: ContextPage[];
+  /** Exact day ('YYYY-MM-DD') when the English date is a single day; set by `npm run check`, for "On this day". */
+  onDay?: string;
 }
 
 export interface StoryCardData extends Base {

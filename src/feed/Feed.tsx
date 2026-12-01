@@ -13,11 +13,19 @@ const VIEW_MS = 2000;                 // on screen this long = "viewed"
 const RECAP_MS = typeof location !== 'undefined' && location.search.includes('recap') ? 60_000 : 15 * 60_000;
 
 type Item =
-  | { kind: 'card'; key: string; id: string; repeat: boolean }
+  | { kind: 'card'; key: string; id: string; repeat: boolean; today?: boolean }
   | { kind: 'recap'; key: string }
   | { kind: 'intro'; key: string; era: EraId };
 
-/** Initial order: the base deck, with cards due for review slotted in near the start. */
+/** Today as 'MM-DD' (local time). `?onthisday=10-01` pretends it's another day, for testing. */
+function onThisDayKey(): string {
+  const forced = typeof location !== 'undefined' ? /[?&]onthisday=(\d\d-\d\d)/.exec(location.search)?.[1] : undefined;
+  if (forced) return forced;
+  const d = new Date();
+  return `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** Initial order: today's "on this day" cards, then the base deck, with cards due for review slotted in near the start. */
 function initialOrder(cards: CardData[]): Item[] {
   const chrono = useGame.getState().feedMode === 'chronological';
   const items: Item[] = cards.flatMap((c, i): Item[] => {
@@ -25,6 +33,10 @@ function initialOrder(cards: CardData[]): Item[] {
     // chronological: each era opens with its title card
     return chrono && cards[i - 1]?.era !== c.era ? [{ kind: 'intro', key: `intro-${c.era}`, era: c.era }, card] : [card];
   });
+  // On this day: cards whose exact date falls on today's day and month open the feed. Never a near miss.
+  const md = onThisDayKey();
+  const today = cards.filter((c) => c.onDay?.slice(5) === md).sort((a, b) => a.onDay!.localeCompare(b.onDay!));
+  items.unshift(...today.map((c): Item => ({ kind: 'card', key: `${c.id}#day`, id: c.id, repeat: false, today: true })));
   const review = useGame.getState().review;
   const due = Object.entries(review).filter(([, at]) => at <= Date.now()).map(([id]) => id);
   due.forEach((id, n) => {
@@ -78,7 +90,7 @@ export function Feed({ cards }: { cards: CardData[] }) {
   // A card counts as viewed after a couple of seconds on screen.
   useEffect(() => {
     if (!activeCard || activeItem?.kind !== 'card') return;
-    const g = !activeItem.repeat && !!golden[activeCard.id];
+    const g = !activeItem.repeat && !activeItem.today && !!golden[activeCard.id];
     const id = setTimeout(() => useGame.getState().view(activeCard, g), VIEW_MS);
     return () => clearTimeout(id);
   }, [activeCard, activeItem, golden]);
@@ -119,7 +131,9 @@ export function Feed({ cards }: { cards: CardData[] }) {
   // Jump to a card picked in the Collection.
   useEffect(() => {
     if (!jumpTo) return;
-    const i = items.findIndex((it) => it.kind === 'card' && it.id === jumpTo);
+    // the card's own place in the feed, not its "on this day" copy at the top
+    const own = items.findIndex((it) => it.kind === 'card' && it.id === jumpTo && !it.today);
+    const i = own >= 0 ? own : items.findIndex((it) => it.kind === 'card' && it.id === jumpTo);
     const el = ref.current;
     if (i >= 0 && el) el.scrollTo({ top: i * el.clientHeight, behavior: Math.abs(i - active) > 6 ? 'auto' : 'smooth' });
     useGame.getState().jump(null);
@@ -168,7 +182,7 @@ export function Feed({ cards }: { cards: CardData[] }) {
         }
         const card = byId[it.id];
         if (!card) return null;
-        const isGolden = !it.repeat && !!golden[card.id];
+        const isGolden = !it.repeat && !it.today && !!golden[card.id];
         return (
           <section
             key={it.key}
@@ -179,7 +193,7 @@ export function Feed({ cards }: { cards: CardData[] }) {
             aria-label={t.cardOf(i + 1, items.length)}
           >
             {near && (
-              <CardInstanceCtx.Provider value={{ instance: it.key, golden: isGolden, repeat: it.repeat }}>
+              <CardInstanceCtx.Provider value={{ instance: it.key, golden: isGolden, repeat: it.repeat, onThisDay: it.today }}>
                 <CardView card={card} index={i} total={items.length} active={i === active} />
               </CardInstanceCtx.Provider>
             )}

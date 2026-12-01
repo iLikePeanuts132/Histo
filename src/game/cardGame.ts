@@ -8,6 +8,7 @@ export interface CardInstance {
   instance: string;  // unique per slot, e.g. "wwii-atom-quiz" or "wwii-atom-quiz#r1"
   golden: boolean;
   repeat: boolean;
+  onThisDay?: boolean; // shown first because its date is today's day and month
 }
 export const CardInstanceCtx = createContext<CardInstance>({ instance: '', golden: false, repeat: false });
 

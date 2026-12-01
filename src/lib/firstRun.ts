@@ -22,7 +22,8 @@ export function finishFirstRun() {
  */
 export function takeWhatsNew(): Release | null {
   const seen = storage.get(SEEN_VERSION_KEY);
-  if (seen === __APP_VERSION__) return null;
+  // only for an update: same or newer (a rolled-back deploy) shows nothing
+  if (seen !== null && compareVersions(seen, __APP_VERSION__) >= 0) return null;
   storage.set(SEEN_VERSION_KEY, __APP_VERSION__);
   if (!hasProgress) return null;
   return changelog.find((r) => r.version === __APP_VERSION__) ?? null;
@@ -35,4 +36,14 @@ export function canInstallFromSafari(): boolean {
   const standalone = (navigator as Navigator & { standalone?: boolean }).standalone === true
     || (typeof matchMedia !== 'undefined' && matchMedia('(display-mode: standalone)').matches);
   return ios && !standalone;
+}
+
+/** -1, 0 or 1, comparing "0.2.0"-style versions part by part. */
+export function compareVersions(a: string, b: string): number {
+  const pa = a.split('.').map(Number), pb = b.split('.').map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const x = pa[i] || 0, y = pb[i] || 0;
+    if (x !== y) return x < y ? -1 : 1;
+  }
+  return 0;
 }

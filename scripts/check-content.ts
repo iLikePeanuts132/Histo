@@ -56,6 +56,23 @@ if (errors.length) {
 }
 console.log('content OK');
 
+/* "On this day": only cards whose English date is one exact day ("1 October 1949").
+   Ranges ("2 April – 14 June 1982"), months and years never count. */
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+let dated = 0;
+for (const c of allCards) {
+  const date = 'date' in c ? c.date : undefined;
+  const m = typeof date === 'string' ? /^(\d{1,2}) ([A-Z][a-z]+) (\d{4})$/.exec(date.trim()) : null;
+  const month = m ? MONTHS.indexOf(m[2]) : -1;
+  if (!m || month < 0) continue;
+  const day = Number(m[1]);
+  const check = new Date(Date.UTC(Number(m[3]), month, day));
+  if (check.getUTCDate() !== day) { console.error(`${c.id}: impossible date ${date}`); process.exit(1); }
+  c.onDay = `${m[3]}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  dated++;
+}
+console.log(`${dated} cards have an exact day (On this day)`);
+
 /* One ready-to-use deck per language, so a reader only downloads their own language.
    Polish cards are fully merged here (numbers and coordinates come from the English). */
 import { mkdirSync, writeFileSync } from 'node:fs';

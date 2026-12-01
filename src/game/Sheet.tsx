@@ -1,34 +1,21 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useDragControls } from 'framer-motion';
 import type { CardData } from '../content/types';
-import { eras } from '../content/eras';
-import { eraProgress, flameTier, todayKey, useGame } from './store';
-import { BadgeSeal, eraOrder } from './Badge';
+import { flameTier, todayKey, useGame } from './store';
 import { Arrow, Bookmark, Close, Flame, Freeze } from './icons';
 import { storage } from '../lib/storage';
 import { sfx } from './sound';
 import { allCards } from '../content/deck';
 import { useLang, useT, locale } from '../i18n';
 import { cardTitle } from './cardTitle';
+import { Browse } from './Browse';
 
 
-function Ring({ have, total }: { have: number; total: number }) {
-  const r = 15, c = 2 * Math.PI * r;
-  const p = total ? have / total : 0;
-  return (
-    <svg viewBox="0 0 36 36" className="ring" aria-hidden="true">
-      <circle cx="18" cy="18" r={r} className="ring-track" />
-      <circle cx="18" cy="18" r={r} className="ring-fill" strokeDasharray={`${c * p} ${c}`} transform="rotate(-90 18 18)" />
-    </svg>
-  );
-}
-
-function Progress() {
+function Progress({ cards }: { cards: CardData[] }) {
   const g = useGame();
   const t = useT();
   const { lang } = useLang();
   const nf = (n: number) => n.toLocaleString(locale(lang));
-  const earned = eraOrder.filter((e) => g.badges[e]).length;
   const todayCount = g.day.d === todayKey() ? Object.keys(g.day.ids).length : 0;
   return (
     <div className="sheet-body">
@@ -55,27 +42,7 @@ function Progress() {
           <span><b>{t.freeze}</b><small>{t.freezeHint(g.freezes > 0)}</small></span>
         </div>
       </div>
-      <p className="sheet-label">{t.eras} · {earned}/{eraOrder.length} {t.badges}</p>
-      <ul className="era-list">
-        {eraOrder.map((e, i) => {
-          const pr = eraProgress(g.seen, e);
-          const got = !!g.badges[e];
-          return (
-            <motion.li key={e} className={`era-row theme-${e}`} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.04 * i, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}>
-              <span className="era-badge"><BadgeSeal era={e} locked={!got} size={44} /></span>
-              <span className="era-text">
-                <b>{t.eraNames[e]}</b>
-                <span>{eras[e].years}</span>
-              </span>
-              <span className="era-ring">
-                <Ring have={pr.have} total={pr.total} />
-                <span className="era-count">{pr.have}/{pr.total}</span>
-              </span>
-            </motion.li>
-          );
-        })}
-      </ul>
+      <Browse cards={cards} />
     </div>
   );
 }
@@ -361,7 +328,7 @@ export function Sheet({ cards }: { cards: CardData[] }) {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={sheet} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.2 }} className="sheet-scroll">
-                {sheet === 'progress' && <Progress />}
+                {sheet === 'progress' && <Progress cards={cards} />}
                 {sheet === 'collection' && <Collection cards={cards} />}
                 {sheet === 'settings' && <Settings />}
                 {sheet === 'about' && <About />}

@@ -106,6 +106,7 @@ export function CardFrame({ card, index, total, active, children }: Props) {
       {game.golden && <div className="gold-sheen" aria-hidden="true" />}
       <header className="card-top">
         <span className="kicker">
+          {game.onThisDay && card.onDay && <span className="chip chip-day">{t.onThisDay(card.onDay.slice(0, 4))}</span>}
           {game.repeat && <span className="chip chip-repeat">{t.secondChance}</span>}
           {game.golden && <span className="chip chip-gold">{t.golden}</span>}
           {card.kicker}
