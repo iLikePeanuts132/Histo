@@ -2,12 +2,17 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { licenses } from './scripts/licenses-plugin.mjs';
+import pkg from './package.json';
 
 // GitHub Pages serves this repo at /Histo/ — must match the repo name exactly.
 const base = '/Histo/';
 
 export default defineConfig({
   base,
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+    __BUILT_AT__: JSON.stringify(new Date().toISOString()),
+  },
   plugins: [
     react(),
     // licenses.txt: notices for every bundled package; the service worker is built separately, so its libraries are named here

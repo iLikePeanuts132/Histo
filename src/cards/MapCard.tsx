@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useCalm } from '../game/calm';
 import type { MapCardData } from '../content/types';
 import * as geo from '../maps/westernFront';
 import { ease } from '../lib/motion';
@@ -9,7 +10,7 @@ import { useT } from '../i18n';
 export default function MapCard({ card, active }: { card: MapCardData; active: boolean }) {
   const [f, setF] = useState(0);
   const [auto, setAuto] = useState(true);
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const t = useT();
   const frame = card.frames[f];
   const prev = f > 0 ? card.frames[f - 1] : null;

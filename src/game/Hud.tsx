@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { animate, motion, useAnimationControls, useMotionValue, useTransform } from 'framer-motion';
 import { flameTier, useGame } from './store';
-import { Flame } from './icons';
+import { Flame, Gear } from './icons';
 import { useLang, useT, locale } from '../i18n';
 
 /** XP that ticks up to its new value and bumps, every time it grows. */
@@ -43,6 +43,17 @@ export function Hud() {
         </motion.span>
       )}
       <XpCounter />
+    </button>
+  );
+}
+
+/** The gear next to the language box: opens the sheet straight on Settings. */
+export function SettingsButton() {
+  const open = useGame((s) => s.openSheet);
+  const t = useT();
+  return (
+    <button className="gear-btn" onClick={() => open('settings')} aria-label={t.settings}>
+      <Gear />
     </button>
   );
 }

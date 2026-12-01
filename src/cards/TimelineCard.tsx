@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { animate, AnimatePresence, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, useVelocity } from 'framer-motion';
+import { animate, AnimatePresence, motion, useMotionValue, useMotionValueEvent, useTransform, useVelocity } from 'framer-motion';
+import { useCalm } from '../game/calm';
 import type { TimelineCardData } from '../content/types';
 import { ease } from '../lib/motion';
 import { Burst } from '../game/Burst';
@@ -12,7 +13,7 @@ export function TimelineCard({ card, active }: { card: TimelineCardData; active:
   const track = useRef<HTMLDivElement>(null);
   const [t, setT] = useState(card.events[0].t);
   const [touched, setTouched] = useState(false);
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const t9 = useT();
   const game = useCardGame(card);
   const span = card.end - card.start;

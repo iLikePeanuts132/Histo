@@ -267,3 +267,24 @@ button, [role='button'], [role='tab'], .press { position: relative; }
 .about-sec p { margin: 0 0 var(--sp-2); font: 400 15px/1.5 var(--f-text); max-width: 38em; }
 .about-sec .setting { border-bottom: 0; padding-bottom: 0; }
 .about-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 500 13px/1.2 var(--f-mono); color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* ---------- Calm mode: the same quiet as prefers-reduced-motion, chosen in Settings ---------- */
+:root[data-calm] .print { opacity: 1; transform: none; }
+:root[data-calm] .slot[data-active] .print, :root[data-calm] .hint { animation: none; }
+:root[data-calm] .page-more > *, :root[data-calm] .side > * { opacity: 1; transform: none; }
+:root[data-calm] .page-more[data-shown] > *, :root[data-calm] .slot[data-active] .side > * { animation: none; }
+:root[data-calm] :is(button, [role='button'], [role='tab'], .press).is-pressed { transform: none; }
+:root[data-calm] .flame-body, :root[data-calm] .slot[data-active] .gold-sheen::before { animation: none !important; }
+:root[data-calm] .globe-pin-ring, :root[data-calm] .globe-pin, :root[data-calm] .tl-dot[data-on], :root[data-calm] .source-full { animation: none; }
+:root[data-calm] .slot[data-active].theme-noughties .art::after,
+:root[data-calm] .slot[data-active].theme-crash .art::after { animation: none; }
+:root[data-calm] .theme-crash .art::after { display: none; }
+
+/* ---------- settings groups ---------- */
+.setting-group { margin: var(--sp-5) 0 0; padding-bottom: var(--sp-2, 8px); border-bottom: 2px solid var(--ink); opacity: 1; }
+.setting-group:first-child { margin-top: 0; }
+.setting-ask { flex-direction: column; align-items: stretch; gap: var(--sp-3); }
+.setting-ask small { font-size: 15px; opacity: 1; }
+.ask-actions { display: flex; gap: var(--sp-3); justify-content: flex-end; }
+.setting-status { padding: var(--sp-3) 0; font: 500 12px/1.3 var(--f-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); border-bottom: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+.setting small.mono { font: 500 12px/1.4 var(--f-mono); }

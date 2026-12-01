@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { sfx } from './sound';
+import { useGame } from './store';
 
 const SEL = 'button, [role="button"], [role="tab"], .press';
 
@@ -31,7 +32,7 @@ export function PressFx() {
       el.classList.remove('is-released');
       el.classList.add('is-pressed');
       if (!el.closest('[data-sober]')) sfx.tap();
-      if (reduce.matches || el.dataset.noInk !== undefined) return;
+      if (reduce.matches || useGame.getState().calm || el.dataset.noInk !== undefined) return;
 
       const r = el.getBoundingClientRect();
       const clip = document.createElement('span');

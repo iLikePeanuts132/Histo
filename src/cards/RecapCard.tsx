@@ -3,7 +3,7 @@ import { animate, motion } from 'framer-motion';
 import type { CardData } from '../content/types';
 import { useGame } from '../game/store';
 import { Burst } from '../game/Burst';
-import { Hud } from '../game/Hud';
+import { Hud, SettingsButton } from '../game/Hud';
 import { cardTitle } from '../game/cardTitle';
 import { useLang, useT, locale } from '../i18n';
 import { Arrow } from '../game/icons';
@@ -45,7 +45,7 @@ export function RecapCard({ active, cards, onNext }: { active: boolean; cards: R
       <div className="texture" aria-hidden="true" />
       <header className="card-top">
         <span className="kicker">{t.recapKicker}</span>
-        <span className="top-right"><Hud /></span>
+        <span className="top-right"><SettingsButton /><Hud /></span>
       </header>
       <div className="pager">
         <section className="page page-main recap-page">

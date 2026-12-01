@@ -1,12 +1,13 @@
 import { useMemo } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useCalm } from './calm';
 
 /**
  * A one-shot spray of ink chips in the era's colours. Pure transform/opacity.
  * Place inside a positioned parent; it centres itself.
  */
 export function Burst({ big = false }: { big?: boolean }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const n = big ? 26 : 14;
   const bits = useMemo(
     () =>

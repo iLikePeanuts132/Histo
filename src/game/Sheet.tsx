@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useDragControls } from 'framer-motion';
 import type { CardData } from '../content/types';
 import { eras } from '../content/eras';
@@ -109,35 +109,68 @@ function Collection({ cards }: { cards: CardData[] }) {
   );
 }
 
+/** Hand the backup file to the share sheet (Save to Files, AirDrop), or download it where sharing files isn't possible. */
+async function saveBackup(json: string): Promise<boolean> {
+  const name = `histo-backup-${todayKey()}.json`;
+  const file = new File([json], name, { type: 'application/json' });
+  try {
+    if (navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file] });
+      return true;
+    }
+  } catch (e) {
+    if ((e as Error).name === 'AbortError') return false; // closed the share sheet
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  return true;
+}
+
+function Group({ title }: { title: string }) {
+  return <p className="sheet-label setting-group">{title}</p>;
+}
+
 function Settings() {
   const sound = useGame((s) => s.sound);
   const setSound = useGame((s) => s.setSound);
+  const calm = useGame((s) => s.calm);
+  const setCalm = useGame((s) => s.setCalm);
   const reset = useGame((s) => s.reset);
+  const exportData = useGame((s) => s.exportData);
+  const importData = useGame((s) => s.importData);
   const feedMode = useGame((s) => s.feedMode);
   const setFeedMode = useGame((s) => s.setFeedMode);
   const reshuffle = useGame((s) => s.reshuffle);
   const goal = useGame((s) => s.dailyGoal);
   const setGoal = useGame((s) => s.setDailyGoal);
   const open = useGame((s) => s.openSheet);
-  const { lang, setLang } = useLang();
+  const { lang } = useLang();
   const t = useT();
   const [confirm, setConfirm] = useState(false);
+  const [pending, setPending] = useState<{ json: string; xp: number; at: string } | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const picker = useRef<HTMLInputElement>(null);
+  const day = (iso: string) => new Date(iso).toLocaleDateString(locale(lang), { day: 'numeric', month: 'short', year: 'numeric' });
+
+  const pick = async (f: File | undefined) => {
+    if (!f) return;
+    setNote(null);
+    try {
+      const json = await f.text();
+      const parsed = JSON.parse(json);
+      if (parsed?.app !== 'histo' || typeof parsed?.data?.xp !== 'number') throw new Error('not a backup');
+      setPending({ json, xp: parsed.data.xp, at: typeof parsed.at === 'string' ? parsed.at : new Date().toISOString() });
+    } catch {
+      setNote(t.restoreBad);
+    }
+  };
+
   return (
     <div className="sheet-body">
-      <div className="setting">
-        <span><b>{t.sound}</b><small>{t.soundHint}</small></span>
-        <button className={`switch ${sound ? 'is-on' : ''}`} role="switch" aria-label={t.sound} aria-checked={sound}
-          onClick={() => { setSound(!sound); if (!sound) setTimeout(sfx.good, 30); }}>
-          <span className="switch-knob" />
-        </button>
-      </div>
-      <div className="setting">
-        <span><b>{t.language}</b></span>
-        <span className="seg">
-          <button aria-pressed={lang === 'en'} data-on={lang === 'en' || undefined} onClick={() => setLang('en')}>English</button>
-          <button aria-pressed={lang === 'pl'} data-on={lang === 'pl' || undefined} onClick={() => setLang('pl')}>Polski</button>
-        </span>
-      </div>
+      <Group title={t.groupFeed} />
       <div className="setting">
         <span><b>{t.dailyGoal}</b><small>{t.dailyGoalHint}</small></span>
         <span className="seg">
@@ -163,6 +196,49 @@ function Settings() {
           </button>
         </div>
       )}
+
+      <Group title={t.groupMotion} />
+      <div className="setting">
+        <span><b>{t.sound}</b><small>{t.soundHint}</small></span>
+        <button className={`switch ${sound ? 'is-on' : ''}`} role="switch" aria-label={t.sound} aria-checked={sound}
+          onClick={() => { setSound(!sound); if (!sound) setTimeout(sfx.good, 30); }}>
+          <span className="switch-knob" />
+        </button>
+      </div>
+      <div className="setting">
+        <span><b>{t.calm}</b><small>{t.calmHint}</small></span>
+        <button className={`switch ${calm ? 'is-on' : ''}`} role="switch" aria-label={t.calm} aria-checked={calm}
+          onClick={() => setCalm(!calm)}>
+          <span className="switch-knob" />
+        </button>
+      </div>
+
+      <Group title={t.groupData} />
+      <div className="setting">
+        <span><b>{t.backupTitle}</b><small>{t.backupHint}</small></span>
+        <button className="big-btn is-quiet small" onClick={async () => { if (await saveBackup(exportData())) setNote(t.backupDone); }}>
+          {t.backup}
+        </button>
+      </div>
+      <div className="setting">
+        <span><b>{t.restoreTitle}</b><small>{t.restoreHint}</small></span>
+        <button className="big-btn is-quiet small" onClick={() => picker.current?.click()}>{t.restore}</button>
+        <input ref={picker} type="file" accept="application/json,.json" hidden
+          onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ''; }} />
+      </div>
+      {pending && (
+        <div className="setting setting-ask" role="alertdialog" aria-label={t.restoreTitle}>
+          <span><small>{t.restoreAsk(pending.xp.toLocaleString(locale(lang)), day(pending.at))}</small></span>
+          <span className="ask-actions">
+            <button className="big-btn is-quiet small" onClick={() => setPending(null)}>{t.restoreNo}</button>
+            <button className="big-btn small is-danger"
+              onClick={() => { const ok = importData(pending.json); setPending(null); setNote(ok ? t.restoreDone : t.restoreBad); }}>
+              {t.restoreYes}
+            </button>
+          </span>
+        </div>
+      )}
+      {note && <p className="setting-status" role="status">{note}</p>}
       <div className="setting">
         <span><b>{t.resetTitle}</b><small>{t.resetHint}</small></span>
         <button className={`big-btn is-quiet small ${confirm ? 'is-danger' : ''}`}
@@ -170,9 +246,20 @@ function Settings() {
           {confirm ? t.resetConfirm : t.reset}
         </button>
       </div>
+      <div className="setting setting-note">
+        <span><small>{t.dataNote}</small></span>
+      </div>
+
+      <Group title={t.groupAbout} />
+      <div className="setting">
+        <span><b>{t.accuracyTitle}</b><small>{t.accuracyText}</small></span>
+      </div>
       <div className="setting">
         <span><b>{t.about}</b><small>{t.aboutHint}</small></span>
         <button className="big-btn is-quiet small" onClick={() => open('about')}>{t.aboutOpen}</button>
+      </div>
+      <div className="setting setting-note">
+        <span><b>{t.versionTitle}</b><small className="mono">{t.versionText(`v${__APP_VERSION__}`, allCards.length, day(__BUILT_AT__))}</small></span>
       </div>
     </div>
   );
