@@ -5,6 +5,7 @@ import { stamp, shake, printIn } from '../lib/motion';
 import { Burst } from '../game/Burst';
 import { useT } from '../i18n';
 import { useCardGame } from '../game/cardGame';
+import { SecondChance } from '../game/SecondChance';
 
 export function QuizCard({ card }: { card: QuizCardData }) {
   const [picked, setPicked] = useState<number | null>(null);
@@ -13,10 +14,13 @@ export function QuizCard({ card }: { card: QuizCardData }) {
   const t = useT();
   const game = useCardGame(card);
   const result = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(!game.repeat);
   // On short screens the explanation can land below the fold: bring it up.
   useEffect(() => {
     if (done) setTimeout(() => result.current?.scrollIntoView({ block: 'end', behavior: 'smooth' }), 250);
   }, [done]);
+
+  if (!ready) return <SecondChance points={[{ note: card.explain }]} onReady={() => setReady(true)} />;
 
   return (
     <>

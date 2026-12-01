@@ -5,7 +5,8 @@ import { stamp, printIn } from '../lib/motion';
 import { Burst } from '../game/Burst';
 import { useT } from '../i18n';
 import { useCardGame } from '../game/cardGame';
-import { XP } from '../game/store';
+import { XP, useGame } from '../game/store';
+import { SecondChance } from '../game/SecondChance';
 import { Arrow } from '../game/icons';
 
 type Phase = { kind: 'ask' } | { kind: 'feedback'; right: boolean; dir: 1 | -1 } | { kind: 'done' };
@@ -85,6 +86,9 @@ export function SwipeCard({ card }: { card: SwipeCardData }) {
   const item = card.items[i];
   const tf = card.mode === 'truefalse';
   const [a, b] = tf ? [t.false, t.true] : item ? item.text.split(' | ') : ['', ''];
+  const [ready, setReady] = useState(!game.repeat);
+  // read once: the statements missed last time (all of them if we don't know)
+  const [missed] = useState(() => useGame.getState().missed[card.id] ?? card.items.map((_, k) => k));
 
   /** dir 1 = right (True / B first), -1 = left (False / A first) */
   const choose = (dir: 1 | -1) => {
@@ -100,6 +104,18 @@ export function SwipeCard({ card }: { card: SwipeCardData }) {
     else { setI(i + 1); setPhase({ kind: 'ask' }); }
   };
   const restart = () => { setI(0); setScore(0); setPhase({ kind: 'ask' }); };
+
+  if (!ready) {
+    const points = missed.slice(0, 3).map((k) => {
+      const it = card.items[k];
+      if (!tf) {
+        const [x, y] = it.text.split(' | ');
+        return { text: `${t.cameFirst} ${it.answer ? x : y}`, note: it.note };
+      }
+      return { text: it.text, verdict: it.answer ? t.true : t.false, note: it.note };
+    });
+    return <SecondChance points={points} onReady={() => setReady(true)} />;
+  }
 
   if (phase.kind === 'done') {
     const perfect = score === card.items.length;

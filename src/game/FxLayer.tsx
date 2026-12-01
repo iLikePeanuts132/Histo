@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { flameTier, useGame } from './store';
 import { Burst } from './Burst';
-import { Flame } from './icons';
+import { Check, Flame } from './icons';
 import { BadgeSeal } from './Badge';
 import { sfx } from './sound';
 import { useT } from '../i18n';
@@ -30,6 +30,7 @@ export function FxLayer() {
 
   useEffect(() => { if (comboShow) sfx.combo(comboShow.n); }, [comboShow]);
   useEffect(() => { if (badge) sfx.badge(); }, [badge]);
+  useEffect(() => { if (toast?.kind === 'goal') sfx.badge(); }, [toast]);
 
   const n = comboShow?.n ?? 0;
 
@@ -86,7 +87,22 @@ export function FxLayer() {
             </motion.span>
             <span className="toast-text">
               <b>{t.streakDays(toast.n)}</b>
-              <span>{toast.n === 1 ? t.streakStart : t.streakKeep}</span>
+              <span>{toast.saved ? t.streakSaved : toast.earned ? t.freezeEarned : toast.n === 1 ? t.streakStart : t.streakKeep}</span>
+            </span>
+          </motion.div>
+        )}
+        {/* daily goal: stamped in with a burst */}
+        {toast?.kind === 'goal' && (
+          <motion.div key="goal" className="toast toast-goal" initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 30, opacity: 0 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 30 }}>
+            <motion.span className="toast-check burst-anchor" initial={{ scale: 0.3, rotate: -20 }} animate={{ scale: [0.3, 1.4, 1], rotate: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}>
+              <Check />
+              <Burst big />
+            </motion.span>
+            <span className="toast-text">
+              <b>{t.goalToast(toast.n)}</b>
+              <span>{t.goalToastText}</span>
             </span>
           </motion.div>
         )}

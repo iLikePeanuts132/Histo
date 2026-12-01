@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { CardData } from '../content/types';
+import type { CardData, EraId } from '../content/types';
 import { eras } from '../content/eras';
 import { CardView } from './CardView';
 import { RecapCard } from '../cards/RecapCard';
+import { EraIntro } from '../cards/EraIntro';
 import { useT } from '../i18n';
 import { useGame } from '../game/store';
 import { CardInstanceCtx } from '../game/cardGame';
@@ -13,11 +14,17 @@ const RECAP_MS = typeof location !== 'undefined' && location.search.includes('re
 
 type Item =
   | { kind: 'card'; key: string; id: string; repeat: boolean }
-  | { kind: 'recap'; key: string };
+  | { kind: 'recap'; key: string }
+  | { kind: 'intro'; key: string; era: EraId };
 
 /** Initial order: the base deck, with cards due for review slotted in near the start. */
 function initialOrder(cards: CardData[]): Item[] {
-  const items: Item[] = cards.map((c) => ({ kind: 'card', key: c.id, id: c.id, repeat: false }));
+  const chrono = useGame.getState().feedMode === 'chronological';
+  const items: Item[] = cards.flatMap((c, i): Item[] => {
+    const card: Item = { kind: 'card', key: c.id, id: c.id, repeat: false };
+    // chronological: each era opens with its title card
+    return chrono && cards[i - 1]?.era !== c.era ? [{ kind: 'intro', key: `intro-${c.era}`, era: c.era }, card] : [card];
+  });
   const review = useGame.getState().review;
   const due = Object.entries(review).filter(([, at]) => at <= Date.now()).map(([id]) => id);
   due.forEach((id, n) => {
@@ -57,7 +64,7 @@ export function Feed({ cards }: { cards: CardData[] }) {
 
   // Safari bars + page background take the paper colour of the card on screen; effects follow its era.
   useEffect(() => {
-    const era = activeCard?.era ?? useGame.getState().activeEra;
+    const era = activeCard?.era ?? (activeItem?.kind === 'intro' ? activeItem.era : useGame.getState().activeEra);
     const colour = eras[era]?.paper ?? '#e9dcc0';
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colour);
     document.documentElement.style.backgroundColor = colour;
@@ -141,6 +148,14 @@ export function Feed({ cards }: { cards: CardData[] }) {
     <main className="feed" ref={ref}>
       {items.map((it, i) => {
         const near = Math.abs(i - active) <= KEEP;
+        if (it.kind === 'intro') {
+          return (
+            <section key={it.key} className={`slot theme-${it.era}`} data-index={i} data-active={i === active || undefined}
+              aria-roledescription="card" aria-label={t.cardOf(i + 1, items.length)}>
+              {near && <EraIntro era={it.era} active={i === active} />}
+            </section>
+          );
+        }
         if (it.kind === 'recap') {
           const prev = items[i - 1];
           const era = prev?.kind === 'card' ? byId[prev.id]?.era : 'today';

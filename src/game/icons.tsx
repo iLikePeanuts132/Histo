@@ -58,3 +58,20 @@ export function Close() {
     </svg>
   );
 }
+
+/** Streak freeze: an ice crystal. */
+export function Freeze({ on = true }: { on?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`ico freeze ${on ? '' : 'is-off'}`} aria-hidden="true">
+      <path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.3 3.9 12 6.4l2.7-2.5M9.3 20.1 12 17.6l2.7 2.5" />
+    </svg>
+  );
+}
+
+export function Check() {
+  return (
+    <svg viewBox="0 0 24 24" className="ico check" aria-hidden="true">
+      <path d="M3.5 12.8 9.2 18.4 20.6 5.8" />
+    </svg>
+  );
+}

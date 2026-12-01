@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useDragControls } from 'framer-motion';
 import type { CardData } from '../content/types';
 import { eras } from '../content/eras';
-import { eraProgress, flameTier, useGame } from './store';
+import { eraProgress, flameTier, todayKey, useGame } from './store';
 import { BadgeSeal, eraOrder } from './Badge';
-import { Bookmark, Close, Flame } from './icons';
+import { Bookmark, Close, Flame, Freeze } from './icons';
 import { sfx } from './sound';
 import { allCards } from '../content/deck';
 import { useLang, useT, locale } from '../i18n';
@@ -28,6 +28,7 @@ function Progress() {
   const { lang } = useLang();
   const nf = (n: number) => n.toLocaleString(locale(lang));
   const earned = eraOrder.filter((e) => g.badges[e]).length;
+  const todayCount = g.day.d === todayKey() ? Object.keys(g.day.ids).length : 0;
   return (
     <div className="sheet-body">
       <div className="stat-row">
@@ -37,6 +38,21 @@ function Progress() {
           <span className="stat-k">{t.streak}</span>
         </div>
         <div className="stat"><span className="stat-v">×{g.bestCombo}</span><span className="stat-k">{t.bestCombo}</span></div>
+      </div>
+      <p className="sheet-label">{t.today}</p>
+      <div className="goal">
+        <div className="goal-head">
+          <b>{todayCount >= g.dailyGoal ? t.goalDone : t.cardsToday(Math.min(todayCount, g.dailyGoal), g.dailyGoal)}</b>
+          <span>{todayCount}/{g.dailyGoal}</span>
+        </div>
+        <div className="goal-bar" aria-hidden="true">
+          <motion.span className="goal-fill" initial={{ scaleX: 0 }} animate={{ scaleX: Math.min(1, todayCount / g.dailyGoal) }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 }} />
+        </div>
+        <div className="goal-freeze">
+          <Freeze on={g.freezes > 0} />
+          <span><b>{t.freeze}</b><small>{t.freezeHint(g.freezes > 0)}</small></span>
+        </div>
       </div>
       <p className="sheet-label">{t.eras} · {earned}/{eraOrder.length} {t.badges}</p>
       <ul className="era-list">
@@ -99,6 +115,8 @@ function Settings() {
   const feedMode = useGame((s) => s.feedMode);
   const setFeedMode = useGame((s) => s.setFeedMode);
   const reshuffle = useGame((s) => s.reshuffle);
+  const goal = useGame((s) => s.dailyGoal);
+  const setGoal = useGame((s) => s.setDailyGoal);
   const open = useGame((s) => s.openSheet);
   const { lang, setLang } = useLang();
   const t = useT();
@@ -117,6 +135,14 @@ function Settings() {
         <span className="seg">
           <button aria-pressed={lang === 'en'} data-on={lang === 'en' || undefined} onClick={() => setLang('en')}>English</button>
           <button aria-pressed={lang === 'pl'} data-on={lang === 'pl' || undefined} onClick={() => setLang('pl')}>Polski</button>
+        </span>
+      </div>
+      <div className="setting">
+        <span><b>{t.dailyGoal}</b><small>{t.dailyGoalHint}</small></span>
+        <span className="seg">
+          {[5, 10, 20].map((n) => (
+            <button key={n} aria-pressed={goal === n} data-on={goal === n || undefined} onClick={() => setGoal(n)}>{n}</button>
+          ))}
         </span>
       </div>
       <div className="setting">

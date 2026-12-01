@@ -30,16 +30,20 @@ interface Saved {
   badges: Partial<Record<EraId, number>>;
   bestCombo: number;
   review: Record<string, number>;       // got it wrong: id -> when it is due again
+  missed: Record<string, number[]>;     // swipe cards: which statements were wrong, for the second chance
   sound: boolean;
   feedMode: FeedMode;                   // shuffled (default) or chronological
   order: string[];                      // the persisted shuffled order (card ids)
   lastCard: string | null;              // where the reader was, for "continue"
+  dailyGoal: number;                    // cards a day
+  day: { d: string; ids: Flags; done: boolean }; // today's cards, and whether the goal was celebrated
+  freezes: number;                      // streak freezes held (0 or 1): earned every 7 days of streak
 }
 
 export type FeedMode = 'shuffled' | 'chronological';
 
 export interface Pop { id: number; text: string; x: number; y: number; kind: 'xp' | 'big' }
-export type Toast = { kind: 'streak'; n: number } | { kind: 'review' } | null;
+export type Toast = { kind: 'streak'; n: number; saved?: boolean; earned?: boolean } | { kind: 'goal'; n: number } | { kind: 'review' } | null;
 
 interface Session {
   sessionXp: number;
@@ -63,11 +67,12 @@ interface Session {
 
 interface Actions {
   view: (card: CardData, golden: boolean) => void;
-  answer: (card: CardData, instance: string, correct: boolean, at?: Pt, golden?: boolean, amount?: number) => void;
+  answer: (card: CardData, instance: string, correct: boolean, at?: Pt, golden?: boolean, amount?: number, item?: number) => void;
   reward: (key: string, amount: number, at?: Pt, golden?: boolean, quiet?: boolean) => void;
   toggleLike: (id: string) => boolean;
   toggleSave: (id: string) => boolean;
   setSound: (on: boolean) => void;
+  setDailyGoal: (n: number) => void;
   openSheet: (s: Session['sheet']) => void;
   dismissBadge: () => void;
   clearToast: () => void;
@@ -89,8 +94,9 @@ type State = Saved & Session & Actions;
 const KEY = 'histo.game.v1';
 const blank: Saved = {
   xp: 0, streak: 0, bestStreak: 0, lastDay: null, seen: {}, paid: {}, likes: {}, saved: {},
-  badges: {}, bestCombo: 0, review: {}, sound: false,
+  badges: {}, bestCombo: 0, review: {}, missed: {}, sound: false,
   feedMode: 'shuffled', order: [], lastCard: null,
+  dailyGoal: 5, day: { d: '', ids: {}, done: false }, freezes: 0,
 };
 function load(): Saved {
   try {
@@ -102,14 +108,17 @@ function load(): Saved {
 }
 const savedKeys = Object.keys(blank) as (keyof Saved)[];
 
+export const todayKey = () => today();
 const today = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
-const yesterday = () => {
-  const d = new Date(Date.now() - 864e5);
+const daysAgo = (n: number) => {
+  const d = new Date();
+  d.setDate(d.getDate() - n);  // calendar days, safe across DST changes
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
+export const FREEZE_EVERY = 7;
 
 function rollGolden(): Flags {
   const g: Flags = {};
@@ -173,9 +182,20 @@ export const useGame = create<State>()((set, get) => {
       // daily streak
       const d = today();
       if (s.lastDay !== d) {
-        const n = s.lastDay === yesterday() ? s.streak + 1 : 1;
-        set({ streak: n, bestStreak: Math.max(n, s.bestStreak), lastDay: d, toast: { kind: 'streak', n } });
+        // missed exactly one day with a freeze in hand: the freeze is spent and the streak lives
+        const saved = s.lastDay === daysAgo(2) && s.freezes > 0 && s.streak > 0;
+        const n = s.lastDay === daysAgo(1) || saved ? s.streak + 1 : 1;
+        let freezes = saved ? s.freezes - 1 : s.freezes;
+        const earned = n % FREEZE_EVERY === 0 && freezes < 1;
+        if (earned) freezes = 1;
+        set({ streak: n, bestStreak: Math.max(n, s.bestStreak), lastDay: d, freezes, toast: { kind: 'streak', n, saved, earned } });
       }
+      // daily goal: distinct cards today
+      const day = s.day.d === d ? s.day : { d, ids: {}, done: false };
+      const ids = day.ids[card.id] ? day.ids : { ...day.ids, [card.id]: 1 as const };
+      // celebrated on the first non-sober card at or past the goal
+      const hit = !day.done && Object.keys(ids).length >= s.dailyGoal && !card.sober;
+      if (ids !== s.day.ids || hit) set({ day: { d, ids, done: day.done || hit }, ...(hit ? { toast: { kind: 'goal', n: s.dailyGoal } } : {}) });
       if (!s.sessionSeen.includes(card.id)) set({ sessionSeen: [...get().sessionSeen, card.id] });
       if (s.seen[card.id]) return;
       const seen = { ...s.seen, [card.id]: 1 as const };
@@ -190,8 +210,15 @@ export const useGame = create<State>()((set, get) => {
       }
     },
 
-    answer(card, instance, correct, at, golden, amount) {
+    answer(card, instance, correct, at, golden, amount, item) {
       const s = get();
+      if (item !== undefined) {
+        const had = s.missed[card.id] ?? [];
+        const now = correct ? had.filter((k) => k !== item) : had.includes(item) ? had : [...had, item];
+        const missed = { ...s.missed };
+        if (now.length) missed[card.id] = now; else delete missed[card.id];
+        set({ missed });
+      }
       if (correct) {
         const combo = s.combo + 1;
         const base = (amount ?? XP.correct) * comboMult(combo);
@@ -235,6 +262,7 @@ export const useGame = create<State>()((set, get) => {
       return on;
     },
     setSound: (sound) => set({ sound }),
+    setDailyGoal: (dailyGoal) => set((s) => ({ dailyGoal, day: { ...s.day, done: Object.keys(s.day.ids).length >= dailyGoal } })),
     openSheet: (sheet) => set({ sheet }),
     dismissBadge: () => set({ badgeReveal: null }),
     clearToast: () => set({ toast: null }),
@@ -246,8 +274,8 @@ export const useGame = create<State>()((set, get) => {
     setActiveEra: (activeEra) => set({ activeEra }),
     jump: (jumpTo) => set({ jumpTo, sheet: null }),
     reset() {
-      const { sound, feedMode, order } = get();
-      set({ ...blank, sound, feedMode, order, sessionXp: 0, sessionSeen: [], combo: 0, sessionBestCombo: 0 });
+      const { sound, feedMode, order, dailyGoal } = get();
+      set({ ...blank, sound, feedMode, order, dailyGoal, sessionXp: 0, sessionSeen: [], combo: 0, sessionBestCombo: 0 });
     },
     setFeedMode: (feedMode) => set((s) => ({ feedMode, feedVersion: s.feedVersion + 1, resumeFrom: null })),
     setOrder: (order) => set({ order }),

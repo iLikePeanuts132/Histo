@@ -264,3 +264,10 @@
   .tl-title { font-size: 25px; margin-bottom: var(--sp-2); }
   .tl-steps { margin-top: var(--sp-2); }
 }
+
+/* second chance: the explanation before the question comes back */
+.recall { display: flex; flex-direction: column; gap: var(--sp-3); }
+.recall-point { padding-left: var(--sp-3); border-left: 4px solid var(--accent); }
+.recall-text { font: var(--hw) var(--t-m)/1.1 var(--hf); text-transform: var(--hc); margin-bottom: var(--sp-2); overflow-wrap: break-word; }
+.recall-verdict { color: var(--accent); }
+.recall-go { margin-top: var(--sp-2); }

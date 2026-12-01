@@ -19,7 +19,8 @@ export function useCardGame(card: CardData) {
   return {
     ...inst,
     answer(correct: boolean, el?: Element | null, amount?: number, sub = '') {
-      answer(card, inst.instance + sub, correct, centerOf(el), inst.golden, amount);
+      const item = /^:i(\d+)$/.exec(sub);
+      answer(card, inst.instance + sub, correct, centerOf(el), inst.golden, amount, item ? Number(item[1]) : undefined);
       if (!card.sober) { if (correct) sfx.good(); else sfx.bad(); }
     },
     reward(kind: string, amount: number, el?: Element | null) {
