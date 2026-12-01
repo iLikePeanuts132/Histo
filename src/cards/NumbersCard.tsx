@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useCalm } from '../game/calm';
 import type { NumbersCardData } from '../content/types';
 import { locale, useLang } from '../i18n';
 
 /** Motion pattern 3 — tick-up: count from 0, slowing down, then the final value slams in. */
 function useTickUp(target: number, run: boolean, ms = 1500) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [v, setV] = useState(0);
   const [done, setDone] = useState(false);
   useEffect(() => {

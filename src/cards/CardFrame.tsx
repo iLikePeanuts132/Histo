@@ -2,7 +2,7 @@ import { lazy, Suspense, useRef, useState, type ReactNode } from 'react';
 import type { CardData, ContextPage } from '../content/types';
 import { useWide } from '../lib/useWide';
 import { useLang, useT } from '../i18n';
-import { Hud } from '../game/Hud';
+import { Hud, SettingsButton } from '../game/Hud';
 import { CardActions, useDoubleTapLike } from '../game/Actions';
 import { useCardGame } from '../game/cardGame';
 import { sfx } from '../game/sound';
@@ -111,6 +111,7 @@ export function CardFrame({ card, index, total, active, children }: Props) {
         </span>
         <span className="top-right">
           <LangSwitch />
+          <SettingsButton />
           {wide && (
             <span className="counter">
               {String(index + 1).padStart(2, '0')}/{String(total).padStart(2, '0')}

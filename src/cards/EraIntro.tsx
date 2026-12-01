@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import type { EraId } from '../content/types';
 import { eras } from '../content/eras';
 import { eraIntros } from '../content/intros';
-import { Hud } from '../game/Hud';
+import { Hud, SettingsButton } from '../game/Hud';
 import { useLang, useT } from '../i18n';
 
 const ORDER = Object.keys(eras) as EraId[];
@@ -18,7 +18,7 @@ export function EraIntro({ era, active }: { era: EraId; active: boolean }) {
       <div className="texture" aria-hidden="true" />
       <header className="card-top">
         <span className="kicker">{t.chapter} {String(n).padStart(2, '0')} / {ORDER.length}</span>
-        <span className="top-right"><Hud /></span>
+        <span className="top-right"><SettingsButton /><Hud /></span>
       </header>
       <div className="pager">
         <section className="page page-main intro-page">

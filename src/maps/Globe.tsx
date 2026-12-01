@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useCalm } from '../game/calm';
 import { geoGraticule10, geoOrthographic, geoPath, type GeoPermissibleObjects } from 'd3-geo';
 import { feature, mesh } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
@@ -34,7 +34,7 @@ const EUROPE_ZOOM = 3.2;
  * Motion pattern 2 (redraw): the world turns, then the marker stamps down.
  */
 export default function Globe({ place, active }: { place: Place; active: boolean }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const t = useT();
   const [world, setWorld] = useState<Awaited<ReturnType<typeof loadWorld>> | null>(null);
   const zoomTo = inEurope(place.at) ? EUROPE_ZOOM : 1;

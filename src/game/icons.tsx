@@ -75,3 +75,17 @@ export function Check() {
     </svg>
   );
 }
+
+/** Settings: a cog with eight square teeth, stamped like the other icons. */
+export function Gear() {
+  const teeth = Array.from({ length: 8 }, (_, i) => i * 45);
+  return (
+    <svg viewBox="0 0 24 24" className="ico gear" aria-hidden="true">
+      {teeth.map((a) => (
+        <path key={a} d="M10.6 2.6h2.8v3.2h-2.8Z" transform={`rotate(${a} 12 12)`} className="gear-tooth" />
+      ))}
+      <circle cx="12" cy="12" r="6.6" />
+      <circle cx="12" cy="12" r="2.4" />
+    </svg>
+  );
+}

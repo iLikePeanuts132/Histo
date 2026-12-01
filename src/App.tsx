@@ -42,9 +42,14 @@ function LocalizedApp() {
 }
 
 export function App() {
+  const calm = useGame((s) => s.calm);
+  // CSS reads this for the print-in, sheen and press animations
+  useEffect(() => {
+    if (calm) document.documentElement.dataset.calm = ''; else delete document.documentElement.dataset.calm;
+  }, [calm]);
   return (
     <LangProvider>
-      <MotionConfig reducedMotion="user">
+      <MotionConfig reducedMotion={calm ? 'always' : 'user'}>
         <LocalizedApp />
       </MotionConfig>
     </LangProvider>

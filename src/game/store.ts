@@ -38,6 +38,7 @@ interface Saved {
   dailyGoal: number;                    // cards a day
   day: { d: string; ids: Flags; done: boolean }; // today's cards, and whether the goal was celebrated
   freezes: number;                      // streak freezes held (0 or 1): earned every 7 days of streak
+  calm: boolean;                        // calm mode: no bursts, pops, stamps or print-in motion
 }
 
 export type FeedMode = 'shuffled' | 'chronological';
@@ -72,6 +73,9 @@ interface Actions {
   toggleLike: (id: string) => boolean;
   toggleSave: (id: string) => boolean;
   setSound: (on: boolean) => void;
+  setCalm: (on: boolean) => void;
+  exportData: () => string;
+  importData: (json: string) => boolean;
   setDailyGoal: (n: number) => void;
   openSheet: (s: Session['sheet']) => void;
   dismissBadge: () => void;
@@ -96,7 +100,7 @@ const blank: Saved = {
   xp: 0, streak: 0, bestStreak: 0, lastDay: null, seen: {}, paid: {}, likes: {}, saved: {},
   badges: {}, bestCombo: 0, review: {}, missed: {}, sound: false,
   feedMode: 'shuffled', order: [], lastCard: null,
-  dailyGoal: 5, day: { d: '', ids: {}, done: false }, freezes: 0,
+  dailyGoal: 5, day: { d: '', ids: {}, done: false }, freezes: 0, calm: false,
 };
 function load(): Saved {
   try {
@@ -107,6 +111,26 @@ function load(): Saved {
   }
 }
 const savedKeys = Object.keys(blank) as (keyof Saved)[];
+
+/** Read a backup file. Unknown keys are dropped; each kept key must have the same type as the default. */
+function parseBackup(json: string): Saved | null {
+  try {
+    const f = JSON.parse(json);
+    const d = f && f.app === 'histo' && f.data && typeof f.data === 'object' ? f.data : null;
+    if (!d || typeof d.xp !== 'number') return null;
+    const out = { ...blank } as Record<string, unknown>;
+    for (const k of savedKeys) {
+      const v = d[k], def = blank[k];
+      if (v === undefined) continue;
+      const kind = (x: unknown) => (x === null ? 'null' : Array.isArray(x) ? 'array' : typeof x);
+      if (kind(v) === kind(def) || (def === null && typeof v === 'string')) out[k] = v;
+    }
+    if (out.feedMode !== 'shuffled' && out.feedMode !== 'chronological') out.feedMode = 'shuffled';
+    return out as unknown as Saved;
+  } catch {
+    return null;
+  }
+}
 
 export const todayKey = () => today();
 const today = () => {
@@ -153,7 +177,7 @@ export const useGame = create<State>()((set, get) => {
     if (s.paid[key]) return 0;
     const amount = Math.round(base * (golden ? GOLDEN_MULT : 1));
     set({ xp: s.xp + amount, sessionXp: s.sessionXp + amount, paid: { ...s.paid, [key]: 1 } });
-    if (!quiet) pop(`+${amount}`, at, golden || amount >= 30 ? 'big' : 'xp');
+    if (!quiet && !s.calm) pop(`+${amount}`, at, golden || amount >= 30 ? 'big' : 'xp');
     return amount;
   };
 
@@ -226,8 +250,8 @@ export const useGame = create<State>()((set, get) => {
           combo,
           sessionBestCombo: Math.max(combo, s.sessionBestCombo),
           bestCombo: Math.max(combo, s.bestCombo),
-          comboShow: combo >= 2 && !card.sober ? { n: combo, key: Date.now() } : s.comboShow,
-          flash: combo >= 5 && !card.sober ? s.flash + 1 : s.flash,
+          comboShow: combo >= 2 && !card.sober && !s.calm ? { n: combo, key: Date.now() } : s.comboShow,
+          flash: combo >= 5 && !card.sober && !s.calm ? s.flash + 1 : s.flash,
         });
         pay(`${instance}:ok`, base, at, golden, card.sober);
         if (s.review[card.id]) {
@@ -262,6 +286,21 @@ export const useGame = create<State>()((set, get) => {
       return on;
     },
     setSound: (sound) => set({ sound }),
+    setCalm: (calm) => set({ calm }),
+    exportData() {
+      const st = get();
+      const data: Partial<Saved> = {};
+      for (const k of savedKeys) (data as Record<string, unknown>)[k] = st[k];
+      return JSON.stringify({ app: 'histo', v: 1, at: new Date().toISOString(), data }, null, 1);
+    },
+    importData(json) {
+      const d = parseBackup(json);
+      if (!d) return false;
+      const ids = allCards.map((c) => c.id);
+      const order = d.order.length ? reconcileOrder(d.order, ids) : get().order;
+      set((s) => ({ ...d, order, sessionXp: 0, sessionSeen: [], combo: 0, sessionBestCombo: 0, resumeFrom: null, feedVersion: s.feedVersion + 1 }));
+      return true;
+    },
     setDailyGoal: (dailyGoal) => set((s) => ({ dailyGoal, day: { ...s.day, done: Object.keys(s.day.ids).length >= dailyGoal } })),
     openSheet: (sheet) => set({ sheet }),
     dismissBadge: () => set({ badgeReveal: null }),
@@ -274,8 +313,8 @@ export const useGame = create<State>()((set, get) => {
     setActiveEra: (activeEra) => set({ activeEra }),
     jump: (jumpTo) => set({ jumpTo, sheet: null }),
     reset() {
-      const { sound, feedMode, order, dailyGoal } = get();
-      set({ ...blank, sound, feedMode, order, dailyGoal, sessionXp: 0, sessionSeen: [], combo: 0, sessionBestCombo: 0 });
+      const { sound, feedMode, order, dailyGoal, calm } = get();
+      set({ ...blank, sound, feedMode, order, dailyGoal, calm, sessionXp: 0, sessionSeen: [], combo: 0, sessionBestCombo: 0 });
     },
     setFeedMode: (feedMode) => set((s) => ({ feedMode, feedVersion: s.feedVersion + 1, resumeFrom: null })),
     setOrder: (order) => set({ order }),
