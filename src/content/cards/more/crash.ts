@@ -628,10 +628,10 @@ export const crashMore: Bi[] = [
     pl: {
       kicker: 'Pustynia Atakama · Chile',
       unit: 'dni pod ziemią',
-      headline: '33 górników uwięzionych 700 metrów pod ziemią. Wyszli wszyscy',
+      headline: '33 górników uwięzionych 700 m pod ziemią. Wyszli wszyscy',
       lines: [
-        '5 sierpnia 2010 roku obryw skał zamknął kopalnię San José. Przez 17 dni nikt nie wiedział, czy ktoś przeżył, aż sonda wiertnicza wróciła na powierzchnię z kartką: cała trzydziestka trójka jest bezpieczna w schronie.',
-        'Jedzenie opuszczano wąskimi otworami. 13 października kapsuła wyciągnęła ich po kolei na górę, a świat oglądał to na żywo.',
+        '5 sierpnia 2010 roku obryw skał zamknął kopalnię San José. Przez 17 dni nie było wiadomo, czy ktoś żyje, aż sonda wróciła na górę z kartką: wszyscy 33 są cali w schronie.',
+        'Jedzenie opuszczano wąskimi odwiertami. 13 października kapsuła wyciągnęła ich po kolei, a świat oglądał to na żywo.',
       ],
       date: '5 sierpnia – 13 października 2010',
       where: { name: 'Kopalnia San José, Copiapó' },

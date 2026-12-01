@@ -112,7 +112,7 @@ export const ninetiesMore: Bi[] = [
       value: 1425, unit: 'days',
       headline: 'The siege of Sarajevo, the longest of a capital in modern war',
       lines: [
-        'Bosnian Serb forces surrounded the city from the hills and shelled and sniped at it from April 1992 to February 1996.',
+        'Bosnian Serb forces surrounded the city and shelled and sniped at it from the hills for almost four years.',
         'People crossed “Sniper Alley” at a run to fetch water. Nearly 14,000 people were killed, more than 5,000 of them civilians.',
       ],
       date: 'April 1992 – February 1996',
@@ -130,7 +130,7 @@ export const ninetiesMore: Bi[] = [
       unit: 'dni',
       headline: 'Oblężenie Sarajewa, najdłuższe oblężenie stolicy we współczesnej wojnie',
       lines: [
-        'Siły Serbów bośniackich otoczyły miasto ze wzgórz i od kwietnia 1992 do lutego 1996 roku ostrzeliwały je z dział i karabinów snajperskich.',
+        'Siły Serbów bośniackich otoczyły miasto i przez prawie cztery lata ostrzeliwały je ze wzgórz z dział i karabinów snajperskich.',
         'Po wodę przebiegano przez „aleję snajperów”. Zginęło prawie 14 tysięcy ludzi, w tym ponad 5 tysięcy cywilów.',
       ],
       date: 'kwiecień 1992 – luty 1996',

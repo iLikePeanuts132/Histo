@@ -97,6 +97,7 @@ export function CardFrame({ card, index, total, active, children }: Props) {
 
   return (
     <article
+      data-card={card.id}
       data-sober={card.sober || undefined}
       className={`card card-${card.type} ${wide ? 'is-wide' : ''} ${game.golden ? 'is-golden' : ''}`}
       onPointerUp={dbl.onPointerUp}

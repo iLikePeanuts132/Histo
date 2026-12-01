@@ -18,7 +18,7 @@ export const wwi: CardData[] = [
       {
         label: 'What happened',
         paras: [
-          'Austria-Hungary had annexed Bosnia in 1908. Young Bosnian nationalists wanted it free of Vienna and joined with Serbia, and six of them lined the Archduke’s route, armed with help from a Serbian secret society, the Black Hand.',
+          'Austria-Hungary had annexed Bosnia in 1908. Young Bosnian nationalists wanted it free of Vienna and joined to Serbia. Six of them, armed with help from a Serbian secret society, the Black Hand, lined the Archduke’s route.',
           'The first bomb bounced off his car and wounded people in the one behind. After a reception at the town hall, he decided to visit them in hospital. Nobody told his driver about the new route.',
           'The car turned into the wrong street and stopped. Princip fired twice, killing Franz Ferdinand and his wife Sophie.',
         ],

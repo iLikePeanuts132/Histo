@@ -111,6 +111,12 @@
 .more-btn:active { transform: scale(0.94); }
 .date { font: 500 var(--t-s)/1 var(--f-mono); letter-spacing: 0.04em; margin-bottom: var(--sp-3); }
 .headline { font: var(--hw) var(--t-xl)/0.95 var(--hf); text-transform: var(--hc); letter-spacing: -0.01em; margin-bottom: var(--sp-4); }
+/* long headlines: the same face, a step or three down the era's scale (the span carries the size,
+   so every era's own clamp() stays the starting point) */
+.headline > .hl { display: block; }
+.headline.hl-m > .hl { font-size: 0.88em; }
+.headline.hl-l > .hl { font-size: 0.78em; }
+.headline.hl-xl > .hl { font-size: 0.7em; }
 .rule { height: 6px; width: 64px; background: var(--accent); margin-bottom: var(--sp-4); transform-origin: left; }
 .line { font: 400 clamp(15px, 2.05dvh, 17px)/1.4 var(--f-text); max-width: 34ch; }
 .line + .line { margin-top: var(--sp-3); }

@@ -723,7 +723,7 @@ export const interwarMore: Bi[] = [
       headline: 'Włochy napadają na Etiopię, a Liga Narodów odwraca wzrok',
       lines: [
         'Armia Mussoliniego zaatakowała 3 października 1935 roku, używając przeciw etiopskim wojskom lotnictwa i gazów bojowych. Addis Abeba padła w maju 1936 roku.',
-        'Liga Narodów nałożyła sankcje, ale bez ropy. Cesarz Hajle Syllasje osobiście pojechał do Genewy prosić o pomoc. Sankcje zniesiono po kilku tygodniach.',
+        'Liga Narodów nałożyła sankcje, ale nie na ropę. Cesarz Hajle Syllasje osobiście prosił w Genewie o pomoc. Po kilku tygodniach sankcje zniesiono.',
       ],
       date: '3 października 1935 – 5 maja 1936',
       where: { name: 'Addis Abeba' },

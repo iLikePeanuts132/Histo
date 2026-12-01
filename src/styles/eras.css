@@ -184,6 +184,9 @@
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 .theme-noughties :is(.headline, .claim) + * { margin-top: var(--sp-4); }
+.theme-noughties .headline > .hl { display: inline; font-size: inherit; }
+.theme-noughties .headline.hl-m { font-size: clamp(27px, 4.3dvh, 36px); }
+.theme-noughties .headline:is(.hl-l, .hl-xl) { font-size: clamp(24px, 3.8dvh, 32px); }
 .theme-noughties .date { display: inline-block; align-self: flex-start; background: var(--accent); color: #fff; padding: 5px 8px; }
 .theme-noughties .rule { display: none; }
 .theme-noughties .art { overflow: hidden; }

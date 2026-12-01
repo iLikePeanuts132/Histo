@@ -37,7 +37,7 @@ export const eraIntros: Record<EraId, Record<Lang, string>> = {
   },
   noughties: {
     en: 'Four hijacked planes on 11 September 2001 open years of war, terror alerts and rolling news.',
-    pl: 'Cztery porwane samoloty 11 września 2001 roku otwierają lata wojen, alarmów terrorystycznych i wiadomości nadawanych bez przerwy.',
+    pl: 'Cztery porwane samoloty 11 września 2001 roku otwierają lata wojen, alarmów terrorystycznych i wiadomości non stop.',
   },
   crash: {
     en: 'An American housing bubble bursts, Lehman Brothers falls, and much of the world gets the bill.',

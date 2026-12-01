@@ -22,9 +22,9 @@ export const pl: Translations = {
       {
         label: 'Co się stało',
         paras: [
-          'Austro-Węgry zaanektowały Bośnię w 1908 roku. Młodzi bośniaccy nacjonaliści chcieli wyrwać ją spod władzy Wiednia i połączyć z Serbią. Sześciu z nich, uzbrojonych przy pomocy serbskiej tajnej organizacji Czarna Ręka, czekało na trasie przejazdu arcyksięcia.',
-          'Pierwsza bomba odbiła się od jego samochodu i raniła ludzi w aucie jadącym z tyłu. Po przyjęciu w ratuszu arcyksiążę postanowił odwiedzić rannych w szpitalu. Kierowcy nikt nie powiedział o zmianie trasy.',
-          'Samochód skręcił w niewłaściwą ulicę i stanął. Princip strzelił dwa razy. Zginęli Franciszek Ferdynand i jego żona Zofia.',
+          'Austro-Węgry zaanektowały Bośnię w 1908 roku. Młodzi bośniaccy nacjonaliści chcieli ją oderwać od Wiednia i połączyć z Serbią. Sześciu z nich, uzbrojonych z pomocą serbskiej tajnej organizacji Czarna Ręka, czekało na trasie arcyksięcia.',
+          'Pierwsza bomba odbiła się od auta arcyksięcia i raniła ludzi w samochodzie z tyłu. Po przyjęciu w ratuszu postanowił odwiedzić rannych w szpitalu. Kierowcy nikt nie powiedział o nowej trasie.',
+          'Auto skręciło w złą ulicę i stanęło. Princip strzelił dwa razy: zginęli Franciszek Ferdynand i jego żona Zofia.',
         ],
       },
       {
@@ -173,8 +173,8 @@ export const pl: Translations = {
         label: 'Siedem tygodni',
         paras: [
           '27 lutego 1933 roku spłonął gmach Reichstagu. Następnego dnia dekret zawiesił podstawowe swobody obywatelskie i ruszyły aresztowania komunistów.',
-          'W marcowych wyborach, w atmosferze zastraszania, naziści i tak zdobyli tylko 43,9%.',
-          '23 marca Reichstag przyjął ustawę o pełnomocnictwach 444 głosami przeciw 94. Przeciw byli tylko socjaldemokraci. Komunistyczni posłowie siedzieli już w aresztach albo się ukrywali.',
+          'W marcowych wyborach, w klimacie zastraszania, naziści i tak mieli tylko 43,9%.',
+          '23 marca Reichstag uchwalił ustawę o pełnomocnictwach 444 głosami do 94. Przeciw byli tylko socjaldemokraci; komunistyczni posłowie siedzieli już w aresztach albo się ukrywali.',
         ],
         facts: [
           { k: 'Lipiec 1932', v: '37,3%' },
@@ -273,7 +273,7 @@ export const pl: Translations = {
     unit: 'mln ton',
     headline: 'Tyle przywiózł do Berlina Zachodniego most powietrzny',
     lines: [
-      'W czerwcu 1948 roku Sowieci odcięli wszystkie drogi, tory i kanały prowadzące do Berlina Zachodniego. Żywności starczyłoby na jakieś pięć tygodni.',
+      'W czerwcu 1948 roku Sowieci odcięli Berlin Zachodni od wszystkich dróg, torów i kanałów. Żywności starczało na jakieś pięć tygodni.',
       'Amerykanie i Brytyjczycy zaczęli więc dowozić wszystko samolotami: mąkę, mleko w proszku, leki, a przede wszystkim węgiel.',
     ],
     date: 'czerwiec 1948 – wrzesień 1949',

@@ -137,7 +137,7 @@ export const todayMore: Bi[] = [
       kicker: 'Majdan · Kijów',
       headline: 'Rewolucja Godności: Ukraina wybiera Europę',
       lines: [
-        'W listopadzie 2013 roku prezydent Wiktor Janukowycz pod naciskiem Moskwy wycofał się z umowy z UE. Na kijowski plac Niepodległości wyszli studenci, a za nimi setki tysięcy ludzi.',
+        'W listopadzie 2013 roku prezydent Wiktor Janukowycz pod presją Moskwy wstrzymał umowę z UE. Na kijowski Majdan wyszli studenci, a za nimi setki tysięcy ludzi.',
         'W lutym 2014 roku milicja i snajperzy zabili około stu protestujących. Kilka dni później Janukowycz uciekł do Rosji.',
       ],
       date: 'listopad 2013 – luty 2014',
@@ -215,7 +215,7 @@ export const todayMore: Bi[] = [
       headline: 'Tyle osób przepłynęło w 2015 roku Morze Śródziemne do Europy',
       lines: [
         'Większość uciekała przed wojnami w Syrii, Afganistanie i Iraku. Tysiące utonęły po drodze.',
-        'Angela Merkel otworzyła Niemcy trzema słowami: „Wir schaffen das”, czyli „damy radę”. Kilka rządów w Europie Środkowej, w tym polski od końca 2015 roku, odmówiło przyjmowania uchodźców w ramach unijnych kwot relokacji.',
+        'Angela Merkel otworzyła Niemcy trzema słowami: „Wir schaffen das” („damy radę”). Kilka rządów Europy Środkowej, w tym polski od końca 2015 roku, odmówiło przyjmowania uchodźców z unijnych kwot relokacji.',
       ],
       date: '2015',
       where: { name: 'Lesbos' },
@@ -511,9 +511,9 @@ export const todayMore: Bi[] = [
     pl: {
       kicker: 'Polska',
       unit: 'mln Ukraińców',
-      headline: 'Tyle osób z Ukrainy zarejestrowało się w Polsce do końca 2022 roku, by uzyskać ochronę',
+      headline: 'Zarejestrowani w Polsce, by dostać ochronę, do końca 2022 roku',
       lines: [
-        'W pierwszych tygodniach do Polski dotarły miliony osób, głównie kobiety i dzieci. Wiele znalazło gościnę u rodzin, inne zatrzymały się w punktach recepcyjnych i ośrodkach zbiorowego zakwaterowania.',
+        'W pierwszych tygodniach do Polski dotarły miliony ludzi, głównie kobiet i dzieci. Wielu zamieszkało u polskich rodzin, inni w punktach recepcyjnych i ośrodkach zbiorowych.',
         'Wolontariusze czekali na pociągi na granicy z jedzeniem, kartami SIM i propozycją noclegu.',
       ],
       date: '2022',

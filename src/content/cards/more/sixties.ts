@@ -699,11 +699,11 @@ export const sixtiesMore: Bi[] = [
     en: {
       id: 'sixties-khmer-rouge', type: 'numbers', era: 'sixties', y: 1975.3, sober: true,
       kicker: 'Cambodia',
-      value: 25, unit: '% of Cambodians, roughly',
-      headline: 'About a quarter of Cambodia’s people died under the Khmer Rouge',
+      value: 25, unit: '% of Cambodians',
+      headline: 'Died under the Khmer Rouge, roughly',
       lines: [
-        'On 17 April 1975 the Khmer Rouge took Phnom Penh and emptied it within days. They abolished money, schools and religion and drove the whole population into forced labour on the land.',
-        'Through executions, starvation, overwork and disease, an estimated 1.5 to 2 million people died before Vietnam invaded and drove them out in January 1979.',
+        'On 17 April 1975 the Khmer Rouge took Phnom Penh and emptied it within days. They abolished money, schools and religion and drove everyone into forced labour on the land.',
+        'Executions, starvation, overwork and disease killed an estimated 1.5 to 2 million people before Vietnam drove them out in January 1979.',
       ],
       date: 'April 1975 – January 1979',
       where: { name: 'Phnom Penh', at: [104.92, 11.56] },
@@ -718,11 +718,11 @@ export const sixtiesMore: Bi[] = [
     },
     pl: {
       kicker: 'Kambodża',
-      unit: '% Kambodżan, w przybliżeniu',
-      headline: 'Pod rządami Czerwonych Khmerów zginęła mniej więcej czwarta część mieszkańców Kambodży',
+      unit: '% Kambodżan',
+      headline: 'Mniej więcej tylu zginęło pod rządami Czerwonych Khmerów',
       lines: [
-        '17 kwietnia 1975 roku Czerwoni Khmerzy zajęli Phnom Penh i w kilka dni wysiedlili całe miasto. Znieśli pieniądze, szkoły i religię, a całą ludność zapędzili do przymusowej pracy na roli.',
-        'Od egzekucji, głodu, wyniszczającej pracy i chorób zmarło według szacunków od 1,5 do 2 milionów ludzi, zanim w styczniu 1979 roku wkroczył Wietnam i ich obalił.',
+        '17 kwietnia 1975 roku Czerwoni Khmerzy zajęli Phnom Penh i w kilka dni wysiedlili całe miasto. Znieśli pieniądze, szkoły i religię, a ludzi zapędzili do pracy przymusowej na roli.',
+        'Egzekucje, głód, praca ponad siły i choroby zabiły według szacunków 1,5–2 mln ludzi, zanim w styczniu 1979 roku obalił ich Wietnam.',
       ],
       date: 'kwiecień 1975 – styczeń 1979',
       where: { name: 'Phnom Penh' },

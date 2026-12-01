@@ -666,7 +666,7 @@ export const wwiMore: Bi[] = [
     pl: {
       kicker: 'Kanał Panamski',
       unit: 'km krócej',
-      headline: 'Tyle krótsza stała się droga morska z Nowego Jorku do San Francisco po otwarciu Kanału Panamskiego',
+      headline: 'O tyle skrócił się rejs z Nowego Jorku do San Francisco dzięki Kanałowi Panamskiemu',
       lines: [
         'Wcześniej statki opływały całą Amerykę Południową wokół przylądka Horn: około 22 500 km. Przez Panamę wychodziło około 9500 km.',
         'Kanał otwarto 15 sierpnia 1914 roku, gdy Europa szła na wojnę. Pierwszym oficjalnym statkiem był parowiec towarowy SS Ancon.',

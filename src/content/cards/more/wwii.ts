@@ -354,8 +354,8 @@ export const wwiiMore: Bi[] = [
     },
     pl: {
       kicker: 'Stalingrad · ZSRR',
-      unit: 'tys. niemieckich jeńców',
-      headline: 'Tylu Niemców wzięto do niewoli po kapitulacji okrążonej armii pod Stalingradem',
+      unit: 'tys. jeńców',
+      headline: 'Tylu Niemców wzięto do niewoli pod Stalingradem',
       lines: [
         'Hitler zakazał okrążonej 6. Armii próby przebicia się. Żołnierze cierpieli głód i zimno. Dowódca poddał się 31 stycznia 1943 roku, a ostatnie zgrupowanie dwa dni później.',
         'Do domu wróciło tylko około 5 tysięcy z tych jeńców, niektórzy dopiero w 1955 roku.',
@@ -473,7 +473,7 @@ export const wwiiMore: Bi[] = [
       value: 63, unit: 'days',
       headline: 'How long the Warsaw Uprising held out',
       lines: [
-        'On 1 August 1944 the Home Army rose to free Warsaw before the Red Army arrived. Soviet troops reached the eastern district of Praga in September. The uprising received little help.',
+        'On 1 August 1944 the Home Army rose to free Warsaw before the Red Army got there. Soviet troops reached Praga, on the east bank, in September. Little help came.',
         'About 16,000 insurgents and up to 200,000 civilians were killed. After the surrender, the Germans emptied the city and blew it up block by block.',
       ],
       date: '1 August – 2 October 1944',
@@ -493,8 +493,8 @@ export const wwiiMore: Bi[] = [
       unit: 'dni',
       headline: 'Tyle trwało Powstanie Warszawskie',
       lines: [
-        '1 sierpnia 1944 roku Armia Krajowa chwyciła za broń, żeby wyzwolić Warszawę przed nadejściem Armii Czerwonej. Wojska sowieckie dotarły na Pragę we wrześniu. Pomoc dla powstania była niewielka.',
-        'Zginęło około 16 tysięcy powstańców i nawet 200 tysięcy cywilów. Po kapitulacji Niemcy wysiedlili ludność i wysadzali miasto kwartał po kwartale.',
+        '1 sierpnia 1944 roku AK chwyciła za broń, by wyzwolić Warszawę przed wejściem Armii Czerwonej. We wrześniu Sowieci stanęli na Pradze. Pomocy prawie nie było.',
+        'Zginęło około 16 tysięcy powstańców i do 200 tysięcy cywilów. Po kapitulacji Niemcy wypędzili ludność i wysadzali miasto kwartał po kwartale.',
       ],
       date: '1 sierpnia – 2 października 1944',
       where: { name: 'Warszawa' },

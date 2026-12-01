@@ -660,8 +660,8 @@ export const latecwMore: Bi[] = [
       unit: 'dni',
       headline: 'Wojna o Falklandy',
       lines: [
-        '2 kwietnia 1982 roku argentyńska junta zajęła brytyjskie wyspy, które Argentyna nazywa Malwinami. Liczyła, że patriotyczne zwycięstwo da jej poparcie w kraju.',
-        'Wielka Brytania wysłała flotę około 13 000 km na południe i odbiła wyspy. Argentyna skapitulowała 14 czerwca. Zginęło 649 Argentyńczyków, 255 Brytyjczyków i troje mieszkańców wysp.',
+        '2 kwietnia 1982 roku argentyńska junta zajęła brytyjskie wyspy, które Argentyna nazywa Malwinami, licząc, że zwycięstwo da jej poparcie w kraju.',
+        'Brytyjczycy wysłali flotę około 13 000 km na południe i odbili wyspy. Argentyna skapitulowała 14 czerwca. Zginęło 649 Argentyńczyków, 255 Brytyjczyków i troje wyspiarzy.',
       ],
       date: '2 kwietnia – 14 czerwca 1982',
       where: { name: 'Stanley' },

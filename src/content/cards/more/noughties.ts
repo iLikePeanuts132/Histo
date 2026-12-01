@@ -451,8 +451,8 @@ export const noughtiesMore: Bi[] = [
       kicker: 'Nowy Orlean',
       headline: 'Huragan Katrina przerywa wały Nowego Orleanu',
       lines: [
-        'Sam huragan przeszedł na wschód od miasta. Potem puściły mury przeciwpowodziowe i wały, a pod wodą znalazło się około 80% Nowego Orleanu.',
-        'Tysiące ludzi, którzy nie mogli wyjechać, przez całe dni koczowało na dachach i w hali Superdome. Zginęło ponad 1300 osób.',
+        'Huragan minął miasto od wschodu, ale potem puściły wały i mury przeciwpowodziowe: pod wodą znalazło się około 80% Nowego Orleanu.',
+        'Tysiące ludzi, którzy nie mogli wyjechać, całymi dniami czekały na dachach i w hali Superdome. Zginęło ponad 1300 osób.',
       ],
       date: '29 sierpnia 2005',
       where: { name: 'Nowy Orlean' },
@@ -572,8 +572,8 @@ export const noughtiesMore: Bi[] = [
       unit: 'mln Polaków',
       headline: 'Tylu Polaków mieszkało za granicą w 2007 roku, trzy lata po wejściu do UE',
       lines: [
-        'W 2004 roku Wielka Brytania, Irlandia i Szwecja od razu otworzyły rynki pracy dla nowych członków Unii. Młodzi Polacy wyjeżdżali masowo.',
-        'Według spisu z 2011 roku polski był w Anglii i Walii drugim po angielskim najczęściej wskazywanym językiem głównym. W wielu brytyjskich miastach powstały polskie sklepy.',
+        'W 2004 roku Wielka Brytania, Irlandia i Szwecja od razu otworzyły rynki pracy dla nowych członków UE. Młodzi Polacy wyjeżdżali masowo.',
+        'W spisie z 2011 roku polski był w Anglii i Walii drugim po angielskim najczęstszym językiem głównym. W brytyjskich miastach wyrosły polskie sklepy.',
       ],
       date: '2004–2007',
       where: { name: 'Londyn' },

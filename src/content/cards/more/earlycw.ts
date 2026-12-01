@@ -357,7 +357,7 @@ export const earlycwMore: Bi[] = [
       headline: 'Height of Warsaw’s Palace of Culture and Science, “a gift from the Soviet people”',
       lines: [
         'Stalin “gave” it to Warsaw. Soviet workers built it in three years, in the same style as Moscow’s seven “Stalin sisters”.',
-        'It opened in 1955 and was for decades the tallest building in Poland. Varsovians have been arguing about whether to love it or hate it ever since.',
+        'It opened in 1955 and was Poland’s tallest building for decades. Varsovians still can’t decide whether to love it or hate it.',
       ],
       date: '1952–1955',
       where: { name: 'Warsaw', at: [21.0, 52.23] },
@@ -375,8 +375,8 @@ export const earlycwMore: Bi[] = [
       unit: 'metrów',
       headline: 'Tyle mierzy Pałac Kultury i Nauki, „dar narodu radzieckiego”',
       lines: [
-        'Stalin „podarował” go Warszawie. Sowieccy robotnicy zbudowali go w trzy lata, w stylu siedmiu moskiewskich „sióstr Stalina”.',
-        'Otwarto go w 1955 roku i przez dziesięciolecia był najwyższym budynkiem w Polsce. Warszawiacy do dziś nie mogą się zdecydować, czy go kochać, czy nienawidzić.',
+        'Stalin „podarował” go Warszawie. Sowieccy robotnicy postawili go w trzy lata, w stylu siedmiu moskiewskich „sióstr Stalina”.',
+        'Otwarty w 1955 roku, przez dekady był najwyższym budynkiem w Polsce. Warszawiacy wciąż nie wiedzą, czy go kochać, czy nienawidzić.',
       ],
       date: '1952–1955',
       where: { name: 'Warszawa' },
@@ -722,8 +722,8 @@ export const earlycwMore: Bi[] = [
       kicker: 'Chiny',
       headline: 'Wielki Skok Naprzód i głód, który wywołał',
       lines: [
-        'W 1958 roku Mao postanowił w piętnaście lat prześcignąć Wielką Brytanię w produkcji stali. Chłopów spędzono do olbrzymich komun i kazano im wytapiać metal w przydomowych piecach.',
-        'Urzędnicy raportowali zmyślone plony, a państwo zabierało zboże potrzebne chłopom do przeżycia. Szacunki ofiar głodu z lat 1959–1961 wahają się od około 15 do 55 milionów.',
+        'W 1958 roku Mao postanowił w piętnaście lat prześcignąć Wielką Brytanię w produkcji stali. Chłopów zapędzono do wielkich komun, gdzie wytapiali metal w przydomowych piecach.',
+        'Urzędnicy raportowali zmyślone plony, a państwo zabierało chłopom zboże potrzebne do przeżycia. Liczbę ofiar głodu z lat 1959–1961 szacuje się na 15 do 55 milionów.',
       ],
       date: '1958–1962',
       where: { name: 'Chiny' },

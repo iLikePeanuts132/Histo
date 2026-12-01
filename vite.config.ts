@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { licenses } from './scripts/licenses-plugin.mjs';
@@ -6,6 +6,36 @@ import pkg from './package.json';
 
 // GitHub Pages serves this repo at /Histo/ — must match the repo name exactly.
 const base = '/Histo/';
+
+/**
+ * Starts downloading the reader's deck while the HTML is still being parsed, before React and the
+ * app bundle arrive. The inline script picks the language the same way as initialLang() in
+ * src/i18n/index.tsx and fetches only that file (through the service worker's cache once installed).
+ * src/content/deck.ts picks the promise up from window.__histoDeck. Build only: dev fetches as before.
+ */
+function earlyDeck(): Plugin {
+  return {
+    name: 'histo-early-deck',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        const urls: Record<string, string> = {};
+        for (const f of Object.keys(ctx.bundle ?? {})) {
+          const m = /^assets\/(en|pl)-[\w-]+\.json$/.exec(f);
+          if (m) urls[m[1]] = base + f;
+        }
+        if (!urls.en || !urls.pl) throw new Error('early deck: deck files not found in the bundle');
+        const js = `(function(){var u=${JSON.stringify(urls)},l=null;` +
+          `try{l=localStorage.getItem('histo.lang')}catch(e){}` +
+          `if(l!=='en'&&l!=='pl')l=(navigator.language||'').toLowerCase().indexOf('pl')===0?'pl':'en';` +
+          `var p=fetch(u[l]).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});` +
+          `p.catch(function(){});window.__histoDeck={lang:l,url:u[l],p:p}})()`;
+        return { html, tags: [{ tag: 'script', children: js, injectTo: 'head' }] };
+      },
+    },
+  };
+}
 
 export default defineConfig({
   base,
@@ -15,6 +45,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    earlyDeck(),
     // licenses.txt: notices for every bundled package; the service worker is built separately, so its libraries are named here
     licenses(['workbox-core', 'workbox-precaching', 'workbox-routing', 'workbox-strategies', 'workbox-expiration']),
     VitePWA({

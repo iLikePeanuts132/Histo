@@ -271,3 +271,23 @@
 .recall-text { font: var(--hw) var(--t-m)/1.1 var(--hf); text-transform: var(--hc); margin-bottom: var(--sp-2); overflow-wrap: break-word; }
 .recall-verdict { color: var(--accent); }
 .recall-go { margin-top: var(--sp-2); }
+
+/* iPhone SE and other short screens: one step down the type scale, so story and numbers text fits */
+@media (max-height: 700px) {
+  .big-number-value { font-size: clamp(84px, 15dvh, 120px); }
+  .big-number-unit { font-size: clamp(24px, 4dvh, 32px); }
+  .headline { margin-bottom: var(--sp-3); }
+  .headline > .hl { font-size: 0.92em; }
+  .headline.hl-m > .hl { font-size: 0.8em; }
+  .headline.hl-l > .hl { font-size: 0.7em; }
+  .headline.hl-xl > .hl { font-size: 0.63em; }
+  .theme-noughties .headline > .hl { font-size: inherit; }
+  .card-story .line, .card-numbers .line { line-height: 1.36; }
+  .card-story .line + .line, .card-numbers .line + .line { margin-top: var(--sp-2); }
+  /* mono date labels: one line, not two */
+  .theme-interwar .date, .theme-wwii .date, .theme-earlycw .date, .theme-noughties .date, .theme-wwi .date { font-size: 14px; letter-spacing: 0.02em; }
+  .num-headline { margin-bottom: var(--sp-2); }
+  /* 2000s lower-third bars are tall per line: a smaller bar on short screens */
+  .theme-noughties .headline { font-size: clamp(24px, 4.2dvh, 30px); }
+  .theme-noughties .headline:is(.hl-m, .hl-l, .hl-xl) { font-size: clamp(22px, 3.7dvh, 26px); }
+}
