@@ -55,3 +55,12 @@ if (errors.length) {
   process.exit(1);
 }
 console.log('content OK');
+
+/* One ready-to-use deck per language, so a reader only downloads their own language.
+   Polish cards are fully merged here (numbers and coordinates come from the English). */
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { localize } from '../src/content/localize';
+mkdirSync('src/content/gen', { recursive: true });
+writeFileSync('src/content/gen/en.json', JSON.stringify(allCards));
+writeFileSync('src/content/gen/pl.json', JSON.stringify(localize(allCards, 'pl', pl)));
+console.log('decks written: src/content/gen/{en,pl}.json');

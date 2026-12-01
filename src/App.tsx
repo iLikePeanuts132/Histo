@@ -1,8 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Feed } from './feed/Feed';
-import { allCards, pl } from './content/cards';
-import { localize } from './content/localize';
+import { allCards, loadDeck } from './content/deck';
 import { LangProvider, useLang } from './i18n';
 import { FxLayer } from './game/FxLayer';
 // The settings / progress sheet loads only the first time it's opened.
@@ -13,8 +12,16 @@ import { useGame } from './game/store';
 import { arrange } from './feed/order';
 
 function LocalizedApp() {
-  const { lang } = useLang();
-  const cards = useMemo(() => localize(allCards, lang, pl), [lang]);
+  const { lang, setLang } = useLang();
+  const [cards, setCards] = useState(allCards);
+  useEffect(() => {
+    let live = true;
+    loadDeck(lang).then((d) => { if (live) setCards(d); })
+      // offline and that language was never opened: stay in the one we have
+      .catch(() => { if (live) setLang(lang === 'en' ? 'pl' : 'en'); });
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang]);
   const feedMode = useGame((s) => s.feedMode);
   const order = useGame((s) => s.order);
   const version = useGame((s) => s.feedVersion);

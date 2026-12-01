@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "npm run check && vite",
     "build": "npm run check && tsc -b && vite build",
     "preview": "vite preview",
     "check": "esbuild scripts/check-content.ts --bundle --platform=node --format=esm --log-level=warning --define:import.meta.env.DEV=false --outfile=node_modules/.cache/check-content.mjs && node node_modules/.cache/check-content.mjs"

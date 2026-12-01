@@ -21,7 +21,13 @@ function loadWorld() {
 
 const SIZE = 300;
 const graticule = geoGraticule10();
+const R = SIZE / 2 - 6;
 const easeOut = (p: number) => 1 - Math.pow(1 - p, 3);
+const easeInOut = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+
+/** Europe is crowded: zoom in there so neighbouring cards don't all show the same globe. */
+const inEurope = ([lon, lat]: [number, number]) => lon >= -25 && lon <= 45 && lat >= 34 && lat <= 72;
+const EUROPE_ZOOM = 3.2;
 
 /**
  * A small orthographic globe that spins to the place where the event happened.
@@ -31,8 +37,10 @@ export default function Globe({ place, active }: { place: Place; active: boolean
   const reduce = useReducedMotion();
   const t = useT();
   const [world, setWorld] = useState<Awaited<ReturnType<typeof loadWorld>> | null>(null);
-  const target: [number, number] = [-place.at[0], -place.at[1] + 12];
+  const zoomTo = inEurope(place.at) ? EUROPE_ZOOM : 1;
+  const target: [number, number] = [-place.at[0], -place.at[1] + 12 / zoomTo];
   const [rot, setRot] = useState<[number, number]>([target[0] + 70, target[1] + 8]);
+  const [zoom, setZoom] = useState(1);
   const [landed, setLanded] = useState(false);
   const spun = useRef(false);
 
@@ -42,15 +50,17 @@ export default function Globe({ place, active }: { place: Place; active: boolean
   useEffect(() => {
     if (!active || !world || spun.current) return;
     spun.current = true;
-    if (reduce) { setRot(target); setLanded(true); return; }
+    if (reduce) { setRot(target); setZoom(zoomTo); setLanded(true); return; }
     const from = rot;
     const t0 = performance.now();
-    const ms = 1500;
+    const ms = zoomTo > 1 ? 1800 : 1500;
     let raf = 0;
     const step = (now: number) => {
       const p = Math.min(1, (now - t0) / ms);
       const e = easeOut(p);
       setRot([from[0] + (target[0] - from[0]) * e, from[1] + (target[1] - from[1]) * e]);
+      // spin first, then lean in
+      if (zoomTo > 1) setZoom(1 + (zoomTo - 1) * easeInOut(Math.max(0, (p - 0.35) / 0.65)));
       if (p < 1) raf = requestAnimationFrame(step);
       else setLanded(true);
     };
@@ -61,12 +71,12 @@ export default function Globe({ place, active }: { place: Place; active: boolean
 
   const { path, projection } = useMemo(() => {
     const projection = geoOrthographic()
-      .scale(SIZE / 2 - 6)
+      .scale(R * zoom)
       .translate([SIZE / 2, SIZE / 2])
       .rotate([rot[0], rot[1], 0])
       .clipAngle(90);
     return { projection, path: geoPath(projection) };
-  }, [rot]);
+  }, [rot, zoom]);
 
   const pin = projection(place.at);
 
@@ -77,8 +87,11 @@ export default function Globe({ place, active }: { place: Place; active: boolean
           <pattern id="globe-dots" width="4" height="4" patternUnits="userSpaceOnUse">
             <circle cx="2" cy="2" r="0.95" className="globe-dot" />
           </pattern>
+          <clipPath id="globe-lens"><circle cx={SIZE / 2} cy={SIZE / 2} r={R} /></clipPath>
         </defs>
-        <path d={path({ type: 'Sphere' }) ?? ''} className="globe-sphere" />
+        {/* zoomed in, the globe is seen through a round lens the size of the whole globe */}
+        <circle cx={SIZE / 2} cy={SIZE / 2} r={R} className="globe-sphere" />
+        <g clipPath="url(#globe-lens)">
         <path d={path(graticule) ?? ''} className="globe-grid" />
         {world && (
           <>
@@ -87,7 +100,8 @@ export default function Globe({ place, active }: { place: Place; active: boolean
             <path d={path(world.borders) ?? ''} className="globe-borders" />
           </>
         )}
-        <path d={path({ type: 'Sphere' }) ?? ''} className="globe-rim" />
+        </g>
+        <circle cx={SIZE / 2} cy={SIZE / 2} r={R} className="globe-rim" />
         {pin && landed && (
           <g transform={`translate(${pin[0]} ${pin[1]})`}>
             <g className="globe-pin">

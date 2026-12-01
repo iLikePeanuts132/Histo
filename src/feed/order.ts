@@ -1,5 +1,5 @@
 import type { CardData } from '../content/types';
-import { allCards } from '../content/cards';
+import { allCards } from '../content/deck';
 
 const byId = new Map(allCards.map((c) => [c.id, c]));
 

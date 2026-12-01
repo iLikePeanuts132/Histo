@@ -40,6 +40,13 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
+        // Card decks (one per language) are not precached, so nobody downloads the other language.
+        // The deck you read is cached the first time it loads and works offline from then on.
+        runtimeCaching: [{
+          urlPattern: /\/assets\/(en|pl)-[\w-]+\.json$/,
+          handler: 'CacheFirst',
+          options: { cacheName: 'histo-decks', expiration: { maxEntries: 6 } },
+        }],
       },
     }),
   ],

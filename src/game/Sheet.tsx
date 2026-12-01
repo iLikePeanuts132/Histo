@@ -6,7 +6,7 @@ import { eraProgress, flameTier, useGame } from './store';
 import { BadgeSeal, eraOrder } from './Badge';
 import { Bookmark, Close, Flame } from './icons';
 import { sfx } from './sound';
-import { allCards } from '../content/cards';
+import { allCards } from '../content/deck';
 import { useLang, useT, locale } from '../i18n';
 import { cardTitle } from './cardTitle';
 

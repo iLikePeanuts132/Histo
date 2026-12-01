@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { CardData, EraId } from '../content/types';
-import { allCards } from '../content/cards';
+import { allCards } from '../content/deck';
 import { storage } from '../lib/storage';
 import { reconcileOrder, shuffleIds } from '../feed/order';
 

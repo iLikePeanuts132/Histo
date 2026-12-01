@@ -207,7 +207,7 @@ export type UI = (typeof ui)['en'];
 
 const KEY = 'histo.lang';
 
-function initialLang(): Lang {
+export function initialLang(): Lang {
   const saved = storage.get(KEY);
   if (saved === 'en' || saved === 'pl') return saved;
   const nav = typeof navigator !== 'undefined' ? navigator.language || '' : '';

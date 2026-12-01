@@ -19,10 +19,15 @@ import './styles/feed.css';
 import './styles/eras.css';
 import './styles/cards.css';
 import './styles/game.css';
-import { App } from './App';
+import { loadDeck } from './content/deck';
+import { initialLang } from './i18n';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+// The deck in the reader's language loads first; the store and feed are built from it.
+void loadDeck(initialLang()).then(async () => {
+  const { App } = await import('./App');
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+});
