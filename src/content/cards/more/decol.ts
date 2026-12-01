@@ -623,4 +623,68 @@ export const decolMore: Bi[] = [
       ],
     },
   },
+  {
+    en: {
+      id: 'decol-mau-mau', type: 'really', era: 'decol', y: 1952.8, sober: true,
+      kicker: 'Kenya',
+      claim: 'In 2013 Britain paid compensation to Kenyans tortured in its 1950s detention camps.',
+      verdict: 'True',
+      explain: [
+        'During the Mau Mau uprising, the colonial authorities held tens of thousands of Kikuyu without trial, by some estimates far more. Beatings and torture in the camps were common.',
+        'In 2013, after elderly survivors took the government to court, Britain agreed a £19.9 million settlement covering 5,228 people and expressed regret for the abuse.',
+      ],
+      date: '1952–1960; settled 2013',
+      where: { name: 'Nairobi', at: [36.82, -1.29] },
+      source: 'Wikipedia: Mau Mau rebellion; UK government statement to Parliament on the Mau Mau claims, 6 June 2013',
+    },
+    pl: {
+      kicker: 'Kenia',
+      claim: 'W 2013 roku Wielka Brytania wypłaciła odszkodowania Kenijczykom torturowanym w jej obozach z lat 50.',
+      verdict: 'Prawda',
+      explain: [
+        'W czasie powstania Mau Mau władze kolonialne przetrzymywały bez procesu dziesiątki tysięcy Kikuju, a według niektórych szacunków znacznie więcej. Bicie i tortury były w obozach na porządku dziennym.',
+        'W 2013 roku, po pozwie wniesionym przez sędziwych ocalałych, Wielka Brytania zgodziła się na ugodę wartą 19,9 mln funtów dla 5228 osób i wyraziła ubolewanie z powodu tych nadużyć.',
+      ],
+      date: '1952–1960; ugoda w 2013',
+      where: { name: 'Nairobi' },
+    },
+  },
+  {
+    en: {
+      id: 'decol-biafra', type: 'story', era: 'decol', y: 1967.5, sober: true,
+      kicker: 'Biafra · Nigeria',
+      headline: 'The Nigerian Civil War and the Biafran famine',
+      lines: [
+        'After massacres of Igbo people in northern Nigeria, the south-east declared itself the independent Republic of Biafra in May 1967. Nigeria went to war to hold the country together.',
+        'A blockade cut off food. Between 500,000 and 2 million civilians in Biafra died, most of them of starvation, before it surrendered in January 1970.',
+      ],
+      date: 'July 1967 – January 1970',
+      where: { name: 'Enugu', at: [7.5, 6.45] },
+      source: 'Wikipedia: Nigerian Civil War; Biafra; Médecins Sans Frontières',
+      more: [{
+        label: 'What it changed',
+        paras: [
+          'Pictures of starving children made Biafra one of the first famines seen on television around the world.',
+          'Some of the French doctors who worked there went on to found Médecins Sans Frontières in 1971.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Biafra · Nigeria',
+      headline: 'Wojna domowa w Nigerii i głód w Biafrze',
+      lines: [
+        'Po masakrach ludności Igbo na północy Nigerii południowy wschód ogłosił w maju 1967 roku niepodległą Republikę Biafry. Nigeria rozpoczęła wojnę, by utrzymać jedność kraju.',
+        'Blokada odcięła dostawy żywności. Zanim Biafra skapitulowała w styczniu 1970 roku, zmarło od 500 tysięcy do 2 milionów jej cywilów, w większości z głodu.',
+      ],
+      date: 'lipiec 1967 – styczeń 1970',
+      where: { name: 'Enugu' },
+      more: [{
+        label: 'Co to zmieniło',
+        paras: [
+          'Zdjęcia głodujących dzieci sprawiły, że Biafra była jednym z pierwszych głodów, które świat oglądał w telewizji.',
+          'Część francuskich lekarzy, którzy tam pracowali, założyła w 1971 roku organizację Lekarze bez Granic.',
+        ],
+      }],
+    },
+  },
 ];

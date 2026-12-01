@@ -594,4 +594,222 @@ export const interwarMore: Bi[] = [
       ],
     },
   },
+  {
+    en: {
+      id: 'interwar-may-fourth', type: 'story', era: 'interwar', y: 1919.34,
+      kicker: 'Beijing',
+      headline: 'The peace treaty hands a piece of China to Japan, and Beijing’s students march',
+      lines: [
+        'China had joined the Allies hoping to win back the German concessions in Shandong. At the Paris peace talks, the Allies gave them to Japan instead.',
+        'On 4 May 1919 thousands of students marched from Tiananmen. Strikes and boycotts spread, and China refused to sign the Treaty of Versailles.',
+      ],
+      date: '4 May 1919',
+      where: { name: 'Tiananmen, Beijing', at: [116.39, 39.9] },
+      source: 'Wikipedia: May Fourth Movement; Shandong Problem',
+      more: [{
+        label: 'Why it mattered',
+        paras: [
+          'The protests pushed many young Chinese towards radical politics. In 1921 the Chinese Communist Party held its first congress, in Shanghai.',
+          'Japan handed Shandong back in 1922, after a deal struck at the Washington Naval Conference.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Pekin',
+      headline: 'Traktat pokojowy oddaje kawałek Chin Japonii, a studenci w Pekinie wychodzą na ulice',
+      lines: [
+        'Chiny dołączyły do aliantów, licząc na odzyskanie niemieckich koncesji w Szantungu. Na konferencji w Paryżu alianci oddali je jednak Japonii.',
+        '4 maja 1919 roku tysiące studentów wyruszyły spod Tiananmen. Rozlała się fala strajków i bojkotów, a Chiny odmówiły podpisania traktatu wersalskiego.',
+      ],
+      date: '4 maja 1919',
+      where: { name: 'Tiananmen, Pekin' },
+      more: [{
+        label: 'Dlaczego to ważne',
+        paras: [
+          'Protesty pchnęły wielu młodych Chińczyków w stronę radykalnej polityki. W 1921 roku w Szanghaju odbył się pierwszy zjazd Komunistycznej Partii Chin.',
+          'Japonia oddała Szantung w 1922 roku, na mocy porozumienia zawartego przy okazji konferencji waszyngtońskiej.',
+        ],
+      }],
+    },
+  },
+  {
+    en: {
+      id: 'interwar-kanto', type: 'numbers', era: 'interwar', y: 1923.67, sober: true,
+      kicker: 'Tokyo · Yokohama',
+      value: 105385, unit: 'dead and missing',
+      headline: 'The Great Kantō earthquake',
+      lines: [
+        'At 11:58 on 1 September 1923 a magnitude 7.9 earthquake struck, just as people were cooking lunch over open fires. Fires swept through the wooden houses of Tokyo and Yokohama.',
+        'Most of the victims died in the fires, not the shaking.',
+      ],
+      date: '1 September 1923',
+      where: { name: 'Tokyo', at: [139.69, 35.69] },
+      source: 'Wikipedia: 1923 Great Kantō earthquake; Kantō Massacre',
+      more: [{
+        label: 'The killings that followed',
+        paras: [
+          'False rumours spread that Koreans were poisoning wells and starting fires. Vigilantes, police and soldiers murdered thousands of Koreans living in the region.',
+          'The exact number is unknown. For decades the killings were left out of official accounts.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Tokio · Jokohama',
+      unit: 'zabitych i zaginionych',
+      headline: 'Wielkie trzęsienie ziemi w Kantō',
+      lines: [
+        '1 września 1923 roku o 11:58 uderzyło trzęsienie ziemi o magnitudzie 7,9, akurat gdy ludzie gotowali obiad na otwartym ogniu. Pożary ogarnęły drewniane domy Tokio i Jokohamy.',
+        'Większość ofiar zginęła w płomieniach, nie od samych wstrząsów.',
+      ],
+      date: '1 września 1923',
+      where: { name: 'Tokio' },
+      more: [{
+        label: 'Mordy, które przyszły potem',
+        paras: [
+          'Rozeszły się fałszywe plotki, że Koreańczycy zatruwają studnie i podpalają domy. Samozwańcze straże, policja i żołnierze zamordowali tysiące mieszkających w regionie Koreańczyków.',
+          'Dokładna liczba ofiar nie jest znana. Przez dziesięciolecia oficjalne relacje o tych zbrodniach milczały.',
+        ],
+      }],
+    },
+  },
+  {
+    en: {
+      id: 'interwar-long-march', type: 'really', era: 'interwar', y: 1935,
+      kicker: 'China · The Long March',
+      claim: 'The Long March was 12,500 km long. Or maybe half that.',
+      verdict: 'Disputed',
+      explain: [
+        'In October 1934 the Communists broke out of their base in Jiangxi and marched for a year to Shaanxi in the north. Roughly one in ten who set out arrived, and Mao Zedong came out of it as their leading figure.',
+        'The official distance is 25,000 li, about 12,500 km. Two British researchers who retraced the route in 2003 put it at about 6,000 km.',
+      ],
+      date: 'October 1934 – October 1935',
+      where: { name: 'Wuqi, Shaanxi', at: [108.17, 36.93] },
+      source: 'Wikipedia: Long March; Ed Jocelyn and Andrew McEwen, The Long March (2006)',
+    },
+    pl: {
+      kicker: 'Chiny · Długi Marsz',
+      claim: 'Długi Marsz liczył 12 500 km. A może o połowę mniej.',
+      verdict: 'Sporne',
+      explain: [
+        'W październiku 1934 roku komuniści przerwali okrążenie swojej bazy w Jiangxi i przez rok szli do Shaanxi na północy. Dotarł mniej więcej co dziesiąty z tych, którzy wyruszyli, a Mao Zedong wyszedł z marszu jako ich najważniejszy przywódca.',
+        'Oficjalny dystans to 25 000 li, czyli około 12 500 km. Dwaj brytyjscy badacze, którzy w 2003 roku przeszli tę trasę, doliczyli się około 6000 km.',
+      ],
+      date: 'październik 1934 – październik 1935',
+      where: { name: 'Wuqi, Shaanxi' },
+    },
+  },
+  {
+    en: {
+      id: 'interwar-ethiopia', type: 'story', era: 'interwar', y: 1935.75,
+      kicker: 'Addis Ababa',
+      headline: 'Italy invades Ethiopia, and the League of Nations looks away',
+      lines: [
+        'Mussolini’s army invaded on 3 October 1935, using aircraft and poison gas against Ethiopian troops. Addis Ababa fell in May 1936.',
+        'The League of Nations imposed sanctions but left out oil. Emperor Haile Selassie went to Geneva in person to ask for help. The sanctions were dropped within weeks.',
+      ],
+      date: '3 October 1935 – 5 May 1936',
+      where: { name: 'Addis Ababa', at: [38.75, 9.03] },
+      source: 'Wikipedia: Second Italo-Ethiopian War; Haile Selassie; League of Nations',
+      more: [{
+        label: 'Five years later',
+        paras: [
+          'British, Commonwealth and Ethiopian forces drove the Italians out in 1941. Haile Selassie returned to Addis Ababa on 5 May 1941, five years to the day after it fell.',
+          'The League never recovered. Dictators had learned that aggression went unpunished.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Addis Abeba',
+      headline: 'Włochy napadają na Etiopię, a Liga Narodów odwraca wzrok',
+      lines: [
+        'Armia Mussoliniego zaatakowała 3 października 1935 roku, używając przeciw etiopskim wojskom lotnictwa i gazów bojowych. Addis Abeba padła w maju 1936 roku.',
+        'Liga Narodów nałożyła sankcje, ale bez ropy. Cesarz Hajle Syllasje osobiście pojechał do Genewy prosić o pomoc. Sankcje zniesiono po kilku tygodniach.',
+      ],
+      date: '3 października 1935 – 5 maja 1936',
+      where: { name: 'Addis Abeba' },
+      more: [{
+        label: 'Pięć lat później',
+        paras: [
+          'W 1941 roku wojska brytyjskie, wspólnotowe i etiopskie wyparły Włochów. Hajle Syllasje wrócił do Addis Abeby 5 maja 1941 roku, dokładnie pięć lat po jej upadku.',
+          'Liga już się nie podniosła. Dyktatorzy zrozumieli, że agresja uchodzi płazem.',
+        ],
+      }],
+    },
+  },
+  {
+    en: {
+      id: 'interwar-nanjing', type: 'story', era: 'interwar', y: 1937.95, sober: true,
+      kicker: 'Nanjing',
+      headline: 'The Nanjing Massacre',
+      lines: [
+        'Japan’s full-scale war on China began in July 1937. On 13 December its army took Nanjing, then China’s capital.',
+        'For about six weeks Japanese soldiers murdered prisoners and civilians and raped tens of thousands of women. Estimates of the dead range from tens of thousands to 300,000; the postwar Tokyo tribunal put it at over 200,000.',
+      ],
+      date: 'December 1937 – January 1938',
+      where: { name: 'Nanjing', at: [118.8, 32.06] },
+      source: 'Wikipedia: Nanjing Massacre; Nanking Safety Zone; Second Sino-Japanese War',
+      more: [{
+        label: 'The Safety Zone',
+        paras: [
+          'A small group of foreigners set up a safety zone in the city and sheltered some 200,000 Chinese. Its leader was John Rabe, a German businessman and Nazi Party member.',
+          'The massacre is still a source of bitter dispute between China and Japan.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Nankin',
+      headline: 'Masakra nankińska',
+      lines: [
+        'Pełnoskalowa wojna Japonii z Chinami wybuchła w lipcu 1937 roku. 13 grudnia japońska armia zajęła Nankin, ówczesną stolicę Chin.',
+        'Przez mniej więcej sześć tygodni japońscy żołnierze mordowali jeńców i cywilów oraz zgwałcili dziesiątki tysięcy kobiet. Szacunki liczby zabitych wahają się od kilkudziesięciu tysięcy do 300 tysięcy; powojenny trybunał tokijski mówił o ponad 200 tysiącach.',
+      ],
+      date: 'grudzień 1937 – styczeń 1938',
+      where: { name: 'Nankin' },
+      more: [{
+        label: 'Strefa bezpieczeństwa',
+        paras: [
+          'Niewielka grupa cudzoziemców utworzyła w mieście strefę bezpieczeństwa i dała schronienie około 200 tysiącom Chińczyków. Kierował nią John Rabe, niemiecki biznesmen i członek NSDAP.',
+          'Masakra wciąż jest przedmiotem ostrego sporu między Chinami a Japonią.',
+        ],
+      }],
+    },
+  },
+  {
+    en: {
+      id: 'interwar-mexico-oil', type: 'story', era: 'interwar', y: 1938.21,
+      kicker: 'Mexico City',
+      headline: 'Mexico takes its oil back from foreign companies',
+      lines: [
+        'American and British firms pumped Mexico’s oil, and refused a Supreme Court order to raise their workers’ pay. On 18 March 1938 President Lázaro Cárdenas expropriated them.',
+        'Crowds lined up to donate towards the compensation, giving everything from chickens to jewellery. Mexico still marks the anniversary every year.',
+      ],
+      date: '18 March 1938',
+      where: { name: 'Mexico City', at: [-99.13, 19.43] },
+      source: 'Wikipedia: Mexican oil expropriation; Pemex; Lázaro Cárdenas',
+      more: [{
+        label: 'Pemex',
+        paras: [
+          'A new state company, Pemex, took over the industry that June. The row with Britain got so bitter that Mexico broke off diplomatic relations.',
+          'The United States, wanting Mexico on its side as war approached, settled for compensation in the early 1940s.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Meksyk',
+      headline: 'Meksyk odbiera swoją ropę zagranicznym koncernom',
+      lines: [
+        'Meksykańską ropę wydobywały firmy amerykańskie i brytyjskie, które zignorowały wyrok Sądu Najwyższego nakazujący podwyżki dla robotników. 18 marca 1938 roku prezydent Lázaro Cárdenas je wywłaszczył.',
+        'Ludzie ustawiali się w kolejkach, żeby dorzucić się do odszkodowań: od kur po biżuterię. Meksyk co roku obchodzi tę rocznicę.',
+      ],
+      date: '18 marca 1938',
+      where: { name: 'Meksyk' },
+      more: [{
+        label: 'Pemex',
+        paras: [
+          'W czerwcu branżę przejęła nowa państwowa spółka Pemex. Spór z Wielką Brytanią zaostrzył się tak, że Meksyk zerwał z nią stosunki dyplomatyczne.',
+          'Stany Zjednoczone, które w obliczu nadchodzącej wojny chciały mieć Meksyk po swojej stronie, zadowoliły się odszkodowaniem na początku lat 40.',
+        ],
+      }],
+    },
+  },
 ];

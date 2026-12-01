@@ -619,4 +619,188 @@ export const sixtiesMore: Bi[] = [
       ],
     },
   },
+  {
+    en: {
+      id: 'sixties-shinkansen', type: 'really', era: 'sixties', y: 1964.75,
+      kicker: 'Tokyo · Osaka',
+      claim: 'Japan’s first bullet train opened nine days before the Tokyo Olympics.',
+      verdict: 'True',
+      explain: [
+        'The Tōkaidō Shinkansen began running between Tokyo and Osaka on 1 October 1964, at up to 210 km/h: the fastest scheduled trains in the world.',
+        'The Games opened on 10 October, the first Olympics held in Asia, and Japan’s way of showing the world how far it had come since 1945.',
+      ],
+      date: '1 October 1964',
+      where: { name: 'Tokyo Station', at: [139.77, 35.68] },
+      source: 'Wikipedia: Tōkaidō Shinkansen; 1964 Summer Olympics',
+      more: [{
+        label: 'Four hours',
+        paras: [
+          'The trip took four hours at first, and three hours ten minutes from late 1965. The fastest trains today do it in under two and a half hours.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Tokio · Osaka',
+      claim: 'Pierwszy japoński superekspres ruszył dziewięć dni przed igrzyskami w Tokio.',
+      verdict: 'Prawda',
+      explain: [
+        'Linia Tōkaidō Shinkansen połączyła Tokio z Osaką 1 października 1964 roku. Pociągi jeździły do 210 km/h, najszybciej na świecie w regularnym ruchu.',
+        'Igrzyska otwarto 10 października. Były pierwszymi w Azji i pokazem tego, jak daleko Japonia zaszła od 1945 roku.',
+      ],
+      date: '1 października 1964',
+      where: { name: 'Dworzec Tokio' },
+      more: [{
+        label: 'Cztery godziny',
+        paras: [
+          'Na początku podróż trwała cztery godziny, od końca 1965 roku trzy godziny i dziesięć minut. Dziś najszybsze pociągi pokonują tę trasę w niecałe dwie i pół godziny.',
+        ],
+      }],
+    },
+  },
+  {
+    en: {
+      id: 'sixties-cultural-revolution', type: 'story', era: 'sixties', y: 1966.4, sober: true,
+      kicker: 'China',
+      headline: 'Mao launches the Cultural Revolution',
+      lines: [
+        'In 1966 Mao called on the young to attack “bourgeois” enemies inside the party and society. Students formed Red Guards and turned on their teachers, officials and neighbours.',
+        'Schools closed, temples and books were destroyed, and millions were persecuted. Estimates of the dead range from hundreds of thousands to about two million.',
+      ],
+      date: '1966–1976',
+      where: { name: 'Beijing', at: [116.39, 39.9] },
+      source: 'Wikipedia: Cultural Revolution; Red Guards; Down to the Countryside Movement',
+      more: [{
+        label: 'Sent down',
+        paras: [
+          'From the late 1960s about 17 million young city people were sent to work in the countryside, many of them for years.',
+          'It ended only with Mao’s death in 1976. In 1981 the party officially called it a catastrophe and put the chief responsibility on Mao.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Chiny',
+      headline: 'Mao rozpętuje rewolucję kulturalną',
+      lines: [
+        'W 1966 roku Mao wezwał młodych do walki z „burżuazyjnymi” wrogami w partii i społeczeństwie. Studenci tworzyli oddziały czerwonogwardzistów i rzucali się na nauczycieli, urzędników i sąsiadów.',
+        'Zamknięto szkoły, niszczono świątynie i książki, prześladowano miliony ludzi. Szacunki liczby zabitych wahają się od kilkuset tysięcy do około dwóch milionów.',
+      ],
+      date: '1966–1976',
+      where: { name: 'Pekin' },
+      more: [{
+        label: 'Zesłani na wieś',
+        paras: [
+          'Od końca lat 60. około 17 milionów młodych mieszkańców miast wysłano do pracy na wsi, wielu na całe lata.',
+          'Rewolucja skończyła się dopiero ze śmiercią Mao w 1976 roku. W 1981 roku partia oficjalnie nazwała ją katastrofą, a główną odpowiedzialnością obarczyła Mao.',
+        ],
+      }],
+    },
+  },
+  {
+    en: {
+      id: 'sixties-khmer-rouge', type: 'numbers', era: 'sixties', y: 1975.3, sober: true,
+      kicker: 'Cambodia',
+      value: 25, unit: '% of Cambodians, roughly',
+      headline: 'About a quarter of Cambodia’s people died under the Khmer Rouge',
+      lines: [
+        'On 17 April 1975 the Khmer Rouge took Phnom Penh and emptied it within days. They abolished money, schools and religion and drove the whole population into forced labour on the land.',
+        'Through executions, starvation, overwork and disease, an estimated 1.5 to 2 million people died before Vietnam invaded and drove them out in January 1979.',
+      ],
+      date: 'April 1975 – January 1979',
+      where: { name: 'Phnom Penh', at: [104.92, 11.56] },
+      source: 'Wikipedia: Cambodian genocide; Khmer Rouge; Tuol Sleng Genocide Museum',
+      more: [{
+        label: 'S-21',
+        paras: [
+          'A Phnom Penh high school became the prison S-21. An estimated 12,000 to 20,000 people were held there; only a handful survived.',
+          'It is now the Tuol Sleng Genocide Museum.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Kambodża',
+      unit: '% Kambodżan, w przybliżeniu',
+      headline: 'Pod rządami Czerwonych Khmerów zginęła mniej więcej czwarta część mieszkańców Kambodży',
+      lines: [
+        '17 kwietnia 1975 roku Czerwoni Khmerzy zajęli Phnom Penh i w kilka dni wysiedlili całe miasto. Znieśli pieniądze, szkoły i religię, a całą ludność zapędzili do przymusowej pracy na roli.',
+        'Od egzekucji, głodu, wyniszczającej pracy i chorób zmarło według szacunków od 1,5 do 2 milionów ludzi, zanim w styczniu 1979 roku wkroczył Wietnam i ich obalił.',
+      ],
+      date: 'kwiecień 1975 – styczeń 1979',
+      where: { name: 'Phnom Penh' },
+      more: [{
+        label: 'S-21',
+        paras: [
+          'Jedno z liceów w Phnom Penh zamieniono w więzienie S-21. Przeszło przez nie według szacunków od 12 do 20 tysięcy ludzi; przeżyła garstka.',
+          'Dziś mieści się tam Muzeum Ludobójstwa Tuol Sleng.',
+        ],
+      }],
+    },
+  },
+  {
+    en: {
+      id: 'sixties-coups-timeline', type: 'timeline', era: 'sixties', y: 1976.3,
+      kicker: 'Drag through Latin America',
+      headline: 'Two decades of generals taking power',
+      start: 1954, end: 1977,
+      ticks: [{ t: 1955, label: '1955' }, { t: 1960, label: '1960' }, { t: 1965, label: '1965' }, { t: 1970, label: '1970' }, { t: 1975, label: '1975' }],
+      where: { name: 'Latin America', at: [-62, -15] },
+      source: 'Wikipedia: 1954 Guatemalan coup d’état; 1964 Brazilian coup d’état; 1973 Uruguayan coup d’état; 1973 Chilean coup d’état; 1976 Argentine coup d’état',
+      events: [
+        { date: 'Jun 1954', t: 1954.49, title: 'Guatemala', text: 'A CIA-backed invasion forces out President Árbenz, whose land reform hit the US-owned United Fruit Company.' },
+        { date: 'Apr 1964', t: 1964.25, title: 'Brazil', text: 'The army removes President Goulart. Military rule lasts 21 years.' },
+        { date: 'Jun 1973', t: 1973.49, title: 'Uruguay', text: 'The elected president shuts parliament and shares power with the army.' },
+        { date: 'Sep 1973', t: 1973.69, title: 'Chile', text: 'General Pinochet overthrows Salvador Allende, who dies in the presidential palace.' },
+        { date: 'Mar 1976', t: 1976.23, title: 'Argentina', text: 'A junta takes over and starts its “Dirty War” against the left.' },
+      ],
+    },
+    pl: {
+      kicker: 'Przeciągnij przez Amerykę Łacińską',
+      headline: 'Dwie dekady, w których władzę brali generałowie',
+      where: { name: 'Ameryka Łacińska' },
+      events: [
+        { date: 'cze 1954', title: 'Gwatemala', text: 'Inwazja wspierana przez CIA obala prezydenta Árbenza, którego reforma rolna uderzyła w amerykańską United Fruit Company.' },
+        { date: 'kwi 1964', title: 'Brazylia', text: 'Armia usuwa prezydenta Goularta. Rządy wojskowych trwają 21 lat.' },
+        { date: 'cze 1973', title: 'Urugwaj', text: 'Wybrany prezydent rozwiązuje parlament i dzieli się władzą z armią.' },
+        { date: 'wrz 1973', title: 'Chile', text: 'Generał Pinochet obala Salvadora Allende, który ginie w pałacu prezydenckim.' },
+        { date: 'mar 1976', title: 'Argentyna', text: 'Władzę przejmuje junta i zaczyna „brudną wojnę” z lewicą.' },
+      ],
+    },
+  },
+  {
+    en: {
+      id: 'sixties-plaza-de-mayo', type: 'story', era: 'sixties', y: 1977.33, sober: true,
+      kicker: 'Buenos Aires',
+      headline: 'The mothers who walked around the Plaza de Mayo',
+      lines: [
+        'Argentina’s military junta kidnapped people it called subversives. Most were tortured and killed in secret, their bodies hidden. Families were told nothing.',
+        'On 30 April 1977 a group of mothers met in the Plaza de Mayo to demand answers. Told not to stand together, they walked around the square every Thursday, later in white headscarves.',
+      ],
+      date: '30 April 1977',
+      where: { name: 'Plaza de Mayo, Buenos Aires', at: [-58.37, -34.61] },
+      source: 'Wikipedia: Mothers of the Plaza de Mayo; Dirty War; National Commission on the Disappearance of Persons',
+      more: [{
+        label: 'The disappeared',
+        paras: [
+          'A commission set up after democracy returned in 1983 documented nearly 9,000 cases. Human rights groups estimate up to 30,000.',
+          'Some of the mothers disappeared too. Their founder, Azucena Villaflor, was kidnapped in December 1977 and murdered.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Buenos Aires',
+      headline: 'Matki, które krążyły po Placu Majowym',
+      lines: [
+        'Argentyńska junta porywała ludzi, których uznała za wywrotowców. Większość torturowano i zabijano w tajemnicy, a ciała ukrywano. Rodzinom nie mówiono nic.',
+        '30 kwietnia 1977 roku grupa matek przyszła na Plac Majowy domagać się odpowiedzi. Gdy zakazano im stać razem, zaczęły w każdy czwartek okrążać plac, później w białych chustach.',
+      ],
+      date: '30 kwietnia 1977',
+      where: { name: 'Plac Majowy, Buenos Aires' },
+      more: [{
+        label: 'Zaginieni',
+        paras: [
+          'Komisja powołana po powrocie demokracji w 1983 roku udokumentowała blisko 9 tysięcy przypadków. Organizacje praw człowieka szacują, że było ich do 30 tysięcy.',
+          'Niektóre z matek też zniknęły. Ich założycielkę, Azucenę Villaflor, porwano w grudniu 1977 roku i zamordowano.',
+        ],
+      }],
+    },
+  },
 ];

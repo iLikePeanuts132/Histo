@@ -626,4 +626,87 @@ export const wwiiMore: Bi[] = [
       ],
     },
   },
+  {
+    en: {
+      id: 'wwii-world-truefalse', type: 'swipe', era: 'wwii', mode: 'truefalse', y: 1942.4,
+      kicker: 'True or false',
+      headline: 'The war beyond Europe: true or false?',
+      where: { name: 'Rio de Janeiro', at: [-43.2, -22.9] },
+      source: 'Wikipedia: Brazilian Expeditionary Force; Mexico in World War II; Thailand in World War II; Argentina during World War II',
+      items: [
+        { text: 'Brazil sent troops to fight in Italy.', answer: true, note: 'True. About 25,000 Brazilian soldiers fought in Italy in 1944–45.' },
+        { text: 'Mexico stayed neutral for the whole war.', answer: false, note: 'False. Mexico declared war on the Axis in May 1942, after U-boats sank its oil tankers, and sent a fighter squadron to the Philippines.' },
+        { text: 'Thailand declared war on Britain and the United States.', answer: true, note: 'True, in January 1942, under Japanese pressure. Its ambassador in Washington refused to hand the declaration over.' },
+        { text: 'Argentina joined the Allies in 1941.', answer: false, note: 'False. Argentina stayed neutral until March 1945, when it declared war on Germany and Japan weeks before the end.' },
+      ],
+    },
+    pl: {
+      kicker: 'Prawda czy fałsz',
+      headline: 'Wojna poza Europą: prawda czy fałsz?',
+      where: { name: 'Rio de Janeiro' },
+      items: [
+        { text: 'Brazylia wysłała żołnierzy do walki we Włoszech.', note: 'Prawda. W latach 1944–45 we Włoszech walczyło około 25 tysięcy Brazylijczyków.' },
+        { text: 'Meksyk przez całą wojnę był neutralny.', note: 'Fałsz. Meksyk wypowiedział wojnę państwom Osi w maju 1942 roku, po zatopieniu jego tankowców przez U-booty, i wysłał na Filipiny eskadrę myśliwską.' },
+        { text: 'Tajlandia wypowiedziała wojnę Wielkiej Brytanii i USA.', note: 'Prawda, w styczniu 1942 roku, pod naciskiem Japonii. Jej ambasador w Waszyngtonie odmówił przekazania deklaracji.' },
+        { text: 'Argentyna przyłączyła się do aliantów w 1941 roku.', note: 'Fałsz. Argentyna była neutralna do marca 1945 roku, gdy na kilka tygodni przed końcem wypowiedziała wojnę Niemcom i Japonii.' },
+      ],
+    },
+  },
+  {
+    en: {
+      id: 'wwii-bengal', type: 'story', era: 'wwii', y: 1943.6, sober: true,
+      kicker: 'Bengal · British India',
+      headline: 'The Bengal famine of 1943',
+      lines: [
+        'Bengal lost its rice imports when Japan conquered Burma, a cyclone wrecked the harvest, and wartime inflation pushed food beyond what the poor could pay.',
+        'The colonial government was slow to admit there was a famine, and relief came late. Most scholarly estimates of the dead lie between about 2 and 3 million.',
+      ],
+      date: '1943',
+      where: { name: 'Kolkata', at: [88.36, 22.57] },
+      source: 'Wikipedia: Bengal famine of 1943',
+      more: [{
+        label: 'Why it was so deadly',
+        paras: [
+          'Fearing a Japanese invasion, the authorities had seized boats and rice stocks along the coast, which wrecked local trade and fishing.',
+          'Many victims died of cholera, malaria and other diseases that spread among people weakened by hunger.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Bengal · Indie Brytyjskie',
+      headline: 'Głód w Bengalu w 1943 roku',
+      lines: [
+        'Bengal stracił import ryżu, gdy Japonia podbiła Birmę, cyklon zniszczył zbiory, a wojenna inflacja sprawiła, że biednych nie było stać na jedzenie.',
+        'Władze kolonialne długo nie chciały przyznać, że panuje głód, a pomoc przyszła późno. Większość naukowych szacunków mówi o mniej więcej 2–3 milionach zmarłych.',
+      ],
+      date: '1943',
+      where: { name: 'Kalkuta' },
+      more: [{
+        label: 'Dlaczego zginęło tak wielu',
+        paras: [
+          'W obawie przed japońską inwazją władze zarekwirowały łodzie i zapasy ryżu na wybrzeżu, niszcząc miejscowy handel i rybołówstwo.',
+          'Wielu zmarło na cholerę, malarię i inne choroby, które szerzyły się wśród ludzi wycieńczonych głodem.',
+        ],
+      }],
+    },
+  },
+  {
+    en: {
+      id: 'wwii-india-army-quiz', type: 'quiz', era: 'wwii', y: 1945.5,
+      kicker: 'Quick quiz · India at war',
+      question: 'In 1939 the Indian Army had under 200,000 men. How big was it by 1945?',
+      options: ['About 500,000', 'About 1 million', 'Over 2.5 million', 'Over 10 million'],
+      answer: 2,
+      explain: 'Over 2.5 million, all volunteers: the largest volunteer army in history. Indian divisions fought in North Africa, Italy and Burma, while at home the Quit India movement demanded independence.',
+      where: { name: 'Delhi', at: [77.21, 28.61] },
+      source: 'Wikipedia: Indian Army during World War II',
+    },
+    pl: {
+      kicker: 'Szybki quiz · Indie na wojnie',
+      question: 'W 1939 roku armia indyjska liczyła niecałe 200 tysięcy ludzi. Ilu w 1945?',
+      options: ['Około 500 tysięcy', 'Około miliona', 'Ponad 2,5 miliona', 'Ponad 10 milionów'],
+      explain: 'Ponad 2,5 miliona, samych ochotników: największa ochotnicza armia w historii. Indyjskie dywizje walczyły w Afryce Północnej, we Włoszech i w Birmie, a w kraju ruch „Precz z Indii” domagał się niepodległości.',
+      where: { name: 'Delhi' },
+    },
+  },
 ];

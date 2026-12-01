@@ -628,3 +628,42 @@ Some entries below describe genuine disagreement. Others identify a missing deno
 - `crash-draghi` retains the original three-word phrase. The following Polish sentence translates Draghi’s assurance, and the full speech qualifies the promise with the ECB’s mandate. `latecw-schabowski` retains the German phrase, and `nineties-web` retains Sendall’s handwritten English comment. [ECB account of the speech](<https://www.ecb.europa.eu/press/key/date/2012/html/sp121214.en.html>) · [Fall of the Berlin Wall](<https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall>) · [CERN history](<https://home.cern/science/computing/the-birth-of-the-web/short-history-web/>)
 
 - `decol-gandhi-nobel` translates the committee’s explanation. `decol-ghana-quiz` translates a political slogan. `latecw-chernobyl` paraphrases Gorbachev’s retrospective opinion. Avoid attributing any of the Polish renderings as a verbatim original. [Mahatma Gandhi](<https://en.wikipedia.org/wiki/Mahatma_Gandhi>) · [Kwame Nkrumah](<https://en.wikipedia.org/wiki/Kwame_Nkrumah>) · [Chernobyl disaster](<https://en.wikipedia.org/wiki/Chernobyl_disaster>)
+
+## Era intro lines (December 2026)
+
+Every sentence in `src/content/intros.ts` was checked in both languages. Changes:
+
+| Era | Was | Now | Why |
+| --- | --- | --- | --- |
+| `wwii` | “Six years, every continent, some 70 to 85 million dead” | “Six years, fought across most of the world, with an estimated 70 to 85 million dead” | 70–85 million is the standard range ([World War II casualties](<https://en.wikipedia.org/wiki/World_War_II_casualties>)), so it stays, marked as an estimate. “Every continent” was loose: there was no land fighting in South America or Antarctica. PL: „Sześć lat walk na większości globu i według szacunków od 70 do 85 milionów zabitych”. |
+| `earlycw` | “two camps with nuclear weapons” | “two camps, both soon armed with nuclear weapons” | Only the US had the bomb until the Soviet test of August 1949. |
+| `nineties` | “the world starts trading like one big market” | “trade barriers come down across much of the world” | The original overstated it; the new line rests on the WTO (1995), NAFTA (1994) and the EU single market (1993). |
+| `noughties` | “open a decade of war, terror alerts and news around the clock” | “open years of war, terror alerts and rolling news” | 24-hour news began in 1980 (CNN), so it wasn’t new; the era card covers 2001–2007, not a full decade. |
+| `crash` | “the whole world gets the bill” | “much of the world gets the bill” | In 2009 China, India and Poland (among others) kept growing. |
+| `today` | “war back in Europe” | “Europe’s biggest war since 1945” | Europe had wars in the 1990s and in Georgia in 2008, so “back” was wrong. The 2022 invasion of Ukraine is the largest since 1945. |
+
+Unchanged after checking: `wwi` (four empires fell: German, Austro-Hungarian, Russian, Ottoman; the war lasted four years and three months), `interwar`, `decol` (dozens of colonies in Asia and Africa became independent in 1945–1975), `sixties`, `latecw`.
+
+## New cards outside Europe (December 2026)
+
+Before: of 225 cards, 147 were placed in Europe, 39 in North America, 11 in Africa, 7 in South Asia, 6 in South-East Asia, 6 in the Middle East, 5 in East Asia, and **1** in Latin America. China appeared only in two passing mentions, and there was nothing on Mao, Japan before 1945, or any Latin American country except Chile. The 30 new cards (now 255) add 9 in Latin America (counting the WWII true/false set, pinned on Rio), 10 in East Asia, 3 in South Asia, 3 in Africa, 2 in the Middle East, 1 in South-East Asia, and 2 pinned elsewhere but about the wider world (Chinese workers in France; BRICS). Types: 11 story, 6 numbers, 6 “Wait, really?”, 3 quiz, 2 chain, 1 swipe, 1 timeline. 11 are `sober: true`.
+
+### Review pass
+
+Each card was re-checked against its source line after writing. Corrections made during the review:
+
+- `interwar-mexico-oil`: first draft said Britain broke off relations. It was Mexico that severed them after a sharp British protest. Fixed in EN and PL.
+- `interwar-may-fourth`: the crowd size differs by source (3,000, 4,000 or 5,000 students), so the card says “thousands”.
+- `interwar-long-march`: troop numbers differ by source (about 69,000 or 86,000 set out; 7,000–8,000 arrived), so the card says “roughly one in ten”. The official 12,500 km figure and the 2003 retracing (about 6,000 km) are both given, with the verdict “Disputed”.
+- `wwi-panama`: “13,000 km shorter” is 22,500 km round Cape Horn minus 9,500 km through the canal, as given by the Wikipedia article.
+- `decol-mau-mau`: the Foreign Secretary’s statement is paraphrased, not quoted.
+
+Figures confirmed with a second reference: Kantō earthquake 105,385 dead and missing ([Nippon.com, from the Cabinet Office report](<https://www.nippon.com/en/japan-data/h00526/>)); Chinese Labour Corps ≈140,000 ([National Archives blog](<https://blog.nationalarchives.gov.uk/chinese-labour-corps-western-front-2>)); Indian Army over 2.5 million ([IWM](<https://www.iwm.org.uk/history/india-in-the-second-world-war>)); Nikkei close of 38,915.87 on 29 Dec 1989, beaten on 22 Feb 2024 ([Nippon.com](<https://www.nippon.com/en/japan-data/h01927/nikkei-index-sets-first-record-high-since-1989.html>)); Mau Mau settlement £19.9 million for 5,228 claimants ([GOV.UK, 6 June 2013](<https://www.gov.uk/government/news/statement-to-parliament-on-settlement-of-mau-mau-claims>)); Falklands 649/255/3 dead over 74 days ([IWM](<https://www.iwm.org.uk/history/a-short-history-of-the-falklands-war>)); Copiapó 69 days, 700 m ([Britannica](<https://www.britannica.com/event/Chile-mine-rescue-of-2010>)); Mothers of the Plaza de Mayo first met on 30 April 1977.
+
+### Still estimates or doubtful
+
+- `interwar-nanjing`, `earlycw-great-leap`, `sixties-cultural-revolution`, `sixties-khmer-rouge`, `latecw-tiananmen`, `latecw-iran-iraq`, `decol-biafra`, `wwii-bengal`: death tolls are given as the ranges in the Wikipedia articles, never as a single number. Bengal: the scholarly consensus is about 2.1 million, Britannica says about 3 million; the card says “between about 2 and 3 million”. Cultural Revolution: ranges in the literature run wider than the card’s “hundreds of thousands to about two million”.
+- `interwar-kanto`: 105,385 is the official count of dead and missing; some estimates reach about 142,000.
+- `interwar-mexico-oil`: the donations (“from chickens to jewellery”) rest on a single account cited by Wikipedia.
+- `nineties-nikkei`: the Imperial Palace vs California comparison was a contemporary estimate, so the card says “were said to be”.
+- `sixties-plaza-de-mayo`: CONADEP documented 8,961 cases (“nearly 9,000”); the 30,000 figure is the human-rights groups’ estimate. Both are given.

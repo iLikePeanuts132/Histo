@@ -611,4 +611,30 @@ export const crashMore: Bi[] = [
       ],
     },
   },
+  {
+    en: {
+      id: 'crash-chile-miners', type: 'numbers', era: 'crash', y: 2010.78,
+      kicker: 'Atacama Desert · Chile',
+      value: 69, unit: 'days underground',
+      headline: '33 miners trapped 700 metres down, and every one came out',
+      lines: [
+        'A rockfall sealed the San José mine on 5 August 2010. For 17 days nobody knew if anyone was alive, until a drill probe came back up with a note: all 33 were safe in a shelter.',
+        'Food went down narrow boreholes. On 13 October a capsule winched them up one by one, watched live around the world.',
+      ],
+      date: '5 August – 13 October 2010',
+      where: { name: 'San José mine, Copiapó', at: [-70.4, -27.16] },
+      source: 'Wikipedia: 2010 Copiapó mining accident',
+    },
+    pl: {
+      kicker: 'Pustynia Atakama · Chile',
+      unit: 'dni pod ziemią',
+      headline: '33 górników uwięzionych 700 metrów pod ziemią. Wyszli wszyscy',
+      lines: [
+        '5 sierpnia 2010 roku obryw skał zamknął kopalnię San José. Przez 17 dni nikt nie wiedział, czy ktoś przeżył, aż sonda wiertnicza wróciła na powierzchnię z kartką: cała trzydziestka trójka jest bezpieczna w schronie.',
+        'Jedzenie opuszczano wąskimi otworami. 13 października kapsuła wyciągnęła ich po kolei na górę, a świat oglądał to na żywo.',
+      ],
+      date: '5 sierpnia – 13 października 2010',
+      where: { name: 'Kopalnia San José, Copiapó' },
+    },
+  },
 ];

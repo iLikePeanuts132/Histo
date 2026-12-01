@@ -613,4 +613,114 @@ export const wwiMore: Bi[] = [
       }],
     },
   },
+  {
+    en: {
+      id: 'wwi-mexico-chain', type: 'chain', era: 'wwi', y: 1914.3,
+      kicker: 'Mexico, 1910–1917',
+      headline: 'Mexico’s revolution starts with one rigged election and topples three presidents',
+      where: { name: 'Mexico City', at: [-99.13, 19.43] },
+      source: 'Wikipedia: Mexican Revolution; Porfirio Díaz; Francisco I. Madero; United States occupation of Veracruz; Constitution of Mexico',
+      links: [
+        { date: 'Nov 1910', text: 'Porfirio Díaz, in power for over three decades, rigs another election. The loser, Francisco Madero, calls an uprising for 20 November.' },
+        { date: 'May 1911', text: 'Rebels under Pancho Villa and Pascual Orozco take Ciudad Juárez. Díaz resigns and sails into exile in France.' },
+        { date: 'Feb 1913', text: 'General Victoriano Huerta turns on President Madero. Madero is arrested and shot days later.' },
+        { date: 'Apr 1914', text: 'US Marines occupy the port of Veracruz. Squeezed by rebels from north and south, Huerta resigns in July.' },
+        { date: 'Feb 1917', text: 'A new constitution promises land reform, workers’ rights and national ownership of oil and minerals. It is still in force.' },
+      ],
+    },
+    pl: {
+      kicker: 'Meksyk, 1910–1917',
+      headline: 'Rewolucja w Meksyku zaczyna się od sfałszowanych wyborów i obala trzech prezydentów',
+      where: { name: 'Meksyk' },
+      links: [
+        { date: 'lis 1910', text: 'Porfirio Díaz, rządzący od ponad trzydziestu lat, znów fałszuje wybory. Przegrany Francisco Madero wzywa do powstania 20 listopada.' },
+        { date: 'maj 1911', text: 'Rebelianci Pancha Villi i Pascuala Orozca zdobywają Ciudad Juárez. Díaz ustępuje i odpływa na emigrację do Francji.' },
+        { date: 'lut 1913', text: 'Generał Victoriano Huerta zdradza prezydenta Madero. Madero zostaje aresztowany i kilka dni później zastrzelony.' },
+        { date: 'kwi 1914', text: 'Amerykańscy marines zajmują port Veracruz. Huerta, przyciśnięty przez rebeliantów z północy i południa, w lipcu ustępuje.' },
+        { date: 'lut 1917', text: 'Nowa konstytucja obiecuje reformę rolną, prawa pracownicze i narodową własność ropy i kopalin. Obowiązuje do dziś.' },
+      ],
+    },
+  },
+  {
+    en: {
+      id: 'wwi-panama', type: 'numbers', era: 'wwi', y: 1914.62,
+      kicker: 'Panama Canal',
+      value: 13000, unit: 'km shorter',
+      headline: 'New York to San Francisco by sea, once the Panama Canal opened',
+      lines: [
+        'Before the canal, ships went all the way round Cape Horn: about 22,500 km. Through Panama it was about 9,500 km.',
+        'It opened on 15 August 1914, as Europe went to war. The first official ship through was a cargo steamer, the SS Ancon.',
+      ],
+      date: '15 August 1914',
+      where: { name: 'Panama Canal', at: [-79.68, 9.08] },
+      source: 'Wikipedia: Panama Canal; SS Ancon (1902)',
+      more: [{
+        label: 'The cost',
+        paras: [
+          'France tried first, in the 1880s, and gave up. Yellow fever and malaria killed thousands of its workers.',
+          'The United States took over in 1904 and finished the job in ten years, after a campaign against the mosquitoes that spread the diseases.',
+        ],
+        facts: [{ k: 'Length', v: '82 km' }, { k: 'Opened', v: '15 Aug 1914' }, { k: 'Handed to Panama', v: '31 Dec 1999' }],
+      }],
+    },
+    pl: {
+      kicker: 'Kanał Panamski',
+      unit: 'km krócej',
+      headline: 'Tyle krótsza stała się droga morska z Nowego Jorku do San Francisco po otwarciu Kanału Panamskiego',
+      lines: [
+        'Wcześniej statki opływały całą Amerykę Południową wokół przylądka Horn: około 22 500 km. Przez Panamę wychodziło około 9500 km.',
+        'Kanał otwarto 15 sierpnia 1914 roku, gdy Europa szła na wojnę. Pierwszym oficjalnym statkiem był parowiec towarowy SS Ancon.',
+      ],
+      date: '15 sierpnia 1914',
+      where: { name: 'Kanał Panamski' },
+      more: [{
+        label: 'Cena',
+        paras: [
+          'Pierwsi próbowali Francuzi w latach 80. XIX wieku i się poddali. Żółta febra i malaria zabiły tysiące robotników.',
+          'Stany Zjednoczone przejęły budowę w 1904 roku i skończyły ją w dziesięć lat, po wojnie z komarami roznoszącymi choroby.',
+        ],
+        facts: [{ k: 'Długość', v: '82 km' }, { k: 'Otwarcie', v: '15 sie 1914' }, { k: 'Oddany Panamie', v: '31 gru 1999' }],
+      }],
+    },
+  },
+  {
+    en: {
+      id: 'wwi-chinese-labour', type: 'really', era: 'wwi', y: 1917.6,
+      kicker: 'Western Front · France',
+      claim: 'About 140,000 Chinese workers served on the Western Front.',
+      verdict: 'True',
+      explain: [
+        'Britain and France recruited them, mostly in northern China, from 1916. They dug trenches, unloaded ships, mended roads and worked in factories.',
+        'Many stayed after the Armistice to clear unexploded shells and rebury the dead. Hundreds lie in a Chinese cemetery at Noyelles-sur-Mer.',
+      ],
+      date: '1916–1920',
+      where: { name: 'Noyelles-sur-Mer', at: [1.71, 50.18] },
+      source: 'Wikipedia: Chinese Labour Corps; China during World War I',
+      more: [{
+        label: 'Why China joined',
+        paras: [
+          'China declared war on Germany in August 1917. It hoped to win back Shandong, the German concession Japan had seized in 1914, at the peace table.',
+          'It got a seat at the table, but not Shandong. That story continues in 1919.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Front zachodni · Francja',
+      claim: 'Na froncie zachodnim pracowało około 140 tysięcy Chińczyków.',
+      verdict: 'Prawda',
+      explain: [
+        'Od 1916 roku werbowali ich Brytyjczycy i Francuzi, głównie w północnych Chinach. Kopali okopy, rozładowywali statki, naprawiali drogi i pracowali w fabrykach.',
+        'Wielu zostało po rozejmie, żeby rozbrajać niewybuchy i przenosić groby poległych. Setki z nich leżą na chińskim cmentarzu w Noyelles-sur-Mer.',
+      ],
+      date: '1916–1920',
+      where: { name: 'Noyelles-sur-Mer' },
+      more: [{
+        label: 'Po co Chiny weszły do wojny',
+        paras: [
+          'Chiny wypowiedziały wojnę Niemcom w sierpniu 1917 roku. Liczyły, że przy stole pokojowym odzyskają Szantung, niemiecką koncesję zajętą w 1914 roku przez Japonię.',
+          'Miejsce przy stole dostały, Szantungu nie. Ciąg dalszy w 1919 roku.',
+        ],
+      }],
+    },
+  },
 ];

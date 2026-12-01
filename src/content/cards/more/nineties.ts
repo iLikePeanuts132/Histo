@@ -583,4 +583,61 @@ export const ninetiesMore: Bi[] = [
       ],
     },
   },
+  {
+    en: {
+      id: 'nineties-nikkei', type: 'really', era: 'nineties', y: 1990,
+      kicker: 'Tokyo Stock Exchange',
+      claim: 'Japan’s stock market took 34 years to get back to its 1989 peak.',
+      verdict: 'True',
+      explain: [
+        'On 29 December 1989 the Nikkei 225 index closed at 38,915.87. Land in Tokyo was so expensive that the grounds of the Imperial Palace were said to be worth more than all the real estate in California.',
+        'Then the bubble burst. The Nikkei did not close above its old record until 22 February 2024.',
+      ],
+      date: '29 December 1989',
+      where: { name: 'Tokyo', at: [139.77, 35.68] },
+      source: 'Wikipedia: Japanese asset price bubble; Lost Decades; Nikkei 225',
+      more: [{
+        label: 'The lost decades',
+        paras: [
+          'Banks were left with mountains of bad loans, prices fell and growth stalled through the 1990s and beyond. In Japan the period is called the Lost Decade, and later the Lost Decades.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Giełda w Tokio',
+      claim: 'Japońska giełda potrzebowała 34 lat, żeby wrócić do szczytu z 1989 roku.',
+      verdict: 'Prawda',
+      explain: [
+        '29 grudnia 1989 roku indeks Nikkei 225 zamknął się na poziomie 38 915,87 pkt. Ziemia w Tokio była tak droga, że teren Pałacu Cesarskiego miał być wart więcej niż wszystkie nieruchomości w Kalifornii.',
+        'Potem bańka pękła. Nikkei zamknął się powyżej dawnego rekordu dopiero 22 lutego 2024 roku.',
+      ],
+      date: '29 grudnia 1989',
+      where: { name: 'Tokio' },
+      more: [{
+        label: 'Stracone dekady',
+        paras: [
+          'Banki zostały z górą złych kredytów, ceny spadały, a wzrost stanął w miejscu przez całe lata 90. i dłużej. W Japonii mówi się o straconej dekadzie, a później o straconych dekadach.',
+        ],
+      }],
+    },
+  },
+  {
+    en: {
+      id: 'nineties-gulf-quiz', type: 'quiz', era: 'nineties', y: 1991.15,
+      kicker: 'Quick quiz · Kuwait',
+      question: 'Iraq invaded Kuwait in August 1990. How long did the ground war to drive it out last?',
+      options: ['About 100 hours', 'Three weeks', 'Three months', 'Almost a year'],
+      answer: 0,
+      explain: 'About 100 hours. After five weeks of air strikes from 17 January 1991, a US-led coalition attacked on the ground on 24 February. A ceasefire came on 28 February. Retreating Iraqi troops set hundreds of Kuwait’s oil wells on fire.',
+      where: { name: 'Kuwait City', at: [47.98, 29.38] },
+      source: 'Wikipedia: Gulf War; Kuwaiti oil fires',
+    },
+    pl: {
+      kicker: 'Szybki quiz · Kuwejt',
+      question: 'Irak najechał Kuwejt w sierpniu 1990 roku. Ile trwała wojna lądowa, która go stamtąd wyparła?',
+      options: ['Około 100 godzin', 'Trzy tygodnie', 'Trzy miesiące', 'Prawie rok'],
+      explain: 'Około 100 godzin. Po pięciu tygodniach nalotów, które zaczęły się 17 stycznia 1991 roku, koalicja pod wodzą USA ruszyła do ataku lądowego 24 lutego. Rozejm zawarto 28 lutego. Wycofujący się Irakijczycy podpalili setki kuwejckich szybów naftowych.',
+      where: { name: 'Kuwejt' },
+    },
+  },
 ];

@@ -611,4 +611,30 @@ export const noughtiesMore: Bi[] = [
       ],
     },
   },
+  {
+    en: {
+      id: 'noughties-brics', type: 'really', era: 'noughties', y: 2001.85,
+      kicker: 'Brazil · Russia · India · China',
+      claim: 'BRICS started life as a label in a bank’s research paper.',
+      verdict: 'True',
+      explain: [
+        'In November 2001 Jim O’Neill, an economist at Goldman Sachs, grouped Brazil, Russia, India and China as the “BRICs”: big emerging economies that would matter more and more.',
+        'The four governments liked the idea. Their leaders held a first summit in 2009, South Africa joined in 2010, and the group has kept growing since.',
+      ],
+      date: 'November 2001',
+      where: { name: 'Yekaterinburg', at: [60.6, 56.84] },
+      source: 'Wikipedia: BRICS; Jim O’Neill, Baron O’Neill of Gatley',
+    },
+    pl: {
+      kicker: 'Brazylia · Rosja · Indie · Chiny',
+      claim: 'BRICS zaczęło się od etykiety w raporcie banku.',
+      verdict: 'Prawda',
+      explain: [
+        'W listopadzie 2001 roku Jim O’Neill, ekonomista Goldman Sachs, zebrał Brazylię, Rosję, Indie i Chiny pod nazwą „BRIC”: wielkie gospodarki wschodzące, które miały coraz więcej znaczyć.',
+        'Rządom tych krajów pomysł się spodobał. Ich przywódcy spotkali się na pierwszym szczycie w 2009 roku, w 2010 roku dołączyła Republika Południowej Afryki, a grupa wciąż się rozrasta.',
+      ],
+      date: 'listopad 2001',
+      where: { name: 'Jekaterynburg' },
+    },
+  },
 ];

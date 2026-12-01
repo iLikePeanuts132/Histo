@@ -655,4 +655,23 @@ export const todayMore: Bi[] = [
       ],
     },
   },
+  {
+    en: {
+      id: 'today-moon-quiz', type: 'quiz', era: 'today', y: 2023.64,
+      kicker: 'Quick quiz · The Moon',
+      question: 'In August 2023, which country became the first to land a spacecraft near the Moon’s south pole?',
+      options: ['United States', 'Russia', 'China', 'India'],
+      answer: 3,
+      explain: 'India. Chandrayaan-3 touched down on 23 August 2023. Four days earlier Russia’s Luna 25, heading for the same region, had crashed. India became the fourth country to land softly on the Moon, after the USSR, the US and China.',
+      where: { name: 'Sriharikota', at: [80.23, 13.72] },
+      source: 'Wikipedia: Chandrayaan-3; Luna 25',
+    },
+    pl: {
+      kicker: 'Szybki quiz · Księżyc',
+      question: 'Który kraj w sierpniu 2023 roku jako pierwszy posadził lądownik w pobliżu południowego bieguna Księżyca?',
+      options: ['Stany Zjednoczone', 'Rosja', 'Chiny', 'Indie'],
+      explain: 'Indie. Chandrayaan-3 wylądował 23 sierpnia 2023 roku. Cztery dni wcześniej rozbiła się rosyjska Łuna 25, lecąca w ten sam rejon. Indie zostały czwartym krajem, który miękko wylądował na Księżycu, po ZSRR, USA i Chinach.',
+      where: { name: 'Sriharikota' },
+    },
+  },
 ];

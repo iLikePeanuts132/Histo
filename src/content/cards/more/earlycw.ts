@@ -632,4 +632,108 @@ export const earlycwMore: Bi[] = [
       }],
     },
   },
+  {
+    en: {
+      id: 'earlycw-prc', type: 'story', era: 'earlycw', y: 1949.75,
+      kicker: 'Beijing',
+      headline: 'Mao proclaims the People’s Republic of China',
+      lines: [
+        'After years of civil war, the Communists had beaten Chiang Kai-shek’s Nationalists. On 1 October 1949 Mao Zedong proclaimed the new state from the Gate of Heavenly Peace in Beijing.',
+        'Chiang’s government withdrew to Taiwan in December. It still calls itself the Republic of China.',
+      ],
+      date: '1 October 1949',
+      where: { name: 'Tiananmen, Beijing', at: [116.39, 39.9] },
+      source: 'Wikipedia: Proclamation of the People’s Republic of China; Chinese Civil War; Retreat of the government of the Republic of China to Taiwan',
+      more: [{
+        label: 'Two Chinas',
+        paras: [
+          'For over twenty years the government in Taipei held China’s seat at the United Nations. In 1971 the UN gave it to Beijing.',
+          'Today only about a dozen countries formally recognise Taiwan.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Pekin',
+      headline: 'Mao proklamuje Chińską Republikę Ludową',
+      lines: [
+        'Po latach wojny domowej komuniści pokonali nacjonalistów Czang Kaj-szeka. 1 października 1949 roku Mao Zedong ogłosił powstanie nowego państwa z Bramy Niebiańskiego Spokoju w Pekinie.',
+        'W grudniu rząd Czanga wycofał się na Tajwan. Do dziś nazywa się Republiką Chińską.',
+      ],
+      date: '1 października 1949',
+      where: { name: 'Tiananmen, Pekin' },
+      more: [{
+        label: 'Dwa państwa chińskie',
+        paras: [
+          'Przez ponad dwadzieścia lat chińskie miejsce w ONZ zajmował rząd w Tajpej. W 1971 roku ONZ przekazała je Pekinowi.',
+          'Dziś Tajwan formalnie uznaje zaledwie kilkanaście państw.',
+        ],
+      }],
+    },
+  },
+  {
+    en: {
+      id: 'earlycw-cuba-chain', type: 'chain', era: 'earlycw', y: 1959,
+      kicker: 'Cuba, 1953–1961',
+      headline: 'From a failed raid to Fidel Castro’s Havana',
+      where: { name: 'Havana', at: [-82.37, 23.11] },
+      source: 'Wikipedia: Cuban Revolution; Granma (yacht); United States embargo against Cuba; Bay of Pigs Invasion',
+      links: [
+        { date: '26 Jul 1953', text: 'Fidel Castro leads an attack on the Moncada barracks against the dictator Fulgencio Batista. It fails, and Castro goes to prison.' },
+        { date: 'Dec 1956', text: '82 rebels land from the yacht Granma. Most are killed or captured. The survivors, Castro and Che Guevara among them, escape into the Sierra Maestra.' },
+        { date: '1 Jan 1959', text: 'Batista flees the country. A week later Castro rides into Havana.' },
+        { date: '1960', text: 'The new government nationalises American-owned businesses. The US cuts its purchases of Cuban sugar and starts an embargo.' },
+        { date: 'Apr 1961', text: 'CIA-trained Cuban exiles land at the Bay of Pigs. They are beaten within three days.' },
+      ],
+    },
+    pl: {
+      kicker: 'Kuba, 1953–1961',
+      headline: 'Od nieudanego ataku do Hawany Fidela Castro',
+      where: { name: 'Hawana' },
+      links: [
+        { date: '26 lip 1953', text: 'Fidel Castro prowadzi atak na koszary Moncada, wymierzony w dyktatora Fulgencia Batistę. Atak się nie udaje, a Castro trafia do więzienia.' },
+        { date: 'gru 1956', text: 'Z jachtu Granma ląduje 82 rebeliantów. Większość ginie lub trafia do niewoli. Ocaleni, w tym Castro i Che Guevara, uciekają w góry Sierra Maestra.' },
+        { date: '1 sty 1959', text: 'Batista ucieka z kraju. Tydzień później Castro wjeżdża do Hawany.' },
+        { date: '1960', text: 'Nowa władza nacjonalizuje amerykańskie firmy. USA ograniczają zakupy kubańskiego cukru i wprowadzają embargo.' },
+        { date: 'kwi 1961', text: 'Szkoleni przez CIA kubańscy emigranci lądują w Zatoce Świń. W trzy dni zostają rozbici.' },
+      ],
+    },
+  },
+  {
+    en: {
+      id: 'earlycw-great-leap', type: 'story', era: 'earlycw', y: 1959.5, sober: true,
+      kicker: 'China',
+      headline: 'The Great Leap Forward and the famine it caused',
+      lines: [
+        'In 1958 Mao set out to overtake Britain’s steel output within fifteen years. Peasants were herded into giant communes and made to smelt metal in backyard furnaces.',
+        'Officials reported invented harvests, and the state took grain that farmers needed to live. Estimates of the famine deaths in 1959–1961 range from about 15 to 55 million.',
+      ],
+      date: '1958–1962',
+      where: { name: 'China', at: [104, 35] },
+      source: 'Wikipedia: Great Leap Forward; Great Chinese Famine',
+      more: [{
+        label: 'Afterwards',
+        paras: [
+          'Mao handed the post of head of state to Liu Shaoqi in 1959, and others began repairing the damage. For decades the famine was barely discussed in public in China.',
+          'A few years later Mao struck back at his critics with the Cultural Revolution.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Chiny',
+      headline: 'Wielki Skok Naprzód i głód, który wywołał',
+      lines: [
+        'W 1958 roku Mao postanowił w piętnaście lat prześcignąć Wielką Brytanię w produkcji stali. Chłopów spędzono do olbrzymich komun i kazano im wytapiać metal w przydomowych piecach.',
+        'Urzędnicy raportowali zmyślone plony, a państwo zabierało zboże potrzebne chłopom do przeżycia. Szacunki ofiar głodu z lat 1959–1961 wahają się od około 15 do 55 milionów.',
+      ],
+      date: '1958–1962',
+      where: { name: 'Chiny' },
+      more: [{
+        label: 'Potem',
+        paras: [
+          'W 1959 roku Mao oddał funkcję przewodniczącego ChRL Liu Shaoqiemu, a inni zaczęli naprawiać szkody. Przez dziesięciolecia o głodzie w Chinach publicznie prawie się nie mówiło.',
+          'Kilka lat później Mao uderzył w swoich krytyków rewolucją kulturalną.',
+        ],
+      }],
+    },
+  },
 ];

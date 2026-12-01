@@ -597,4 +597,118 @@ export const latecwMore: Bi[] = [
       ],
     },
   },
+  {
+    en: {
+      id: 'latecw-iran-iraq', type: 'numbers', era: 'latecw', y: 1980.72, sober: true,
+      kicker: 'Iran · Iraq',
+      value: 8, unit: 'years',
+      headline: 'The Iran–Iraq War ended where it began',
+      lines: [
+        'Saddam Hussein invaded Iran on 22 September 1980, expecting a quick win over a country in revolutionary turmoil. It became a war of trenches, human-wave attacks and poison gas.',
+        'A ceasefire in August 1988 left the border where it had been. Hundreds of thousands were dead.',
+      ],
+      date: '1980–1988',
+      where: { name: 'Shatt al-Arab', at: [48.3, 30.4] },
+      source: 'Wikipedia: Iran–Iraq War; Halabja massacre',
+      more: [{
+        label: 'Halabja',
+        paras: [
+          'In March 1988 Iraqi aircraft attacked the Kurdish town of Halabja with chemical weapons, killing an estimated 3,200 to 5,000 people, most of them civilians.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Iran · Irak',
+      unit: 'lat',
+      headline: 'Wojna iracko-irańska skończyła się tam, gdzie się zaczęła',
+      lines: [
+        'Saddam Husajn zaatakował Iran 22 września 1980 roku, licząc na szybkie zwycięstwo nad krajem pogrążonym w rewolucyjnym chaosie. Wyszła z tego wojna okopowa, ataki ludzkimi falami i gaz bojowy.',
+        'Rozejm z sierpnia 1988 roku zostawił granicę tam, gdzie była. Zginęły setki tysięcy ludzi.',
+      ],
+      date: '1980–1988',
+      where: { name: 'Szatt al-Arab' },
+      more: [{
+        label: 'Halabdża',
+        paras: [
+          'W marcu 1988 roku irackie samoloty zaatakowały bronią chemiczną kurdyjskie miasto Halabdża. Zginęło według szacunków od 3200 do 5000 osób, w większości cywilów.',
+        ],
+      }],
+    },
+  },
+  {
+    en: {
+      id: 'latecw-falklands', type: 'numbers', era: 'latecw', y: 1982.45,
+      kicker: 'Falkland Islands · Malvinas',
+      value: 74, unit: 'days',
+      headline: 'The Falklands War',
+      lines: [
+        'On 2 April 1982 Argentina’s junta invaded the British-ruled islands it calls the Malvinas, hoping a patriotic victory would win it support at home.',
+        'Britain sent a task force some 13,000 km south and retook them. Argentina surrendered on 14 June. 649 Argentines and 255 Britons died, and three islanders.',
+      ],
+      date: '2 April – 14 June 1982',
+      where: { name: 'Stanley', at: [-57.86, -51.69] },
+      source: 'Wikipedia: Falklands War',
+      more: [{
+        label: 'Aftermath',
+        paras: [
+          'Defeat finished off Argentina’s junta, and democracy returned in 1983. In Britain, victory helped Margaret Thatcher to a landslide re-election that same year.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Falklandy · Malwiny',
+      unit: 'dni',
+      headline: 'Wojna o Falklandy',
+      lines: [
+        '2 kwietnia 1982 roku argentyńska junta zajęła brytyjskie wyspy, które Argentyna nazywa Malwinami. Liczyła, że patriotyczne zwycięstwo da jej poparcie w kraju.',
+        'Wielka Brytania wysłała flotę około 13 000 km na południe i odbiła wyspy. Argentyna skapitulowała 14 czerwca. Zginęło 649 Argentyńczyków, 255 Brytyjczyków i troje mieszkańców wysp.',
+      ],
+      date: '2 kwietnia – 14 czerwca 1982',
+      where: { name: 'Stanley' },
+      more: [{
+        label: 'Skutki',
+        paras: [
+          'Klęska dobiła argentyńską juntę i w 1983 roku wróciła demokracja. W Wielkiej Brytanii zwycięstwo pomogło Margaret Thatcher wygrać miażdżąco wybory w tym samym roku.',
+        ],
+      }],
+    },
+  },
+  {
+    en: {
+      id: 'latecw-tiananmen', type: 'story', era: 'latecw', y: 1989.42, sober: true,
+      kicker: 'Beijing',
+      headline: 'The army clears Tiananmen Square',
+      lines: [
+        'From April 1989 students occupied Tiananmen Square, demanding free speech and an end to corruption. Hundreds of thousands joined them, and on 20 May the government declared martial law.',
+        'On the night of 3–4 June the army moved in, shooting its way along the avenues to the square. No official toll has been published: estimates range from several hundred to several thousand dead.',
+      ],
+      date: '4 June 1989',
+      where: { name: 'Tiananmen Square, Beijing', at: [116.39, 39.9] },
+      source: 'Wikipedia: 1989 Tiananmen Square protests and massacre',
+      more: [{
+        label: 'The same day',
+        paras: [
+          'On 4 June 1989 Poland held its first partly free elections, and Solidarity won almost every seat it was allowed to contest.',
+          'In China the events are still censored. The date cannot be freely discussed online.',
+        ],
+      }],
+    },
+    pl: {
+      kicker: 'Pekin',
+      headline: 'Wojsko pacyfikuje plac Tiananmen',
+      lines: [
+        'Od kwietnia 1989 roku studenci okupowali plac Tiananmen, domagając się wolności słowa i końca korupcji. Dołączyły do nich setki tysięcy ludzi, a 20 maja rząd wprowadził stan wojenny.',
+        'W nocy z 3 na 4 czerwca do miasta wkroczyła armia, torując sobie ogniem drogę na plac. Oficjalnej liczby ofiar nigdy nie podano; szacunki wahają się od kilkuset do kilku tysięcy zabitych.',
+      ],
+      date: '4 czerwca 1989',
+      where: { name: 'Plac Tiananmen, Pekin' },
+      more: [{
+        label: 'Tego samego dnia',
+        paras: [
+          '4 czerwca 1989 roku w Polsce odbyły się pierwsze częściowo wolne wybory, a Solidarność zdobyła prawie wszystkie mandaty, o które mogła walczyć.',
+          'W Chinach te wydarzenia wciąż są cenzurowane. O tej dacie nie można swobodnie pisać w internecie.',
+        ],
+      }],
+    },
+  },
 ];
