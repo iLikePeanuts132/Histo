@@ -66,6 +66,7 @@ export function CardFrame({ card, index, total, active, children }: Props) {
   const t = useT();
   const pager = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
+  const [srcOpen, setSrcOpen] = useState(false);
   const more = card.more ?? [];
   const hasWhere = !!card.where;
   const pages = 1 + more.length + (hasWhere ? 1 : 0);
@@ -156,7 +157,19 @@ export function CardFrame({ card, index, total, active, children }: Props) {
 
       <footer className="card-foot">
         <CardActions card={card} />
-        <span className="source">{t.source} — {card.source}</span>
+        <button
+          className="source"
+          data-open={srcOpen || undefined}
+          aria-expanded={srcOpen}
+          onClick={() => setSrcOpen((o) => !o)}
+        >
+          <span className="source-text">{t.source}: {card.source}</span>
+        </button>
+        {srcOpen && (
+          <p className="source-full" onClick={() => setSrcOpen(false)}>
+            {t.source}: {card.source}
+          </p>
+        )}
         {!wide && pages > 1 && (
           <div className="pager-nav">
             <div className="dots" aria-hidden="true">
