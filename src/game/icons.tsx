@@ -89,3 +89,48 @@ export function Gear() {
     </svg>
   );
 }
+
+/** First-run: a phone with the next card coming up from below. */
+export function SwipeUp() {
+  return (
+    <svg viewBox="0 0 48 48" className="ico ico-guide" aria-hidden="true">
+      <rect x="12" y="3.5" width="24" height="41" rx="3.5" />
+      <path d="M17 37.5h14M17 41h9" className="guide-faint" />
+      <g className="guide-move guide-up">
+        <path d="M24 30.5V12.5M18 18.3l6-6 6 6" />
+      </g>
+    </svg>
+  );
+}
+
+/** First-run: a phone with a page sliding in from the right. */
+export function SwipeSide() {
+  return (
+    <svg viewBox="0 0 48 48" className="ico ico-guide" aria-hidden="true">
+      <rect x="12" y="3.5" width="24" height="41" rx="3.5" />
+      <path d="M36 12.5h6.5v23H36" className="guide-faint" />
+      <g className="guide-move guide-side">
+        <path d="M31.5 24H15.5M21.3 18l-6 6 6 6" />
+      </g>
+    </svg>
+  );
+}
+
+/** Safari's Share button: a box with an arrow leaving it. */
+export function Share() {
+  return (
+    <svg viewBox="0 0 24 24" className="ico ico-inline ico-share" aria-hidden="true">
+      <path d="M8.6 9.4H6v11.1h12V9.4h-2.6M12 2.8v11.6M8.2 6.4 12 2.8l3.8 3.6" />
+    </svg>
+  );
+}
+
+/** "Add to Home Screen": a rounded square with a plus. */
+export function AddHome() {
+  return (
+    <svg viewBox="0 0 24 24" className="ico ico-inline" aria-hidden="true">
+      <rect x="4" y="4" width="16" height="16" rx="3.5" />
+      <path d="M12 8.3v7.4M8.3 12h7.4" />
+    </svg>
+  );
+}

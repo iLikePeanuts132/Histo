@@ -8,6 +8,8 @@ import { FxLayer } from './game/FxLayer';
 const Sheet = lazy(() => import('./game/Sheet').then((m) => ({ default: m.Sheet })));
 import { PressFx } from './game/PressFx';
 import { ResumePrompt } from './game/ResumePrompt';
+import { FirstRun } from './game/FirstRun';
+import { WhatsNew } from './game/WhatsNew';
 import { useGame } from './game/store';
 import { arrange } from './feed/order';
 
@@ -34,9 +36,11 @@ function LocalizedApp() {
       {/* a new key rebuilds the feed from the top when the order changes */}
       <Feed key={`${feedMode}-${version}`} cards={deck} />
       <ResumePrompt deck={deck} />
+      <WhatsNew />
       <FxLayer />
       {(sheetLoaded || sheetOpen) && <Suspense fallback={null}><Sheet cards={cards} /></Suspense>}
       <PressFx />
+      <FirstRun />
     </>
   );
 }
